@@ -1,0 +1,146 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{report}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=21mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{1}\setcounter{tocdepth}{0} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdftitle={Discrete Mathematics I: Theory Practice},
+  pdfcreator={LaTeX}}
+
+\author{}
+\date{}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\newtheoremstyle{notesresult}{4pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{notesresult}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{strategy}{Strategy}
+\newtheorem*{example}{Example}
+\newtheorem*{exercise}{Exercise}
+
+\titleformat{\chapter}[hang]{\normalfont\Large\bfseries}{\thechapter.}{0.7em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt}{3pt}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{5pt plus 1pt}{2pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\setlist{nosep,topsep=3pt,leftmargin=*}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ran}{\operatorname{Ran}}
+
+\usepackage{needspace}
+\pagestyle{plain}
+\newcommand{\setheading}[2]{\noindent{\Large\bfseries Practice Set #1}\hfill{\small #2}\par\vspace{2pt}\noindent\rule{\linewidth}{0.4pt}\par}
+\newcommand{\problemheading}[1]{\par\addvspace{8pt}\needspace{3\baselineskip}\noindent\textbf{Exercise #1.}\par}
+\newenvironment{problemitems}{\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,labelsep=.5em,topsep=2pt,itemsep=4pt,parsep=0pt,partopsep=0pt]}{\end{enumerate}}
+\newcommand{\points}[1]{\hspace{.3em}\mbox{\footnotesize\textbf{(#1 points)}}}
+\begin{document}
+\setheading{07}{Core theory}
+{\small Unofficial practice. Current scope: based on lecture notes through 11 December 2026, including prior material.\par Throughout, $\mathbb N=\{0,1,2,\ldots\}$. Write $\ulcorner n\urcorner=\{i\in\mathbb N:i<n\}$. Complements are relative to the given universe.\par}\vspace{2pt}
+Theoretical part.\par
+\textbf{Total: 40 points.}\par
+\problemheading{1}
+\begin{problemitems}
+\item What do the terms hypothesis and thesis mean for an implication? How are their roles changed in the converse? \points{2}
+\item Consider $P(x):x>0$ and $Q(x):x^2>0$ on $\mathbb R$. Determine the implication valid throughout $\mathbb R$. Find the largest subset of $\mathbb R$ on which the two formulas are equivalent, and justify the result in terms of characteristic sets. \points{3}
+\item Prove the logical law that expresses the negation of a disjunction. Explain why an arbitrary pair of subsets of a common universe can be used to realize this law as a set identity. \points{4}
+\end{problemitems}
+\problemheading{2}
+\begin{problemitems}
+\item Let $x,y\in\mathbb Z$. If $x+y$ is odd, then $xy$ is even. Prove the statement and decide whether its converse holds. Explain your choice of proof method and justify your conclusion about the converse. \points{3}
+\item Consider any three integers. Prove that two have the same parity by a counting argument, and explain how one can instead find a pair by inspecting the parities. What is the distinction between establishing existence and specifying a witness? \points{3}
+\item Compare the usual order on $\mathbb N$ with that on $\mathbb Z$. Explain why successor closure starting at $0$ cannot characterize $\mathbb Z$, even though every integer has a successor. \points{3}
+\end{problemitems}
+\problemheading{3}
+\begin{problemitems}
+\item Prove the theoretical formulation of induction after stating it precisely. Identify the contradiction that the existence of a least omitted natural number would create, and explain the roles of the base and closure assumptions. \points{4}
+\item Explain the difference between assuming $P(k)$ for an arbitrary fixed $k$ in an inductive step and assuming $(\forall k\in\mathbb N)P(k)$. Why does only the latter assume the desired conclusion? \points{3}
+\item Determine the least starting point $a$ for which $2^n>n^2$ holds for every integer $n\geq a$ with $a\in\mathbb N$. Prove your answer and explain why the starting point is not determined merely by the first value satisfying the inequality. \points{4}
+\end{problemitems}
+\problemheading{4}
+\begin{problemitems}
+\item What does equinumerosity mean? Explain why the identity and inverse functions provide witnesses for two of its defining relational properties. \points{3}
+\item Let $f:X\to Y$ be surjective between finite equinumerous sets. Prove that it is invertible. Give a surjection between infinite equinumerous sets which is not invertible and identify the hypothesis lost. \points{4}
+\item Compare equivalence classes for propositional equivalence and equinumerosity. Construct two distinct representatives of one class in each context and explain what mathematical information remains invariant when a representative changes. \points{4}
+\end{problemitems}
+\end{document}

@@ -1,0 +1,146 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{report}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=21mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{1}\setcounter{tocdepth}{0} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdftitle={Discrete Mathematics I: Theory Practice},
+  pdfcreator={LaTeX}}
+
+\author{}
+\date{}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\newtheoremstyle{notesresult}{4pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{notesresult}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{strategy}{Strategy}
+\newtheorem*{example}{Example}
+\newtheorem*{exercise}{Exercise}
+
+\titleformat{\chapter}[hang]{\normalfont\Large\bfseries}{\thechapter.}{0.7em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt}{3pt}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{5pt plus 1pt}{2pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\setlist{nosep,topsep=3pt,leftmargin=*}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ran}{\operatorname{Ran}}
+
+\usepackage{needspace}
+\pagestyle{plain}
+\newcommand{\setheading}[2]{\noindent{\Large\bfseries Practice Set #1}\hfill{\small #2}\par\vspace{2pt}\noindent\rule{\linewidth}{0.4pt}\par}
+\newcommand{\problemheading}[1]{\par\addvspace{8pt}\needspace{3\baselineskip}\noindent\textbf{Exercise #1.}\par}
+\newenvironment{problemitems}{\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,labelsep=.5em,topsep=2pt,itemsep=4pt,parsep=0pt,partopsep=0pt]}{\end{enumerate}}
+\newcommand{\points}[1]{\hspace{.3em}\mbox{\footnotesize\textbf{(#1 points)}}}
+\begin{document}
+\setheading{08}{Core theory}
+{\small Unofficial practice. Current scope: based on lecture notes through 11 December 2026, including prior material.\par Throughout, $\mathbb N=\{0,1,2,\ldots\}$. Write $\ulcorner n\urcorner=\{i\in\mathbb N:i<n\}$. Complements are relative to the given universe.\par}\vspace{2pt}
+Theoretical part.\par
+\textbf{Total: 40 points.}\par
+\problemheading{1}
+\begin{problemitems}
+\item What is the meaning of the symbol $\Leftrightarrow$? How can a biconditional be expressed using implications? \points{2}
+\item Let $P,Q$ have common universe $U$. Express $X_P=X_Q$ as a logical statement, and explain how a proof by double inclusion corresponds to proving two implications. Does equality of the characteristic sets say that both formulas are true everywhere? \points{3}
+\item Let $R(x)=(\forall y\in Y)P(x,y)$, where $x\in X$. Express the negation of $(\exists x\in X)R(x)$ without using $R$. Compare the result with the formula obtained by interchanging its quantifiers, and give a counterexample to any invalid implication. \points{4}
+\end{problemitems}
+\problemheading{2}
+\begin{problemitems}
+\item Prove that if an integer has an even square then it is even. Explain how your chosen proof is justified by a logical equivalence and decide whether the converse holds. \points{3}
+\item Why must two of any $13$ distinct integers be congruent modulo $12$? Explain how the equivalence relation modulo $12$ gives rise to a counting argument, and decide whether $12$ integers would suffice. \points{3}
+\item Is every subset of a well-ordered set well-ordered under the induced order? Prove your answer. Explain why the analogous assertion about subsets of a totally ordered set having a first element can fail. \points{3}
+\end{problemitems}
+\problemheading{3}
+\begin{problemitems}
+\item Provide the theoretical and practical formulations of induction. Derive the practical one and explain precisely how membership, successor closure and equality of sets translate into the logical formulation. \points{4}
+\item An inductive step relies on all earlier cases. State the relevant induction principle and explain why proving its conclusion does not require assuming the entire universal statement as an inductive hypothesis. \points{3}
+\item Let $F_i=2^{2^i}+1$. Assuming the tutorial identity $\prod_{i=0}^n F_i=F_{n+1}-2$, prove that $F_i$ and $F_j$ are relatively prime whenever $i<j$. Explain the role of the identity and the parity of the Fermat numbers. \points{4}
+\end{problemitems}
+\problemheading{4}
+\begin{problemitems}
+\item What does it mean for a set to have cardinality $n\in\mathbb N$? Which set represents cardinality zero? Can a nonempty set represent zero? \points{3}
+\item In proving that $\ulcorner m\urcorner\sim\ulcorner n\urcorner$ implies $m=n$, explain why restricting an arbitrary bijection to the smaller domain is not enough. Reconstruct the modification of the bijection and explain what the inductive hypothesis then implies. \points{4}
+\item Decide whether $|X|\leq|Y|$ defines a partial order on a family of sets. Prove the properties it satisfies and provide a counterexample to any property it fails. Explain why the corresponding test for inclusion has a different outcome. \points{4}
+\end{problemitems}
+\end{document}

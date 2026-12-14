@@ -1,0 +1,928 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{report}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=21mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{1}\setcounter{tocdepth}{0} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdftitle={Discrete Mathematics I: Lecture Notes},
+  pdfcreator={LaTeX}}
+
+\author{}
+\date{}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\newtheoremstyle{notesresult}{4pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{notesresult}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{strategy}{Strategy}
+\newtheorem*{example}{Example}
+\newtheorem*{exercise}{Exercise}
+
+\titleformat{\chapter}[hang]{\normalfont\Large\bfseries}{\thechapter.}{0.7em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt}{3pt}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{5pt plus 1pt}{2pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\setlist{nosep,topsep=3pt,leftmargin=*}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ran}{\operatorname{Ran}}
+\begin{document}
+{\LARGE\bfseries Discrete Mathematics I\par}
+\vspace{5pt}
+{\large Lecture notes\par}
+\vspace{4pt}
+{\normalsize November--December 2026\par}
+\vspace{12pt}
+Eight lectures, 12 November--11 December 2026. Definitions, results, proofs and examples, arranged by topic from the lecture notes. Selected clarifications and supplementary arguments are identified where appropriate. Throughout these notes, $\N=\{0,1,2,\ldots\}$.\par
+\vspace{8pt}
+{\large\bfseries Contents\par}
+\makeatletter\@starttoc{toc}\makeatother
+\vspace{10pt}
+\textit{Reference.} B. A. Dumas and J. E. McCarthy, \textit{Transition to Higher Mathematics: Structure and Proof}, 2nd ed. (2014), Chapters 3, 4 and 6. The lecture notes determine the scope and notation of this document. This revised version includes minor clarifications of proof obligations and dependencies.\par
+
+\chapter{Propositional Logic}
+\emph{12--19 November 2026}
+
+\section{Statements and truth values}
+\begin{definition}[Statement]
+A statement is a declarative sentence which has a truth value, either true ($1$) or false ($0$). We denote statements by capital letters $P,Q,R,\ldots$.
+\end{definition}
+The truth-value function is denoted by
+\[T:\{\text{statements}\}\longrightarrow\{0,1\},\qquad
+T(P)=\begin{cases}1,&P\text{ is true},\\0,&P\text{ is false}.\end{cases}\]
+When the truth values of atomic statements vary, $T$ denotes evaluation under a given truth assignment. In particular, $T(P)^2=T(P)$.
+
+\section{Logical connectives}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Connective & Name & Truth-value equation\\\midrule
+$\neg P$ & Negation & $T(\neg P)=1-T(P)$\\
+$P\land Q$ & Conjunction & $T(P\land Q)=T(P)T(Q)$\\
+$P\lor Q$ & Disjunction & $T(P\lor Q)=T(P)+T(Q)-T(P)T(Q)$\\
+$P\Rightarrow Q$ & Implication & $T(P\Rightarrow Q)=1-T(P)+T(P)T(Q)$\\\bottomrule
+\end{tabular}
+\end{center}
+In an implication $P\Rightarrow Q$, $P$ is the hypothesis (antecedent) and $Q$ is the thesis (consequent). Disjunction is inclusive. The arithmetic above is ordinary arithmetic on $0$ and $1$.
+
+\begin{definition}[Atomic and well-formed statements]
+An atomic statement is a statement without explicit logical connectives. The collection of well-formed statements is generated recursively by the following rules:
+\begin{enumerate}[label=(\roman*)]
+\item Every atomic statement is well-formed.
+\item If $P,Q$ are well-formed, then $\neg P$, $(P\land Q)$, $(P\lor Q)$ and $(P\Rightarrow Q)$ are well-formed.
+\end{enumerate}
+Only expressions obtained by these rules are well-formed. A compound statement is a well-formed statement containing at least one connective.
+\end{definition}
+For example, $P\Rightarrow Q$ is well-formed, whereas $R\land\Rightarrow PQ$ is not. Parentheses determine the scope of each connective.
+
+\subsection{Truth tables}
+\begin{center}
+\begin{tabular}{cc|cccccc}
+\toprule
+$P$ & $Q$ & $\neg P$ & $P\land Q$ & $P\lor Q$ & $P\Rightarrow Q$ & $Q\Rightarrow P$ & $P\Leftrightarrow Q$\\\midrule
+1&1&0&1&1&1&1&1\\1&0&0&0&1&0&1&0\\0&1&1&0&1&1&0&0\\0&0&1&0&0&1&1&1\\\bottomrule
+\end{tabular}
+\end{center}
+An implication is false precisely when its hypothesis is true and its conclusion is false. The equations also give $(P\Rightarrow Q)\equiv\neg P\lor Q$.
+\begin{example}
+For every $x\in\N$, $6\mid x\Rightarrow2\mid x$. Indeed, if $6\mid x$, then $x=6k=2(3k)$ for some $k\in\Z$, so $2\mid x$.
+\end{example}
+For a compound statement such as $(P\lor Q)\land R$, evaluate the inner connective first:
+\begin{center}
+\begin{tabular}{ccc|cc}
+\toprule
+$P$&$Q$&$R$&$P\lor Q$&$(P\lor Q)\land R$\\\midrule
+1&1&1&1&1\\1&1&0&1&0\\1&0&1&1&1\\1&0&0&1&0\\
+0&1&1&1&1\\0&1&0&1&0\\0&0&1&0&0\\0&0&0&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Propositional equivalence}
+\begin{definition}[Propositional equivalence]
+Two well-formed statements $P,Q$ are propositionally equivalent, written $P\equiv Q$ (or $P\sim Q$), if $T(P)=T(Q)$ under every truth assignment to their atomic statements.
+\end{definition}
+\begin{proposition}
+Propositional equivalence is an equivalence relation on the set of well-formed statements.
+\end{proposition}
+\begin{proof}
+Let $P,Q,R$ be well-formed statements.
+\begin{enumerate}[label=(\roman*)]
+\item Reflexivity: $T(P)=T(P)$ for every assignment, so $P\equiv P$.
+\item Symmetry: if $P\equiv Q$, then $T(Q)=T(P)$ for every assignment, hence $Q\equiv P$.
+\item Transitivity: if $P\equiv Q$ and $Q\equiv R$, then $T(P)=T(Q)=T(R)$ for every assignment, hence $P\equiv R$.
+\end{enumerate}
+\end{proof}
+
+\begin{proposition}[Distributivity]
+\[(P\lor Q)\land R\equiv(P\land R)\lor(Q\land R).\]
+\end{proposition}
+\begin{proof}
+Under an arbitrary truth assignment put $p=T(P)$, $q=T(Q)$ and $r=T(R)$. Then
+\[T((P\lor Q)\land R)=r(p+q-pq).\]
+On the other hand,
+\[\begin{aligned}
+T((P\land R)\lor(Q\land R))&=pr+qr-pqr^2\\&=r(p+q-pq),
+\end{aligned}\]
+since $r^2=r$. Hence the two statements are propositionally equivalent.
+\end{proof}
+
+\begin{proposition}[Contraposition]
+\[(P\Rightarrow Q)\equiv(\neg Q\Rightarrow\neg P).\]
+\end{proposition}
+\textbf{Proof by truth table.}
+\begin{center}
+\begin{tabular}{cc|cc}
+\toprule
+$P$&$Q$&$P\Rightarrow Q$&$\neg Q\Rightarrow\neg P$\\\midrule
+1&1&1&1\\1&0&0&0\\0&1&1&1\\0&0&1&1\\\bottomrule
+\end{tabular}
+\end{center}
+The final two columns coincide. $\square$
+
+\textbf{Algebraic proof.} With $p=T(P)$ and $q=T(Q)$,
+\[\begin{aligned}
+T(\neg Q\Rightarrow\neg P)&=1-(1-q)+(1-q)(1-p)\\&=1-p+pq=T(P\Rightarrow Q).
+\end{aligned}\]
+The assignment was arbitrary. $\square$
+
+\begin{proposition}[Double negation]
+\[\neg\neg P\equiv P.\]
+\end{proposition}
+\begin{proof}
+$T(\neg\neg P)=1-(1-T(P))=T(P)$ under every truth assignment.
+\end{proof}
+
+\section{De Morgan's laws}
+\begin{proposition}
+\[\neg(P\lor Q)\equiv\neg P\land\neg Q,\qquad
+\neg(P\land Q)\equiv\neg P\lor\neg Q.\]
+\end{proposition}
+\begin{proof}[Supplementary proof (lecture homework)]
+Let $p=T(P)$ and $q=T(Q)$. Then
+\[\begin{aligned}
+T(\neg(P\lor Q))&=1-p-q+pq=(1-p)(1-q)\\&=T(\neg P\land\neg Q),\\
+T(\neg P\lor\neg Q)&=(1-p)+(1-q)-(1-p)(1-q)\\&=1-pq=T(\neg(P\land Q)).
+\end{aligned}\]
+\end{proof}
+\begin{proposition}[Set-theoretic analogue]
+If $A,B\subseteq U$, with complements relative to $U$, then
+\[(A\cup B)^c=A^c\cap B^c,\qquad (A\cap B)^c=A^c\cup B^c.\]
+\end{proposition}
+\begin{proof}[Supplementary proof (lecture homework)]
+For arbitrary $x\in U$, put $P(x):x\in A$ and $Q(x):x\in B$. By the logical De Morgan laws,
+\[\begin{aligned}
+x\in(A\cup B)^c&\iff\neg(P(x)\lor Q(x))\\&\iff\neg P(x)\land\neg Q(x)\\&\iff x\in A^c\cap B^c,\\
+x\in(A\cap B)^c&\iff\neg(P(x)\land Q(x))\\&\iff\neg P(x)\lor\neg Q(x)\\&\iff x\in A^c\cup B^c.
+\end{aligned}\]
+Since $x$ was arbitrary, both set equalities follow.
+\end{proof}
+\begin{remark}
+The logical laws and their set-theoretic analogue were assigned as homework and explicitly identified as second-midterm material in the lecture notes of 19 November. The proofs above are supplementary.
+\end{remark}
+
+\section{Converse and biconditional}
+The converse of $P\Rightarrow Q$ is $Q\Rightarrow P$. The converse is not, in general, equivalent to the original implication: for $T(P)=1$, $T(Q)=0$, the original implication is false but its converse is true.
+\begin{definition}[Biconditional]
+The biconditional $P\Leftrightarrow Q$ is defined by
+\[(P\Leftrightarrow Q)\equiv (P\Rightarrow Q)\land(Q\Rightarrow P).\]
+\end{definition}
+It is true exactly when $P$ and $Q$ have the same truth value. In fact, for $p=T(P)$ and $q=T(Q)$,
+\[T(P\Leftrightarrow Q)=(1-p+pq)(1-q+pq)=1-p-q+2pq.\]
+The truth table in Section~1.2 includes the converse and the biconditional.
+\begin{remark}
+$P\Leftrightarrow Q$ is a compound statement; $P\equiv Q$ asserts that this biconditional is true under every truth assignment. Truth under a single assignment does not establish propositional equivalence.
+\end{remark}
+\begin{definition}[Necessary and sufficient conditions]
+The statement $Q$ is necessary for $P$ if $P\Rightarrow Q$ holds in every relevant case, sufficient for $P$ if $Q\Rightarrow P$ holds in every relevant case, and necessary and sufficient for $P$ if both hold.
+\end{definition}
+For example, evenness is necessary but not sufficient for divisibility by $6$ on $\N$: $6\mid x\Rightarrow 2\mid x$ for every $x\in\N$, but $x=2$ refutes the converse.
+
+\chapter{Open Formulas and Quantifiers}
+\emph{19--26 November 2026}
+
+\section{Open formulas}
+\begin{definition}[Open formula]
+An open formula $P(x_1,\ldots,x_m)$ is an expression with free variables $x_i$ in respective universes $U_i$ such that substituting $a_i\in U_i$ for all its free variables produces a statement $P(a_1,\ldots,a_m)$.
+\end{definition}
+Write $\mathbf x=(x_1,\ldots,x_m)$ and $U=U_1\times\cdots\times U_m$. The formula can then be denoted by $P(\mathbf x)$, with $\mathbf x$ ranging over $U$.
+\begin{example}
+Let $P(x,y,z)$ be the formula $x^2+y^2=z^2$ on $\N^3$. Then $P(3,4,5)$ is true, whereas $P(1,1,2)$ is false.
+\end{example}
+
+\section{Characteristic sets}
+\begin{definition}[Characteristic set]
+Let $P(x)$ be an open formula with universe $U$. Its characteristic set is
+\[X_P:=\{x\in U:T(P(x))=1\}=\{x\in U:P(x)\}.\]
+\end{definition}
+For formulas $P,Q$ on the same universe $U$, the logical connectives correspond to operations on their characteristic sets.
+\begin{proposition}
+\[\begin{aligned}
+X_{\neg P}&=X_P^c, & X_{P\land Q}&=X_P\cap X_Q,\\
+X_{P\lor Q}&=X_P\cup X_Q, & X_{P\Rightarrow Q}&=X_P^c\cup X_Q.
+\end{aligned}\]
+Here complements are taken relative to $U$.
+\end{proposition}
+\begin{proof}
+For arbitrary $x\in U$, write $p=T(P(x))$ and $q=T(Q(x))$.
+
+\textbf{Negation.}
+$x\in X_{\neg P}\iff 1-p=1\iff p=0\iff x\in X_P^c$.
+\textbf{Conjunction.} $x\in X_{P\land Q}\iff pq=1\iff(p=1\land q=1)\iff x\in X_P\cap X_Q$.
+\textbf{Disjunction.} The equation $p+q-pq=1$ holds precisely for $(p,q)\in\{(1,1),(1,0),(0,1)\}$. Therefore
+\[\begin{aligned}
+X_{P\lor Q}&=(X_P\cap X_Q)\cup(X_P\setminus X_Q)\cup(X_Q\setminus X_P)\\&=X_P\cup X_Q.
+\end{aligned}\]
+\textbf{Implication.} The equation $1-p+pq=1$ holds precisely for $(p,q)\in\{(0,0),(0,1),(1,1)\}$. Hence
+\[\begin{aligned}
+X_{P\Rightarrow Q}&=(X_P\cup X_Q)^c\cup(X_Q\setminus X_P)\cup(X_P\cap X_Q)\\&=(X_P\setminus X_Q)^c=X_P^c\cup X_Q.
+\end{aligned}\]
+Equivalently, $X_{P\Rightarrow Q}=X_P^c\cup(X_P\cap X_Q)$.
+\end{proof}
+\begin{remark}
+A formula determines a truth-value function $x\mapsto T(P(x))$, which is precisely the indicator function of $X_P$. Thus the truth-value equations are also identities for indicator functions.
+\end{remark}
+
+\section{Quantifiers}
+Let $P(x)$ be a formula with universe $U$ and $X\subseteq U$. The set $X$ is partitioned into the disjoint regions $X\cap X_P$ and $X\cap X_P^c$.
+\begin{definition}[Universal quantifier]
+The statement $(\forall x\in X)P(x)$ holds if $P(a)$ holds for every $a\in X$. Equivalently,
+\[(\forall x\in X)P(x)\iff X\subseteq X_P\iff X\cap X_P=X.\]
+\end{definition}
+\begin{definition}[Existential quantifier]
+The statement $(\exists x\in X)P(x)$ holds if there is an $a\in X$ for which $P(a)$ holds. Equivalently,
+\[(\exists x\in X)P(x)\iff X\cap X_P\ne\varnothing.\]
+\end{definition}
+\begin{definition}[Unique existential quantifier]
+The statement $(\exists! x\in X)P(x)$ holds if exactly one element of $X$ satisfies $P$. Equivalently, $X\cap X_P=\{a\}$ for some $a\in X$.
+\end{definition}
+Equivalently (supplement),
+\[(\exists!x\in X)P(x)\iff(\exists a\in X)\big[P(a)\land(\forall x\in X)(P(x)\Rightarrow x=a)\big].\]
+\begin{remark}
+In particular, for formulas $H,P$ on $U$,
+\[\begin{aligned}
+(\forall x\in U)(H(x)\Rightarrow P(x))&\iff X_H\subseteq X_P,\\
+(\forall x\in U)(H(x)\Leftrightarrow P(x))&\iff X_H=X_P.
+\end{aligned}\]
+The inclusion condition says that no element belongs to $X_H\setminus X_P$.
+\end{remark}
+
+\section{Open and bound variables}
+\begin{definition}
+An occurrence of a variable is bound if it lies within the scope of a quantifier binding that variable; otherwise it is open (free).
+\end{definition}
+For $P(x)$, the variable $x$ is free. In $(\forall x)P(x)$ and $(\exists x)P(x)$ it is bound. In $(\forall x)Q(x,y)$, $x$ is bound and $y$ is free; in $(\exists y)Q(x,y)$ the roles are reversed. A formula with no free variables is a closed statement.
+
+\section{Order of quantifiers}
+In general,
+\[(\forall x\in X)(\exists y\in Y)P(x,y)\not\equiv
+(\exists y\in Y)(\forall x\in X)P(x,y).\]
+The first statement permits $y$ to depend on $x$; the second requires a single $y$ for every $x$.
+\begin{example}[Parabola]
+The statement $(\forall x\in\R)(\exists y\in\R)(y=x^2)$ is true: choose $y=x^2$. The statement $(\exists y\in\R)(\forall x\in\R)(y=x^2)$ is false: $x=0$ forces $y=0$, while $x=1$ forces $y=1$.
+\end{example}
+\begin{example}[Identities]
+The statements $(\exists y\in\R)(\forall x\in\R)(yx=xy=x)$ and $(\exists y\in\R)(\forall x\in\R)(x+y=y+x=x)$ hold with witnesses $y=1$ and $y=0$, respectively.
+\end{example}
+
+\section{Negation of quantifiers}
+\begin{proposition}[De Morgan's laws for quantifiers]
+\[\begin{aligned}
+\neg[(\forall x\in X)P(x)]&\equiv(\exists x\in X)\neg P(x),\\
+\neg[(\exists x\in X)P(x)]&\equiv(\forall x\in X)\neg P(x).
+\end{aligned}\]
+\end{proposition}
+\begin{proof}[Supplementary justification]
+The characteristic-set interpretation gives
+\[\begin{aligned}
+\neg[(\forall x\in X)P(x)]&\iff X\nsubseteq X_P\iff X\cap X_P^c\ne\varnothing\\&\iff(\exists x\in X)\neg P(x),\\
+\neg[(\exists x\in X)P(x)]&\iff X\cap X_P=\varnothing\iff X\subseteq X_P^c\\&\iff(\forall x\in X)\neg P(x).
+\end{aligned}\]
+\end{proof}
+\begin{exercise}[Lecture homework]
+For $X=\{a_1,a_2\}$, verify the analogy between the De Morgan laws for quantifiers and those for propositional statements.
+\end{exercise}
+\textbf{Solution (supplement).} On $X=\{a_1,a_2\}$, the universal and existential statements are equivalent to $P(a_1)\land P(a_2)$ and $P(a_1)\lor P(a_2)$, respectively. Negating these by De Morgan's laws gives $\neg P(a_1)\lor\neg P(a_2)$ and $\neg P(a_1)\land\neg P(a_2)$, i.e. $(\exists x\in X)\neg P(x)$ and $(\forall x\in X)\neg P(x)$. $\square$
+
+\chapter{Mathematical Proofs}
+\emph{26--27 November and 3 December 2026}
+
+\section{Mathematical results and proofs}
+A theorem is a principal result; a proposition is a result which may be preparatory or independent; a lemma is a technical result used in establishing another result; a corollary is an immediate consequence of a theorem or proposition. These terms describe their roles, not different degrees of logical validity.
+\begin{definition}[Axiom and conjecture]
+An axiom is a statement accepted without proof in a given mathematical system. A conjecture is a statement expected to hold but not yet established by proof.
+\end{definition}
+\begin{definition}[Proof]
+A proof is a sequence of statements, each of which is an axiom, an assumption, or a logical consequence of definitions and earlier statements, establishing the desired conclusion. Temporary assumptions must be discharged according to the rules of deduction.
+\end{definition}
+Two basic forms of mathematical claims are universal and existential statements.
+
+\section{Universal statements and direct proof}
+A universal implication has the form
+\[(\forall x\in U)(H(x)\Rightarrow P(x)),\]
+where $H$ is the hypothesis and $P$ the conclusion. In terms of characteristic sets, this states $X_H\subseteq X_P$.
+\begin{strategy}[Direct proof]
+Take an arbitrary $x\in U$, assume $H(x)$, and deduce $P(x)$. Since $x$ is arbitrary, the implication holds on all of $U$. Checking particular values is not sufficient for a universal proof.
+\end{strategy}
+\begin{proposition}\label{prop:four}
+For every $x\in\N$, $4\mid x\Rightarrow2\mid x$.
+\end{proposition}
+\begin{proof}
+Let $x\in\N$ and suppose $4\mid x$. By definition, $x=4k$ for some $k\in\Z$. Thus $x=2(2k)$ with $2k\in\Z$, so $2\mid x$.
+\end{proof}
+
+\section{Proofs consisting of several parts}
+To establish equality of sets, it suffices to show both inclusions:
+\[A=B\iff(A\subseteq B\land B\subseteq A).\]
+To prove a biconditional $P\Leftrightarrow Q$, establish $P\Rightarrow Q$ and $Q\Rightarrow P$. To prove that a relation $\mathcal R$ on $X$ is an equivalence relation, establish reflexivity, symmetry and transitivity:
+\[\begin{aligned}
+&(\forall x\in X)(x\mathcal R x),\\
+&(\forall x,y\in X)(x\mathcal R y\Rightarrow y\mathcal R x),\\
+&(\forall x,y,z\in X)((x\mathcal R y\land y\mathcal R z)\Rightarrow x\mathcal R z).
+\end{aligned}\]
+\subsection{Chains of equivalent statements}
+To prove equivalence of several statements, a closed chain of implications suffices. For example, $(i)\Rightarrow(ii)\Rightarrow(iii)\Rightarrow(i)$ gives all pairwise implications.
+\begin{proposition}[Equivalence classes]\label{prop:classes}
+Let $\mathcal R$ be an equivalence relation on $X$ and let $x,y\in X$. The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item $x\mathcal R y$;
+\item $[x]\cap[y]\ne\varnothing$;
+\item $[x]=[y]$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[Supplementary completion of the lecture strategy]
+Use $[x]=\{z\in X:z\mathcal R x\}$.
+
+\textbf{$(i)\Rightarrow(ii)$.} If $x\mathcal R y$, then by reflexivity $x\in[x]\cap[y]$.
+
+\textbf{$(ii)\Rightarrow(iii)$.} Take $z\in[x]\cap[y]$. Then $z\mathcal R x$ and $z\mathcal R y$. Symmetry and transitivity imply $x\mathcal R y$ and $y\mathcal R x$. For arbitrary $w\in[x]$, transitivity gives $w\mathcal R y$, so $w\in[y]$. Hence $[x]\subseteq[y]$. Interchanging $x,y$ yields the reverse inclusion.
+
+\textbf{$(iii)\Rightarrow(i)$.} Since $x\in[x]=[y]$, we have $x\mathcal R y$.
+\end{proof}
+
+\section{Contrapositive proof}
+\begin{strategy}
+To prove $(\forall x\in U)(H(x)\Rightarrow P(x))$, prove instead $(\forall x\in U)(\neg P(x)\Rightarrow\neg H(x))$. This is justified by contraposition.
+\end{strategy}
+\textbf{Alternative proof of Proposition~\ref{prop:four}.} Suppose $x\in\N$ is odd. By the division algorithm write $x=4q+r$, where $q,r\in\Z$ and $0\le r<4$. Since $4q$ is even, $r$ must be odd, so $r\in\{1,3\}$. In particular $r\ne0$, hence $4\nmid x$. By contraposition the original implication holds. $\square$
+\begin{proposition}\label{prop:square}
+For every $x\in\Z$, $2\mid x^2\Rightarrow2\mid x$.
+\end{proposition}
+\begin{proof}[Proof by contraposition]
+Suppose $x$ is odd, so $x=2k+1$ for some $k\in\Z$. Then
+\[x^2=(2k+1)^2=2(2k^2+2k)+1.\]
+Since $2k^2+2k\in\Z$, the square is odd. Thus the contrapositive, and hence the original implication, holds.
+\end{proof}
+
+\section{Proof by contradiction}
+To prove a statement by contradiction, assume its negation and derive an impossibility. For a universal implication, observe that
+\[\begin{aligned}
+\neg[(\forall x\in U)(H(x)\Rightarrow P(x))]
+&\equiv(\exists x\in U)\neg(H(x)\Rightarrow P(x))\\
+&\equiv(\exists x\in U)(H(x)\land\neg P(x)),
+\end{aligned}\]
+since $(H\Rightarrow P)\equiv\neg H\lor P$.
+\begin{strategy}
+Assume that a counterexample exists: some $x\in U$ satisfies both $H(x)$ and $\neg P(x)$. Deduce a contradiction. This establishes that no counterexample exists.
+\end{strategy}
+\textbf{Alternative proof of Proposition~\ref{prop:four}.} Suppose $4\mid x$ and $2\nmid x$ for some $x\in\N$. Then $x=4k=2\ell+1$ for integers $k,\ell$, giving $2(2k-\ell)=1$, impossible. $\square$
+
+\textbf{Alternative proof of Proposition~\ref{prop:square}.} Suppose $x^2$ is even but $x$ is odd. Write $x=2k+1$ with $k\in\Z$. As above $x^2=2(2k^2+2k)+1$, contradicting evenness. $\square$
+\begin{remark}
+The initial assumptions distinguish the three methods: a direct proof assumes $H$, a contrapositive proof assumes $\neg P$, and a contradiction proof of the universal implication assumes a counterexample satisfying $H\land\neg P$.
+\end{remark}
+
+\section{Existential statements}
+An existential statement has the form $(\exists x\in X)P(x)$. Three methods considered in the lecture are constructive proof, counting proof and proof by contradiction.
+\subsection{Constructive proof}
+\begin{strategy}
+Exhibit an element $a\in X$ and verify that it satisfies every required property in $P(a)$.
+\end{strategy}
+\begin{exercise}
+Find a real function with positive first derivative and negative second derivative everywhere.
+\end{exercise}
+Take $f:\R\to\R$, $f(x)=1-e^{-x}$. Then $f'(x)=e^{-x}>0$ and $f''(x)=-e^{-x}<0$ for every $x\in\R$.
+\begin{exercise}
+Find a nonnegative function, continuous on $\R$, which is not differentiable at $0$.
+\end{exercise}
+Take $f(x)=|x|$. It is nonnegative, and continuity follows from the reverse triangle inequality. For $x\ne0$, $f'(x)=x/|x|$.
+
+\textbf{Completion at zero.} The defining difference quotient is
+\[\frac{f(h)-f(0)}h=\frac{|h|}h,\quad h\ne0.\]
+Its left-hand limit is $-1$ and its right-hand limit is $1$. Thus $f'(0)$ does not exist.
+
+\subsection{Counting proof and the pigeonhole principle}
+\begin{strategy}
+Establish existence by comparing the sizes of sets, without necessarily exhibiting a particular witness.
+\end{strategy}
+\begin{theorem}[Pigeonhole principle]\label{thm:pigeon}
+If $A,B$ are finite sets and $|A|>|B|$, then every function $f:A\to B$ is noninjective. In symbols,
+\[|A|>|B|\implies(\forall f:A\to B)(\exists a,b\in A)(a\ne b\land f(a)=f(b)).\]
+\end{theorem}
+\begin{proof}[Supplementary justification]
+If $f$ were injective, its corestriction to $\ran(f)$ would be bijective, so $\ran(f)$ is finite and $|A|=|\ran(f)|$. By the finite-set comparison in Section~\ref{sec:setorder}, the inclusion $\ran(f)\subseteq B$ gives $|\ran(f)|\le|B|$, a contradiction. This argument uses the later, independent proof of finite-set comparison, not the pigeonhole principle itself.
+\end{proof}
+\begin{example}
+Suppose 30 students have surnames beginning with one of the 26 English letters. Let $S$ be the set of students, $L$ the alphabet, and $f:S\to L$ send each student to the initial letter of their surname. Since $|S|=30>26=|L|$, $f$ cannot be injective. Hence two distinct students share the same surname initial.
+\end{example}
+\begin{remark}
+The counting argument guarantees two such students without identifying them. It proves equality of initials, not equality of complete surnames.
+\end{remark}
+
+\subsection{Existential proof by contradiction}
+By quantifier negation, to prove $(\exists x\in X)P(x)$ it suffices to show that $(\forall x\in X)\neg P(x)$ leads to a contradiction.
+\begin{theorem}[Infinitude of primes]
+There are infinitely many prime numbers.
+\end{theorem}
+\begin{proof}
+Suppose that all primes form a finite set $\{p_1,\ldots,p_m\}$, with $m\ge1$. Let
+\[q=p_1p_2\cdots p_m+1.\]
+For each $i$, $q\equiv1\pmod{p_i}$, so $p_i\nmid q$. Since $q>1$, it has a prime divisor $r$. By the assumed completeness of the list, $r=p_i$ for some $i$, a contradiction.
+\end{proof}
+\begin{remark}
+The proof requires a prime divisor of $q$, not that $q$ itself be prime. A product of primes plus one is not necessarily prime. The existence of a prime divisor also follows from the strong-induction argument in Chapter~\ref{ch:strong}.
+\end{remark}
+
+\chapter{The Principle of Induction}
+\emph{3--4 December 2026}
+
+\section{Well-ordered sets}
+\begin{definition}[Well-ordered set]
+A totally ordered set $(X,\preceq)$ is well-ordered if every nonempty subset of $X$ has a least element. In symbols,
+\[(\forall Y\subseteq X)\big[Y\ne\varnothing\implies(\exists a\in Y)(\forall y\in Y)(a\preceq y)\big].\]
+\end{definition}
+\begin{example}
+The ordered set $(\Z,\le)$ is not well-ordered: for each $z\in\Z$, $z-1\in\Z$ is strictly smaller than $z$.
+\end{example}
+\begin{example}
+The set $X=[2,\infty)\subseteq\R$ has a least element, but is not well-ordered. The nonempty subset $Y=(3,5)\subseteq X$ has no least element, since for every $y\in Y$,
+\[3<\frac{3+y}{2}<y<5.\]
+\end{example}
+\begin{theorem}[Well-ordering principle of the natural numbers]
+Every nonempty subset of $\N$ has a least element under the usual order.
+\end{theorem}
+We use well-ordering as a known property of $\N$ in deriving induction. The fact that $0$ is a lower bound for each subset of $\N$ does not by itself establish well-ordering: a least element must belong to the subset.
+
+\textbf{Successor property.} For every $n\in\N$, $n+1\in\N$. Every nonzero natural number has a predecessor:
+\[(\forall n\in\N\setminus\{0\})(\exists m\in\N)(n=m+1).\]
+It is the latter property that is required when passing from a nonzero natural number to a smaller one in the proof below.
+
+\section{Theoretical formulation of induction}
+\begin{theorem}[Principle of induction, theoretical formulation]\label{thm:indset}
+Let $X$ be a set satisfying the following conditions:
+\begin{enumerate}[label=(\roman*)]
+\item $X\subseteq\N$;
+\item $0\in X$;
+\item $(\forall n\in\N)(n\in X\implies n+1\in X)$.
+\end{enumerate}
+Then $X=\N$.
+\end{theorem}
+\begin{proof}
+Suppose $X\ne\N$. By (i), $Y:=\N\setminus X$ is nonempty. By well-ordering, let $a=\min Y$. By (ii), $a\ne0$, so the successor property gives a $b\in\N$ such that $a=b+1$.
+
+Since $b<a$ and $a$ is the least element of $Y$, $b\notin Y$. As $b\in\N$, it follows that $b\in X$. By (iii), $b+1=a\in X$. This contradicts $a\in Y=\N\setminus X$. Thus $X=\N$.
+\end{proof}
+\begin{remark}
+Each hypothesis has a specific role. The subset condition makes the complement nonempty if equality fails; the base element excludes $a=0$; well-ordering supplies the least missing element; the predecessor property supplies $b$; closure then contradicts the choice of $a$.
+\end{remark}
+
+\section{Practical formulation of induction}
+\begin{corollary}[Principle of induction, practical formulation]\label{cor:ind}
+Let $P(n)$ be a formula with universe $\N$. If
+\begin{enumerate}[label=(\roman*)]
+\item $P(0)$ holds;
+\item $(\forall n\in\N)(P(n)\implies P(n+1))$ holds,
+\end{enumerate}
+then $(\forall n\in\N)P(n)$ holds.
+\end{corollary}
+\begin{proof}
+Consider the characteristic set $X_P=\{n\in\N:T(P(n))=1\}$. By definition, $X_P\subseteq\N$. By (i), $0\in X_P$. If $n\in X_P$, then $P(n)$ holds, and (ii) implies $P(n+1)$. Thus $n+1\in X_P$. Theorem~\ref{thm:indset} yields $X_P=\N$, which means that $P(n)$ holds for every $n\in\N$.
+\end{proof}
+\begin{strategy}
+Identify the predicate $P(n)$. Verify the base case $P(0)$. For the inductive step, fix an arbitrary $n\in\N$, assume $P(n)$ (the inductive hypothesis), and prove $P(n+1)$. Then invoke the principle of induction.
+\end{strategy}
+The assumption $P(n)$ is local to the proof of the implication $P(n)\Rightarrow P(n+1)$; it is not an assumption that the desired universal statement already holds.
+
+\section{Applications of induction}
+\begin{exercise}[Sum of natural numbers]
+Prove that for every $n\in\N$,
+\[\sum_{i=0}^n i=\frac{n(n+1)}2.\]
+\end{exercise}
+\begin{proof}
+For $n=0$, both sides are zero. Assume the formula holds for an arbitrary $n\in\N$. Then
+\[\begin{aligned}
+\sum_{i=0}^{n+1}i&=\sum_{i=0}^n i+(n+1)\\&=\frac{n(n+1)}2+n+1\\&=\frac{(n+1)(n+2)}2.
+\end{aligned}\]
+The second equality uses the inductive hypothesis. The result follows by induction.
+\end{proof}
+\begin{exercise}[Sum of squares]
+Prove that for every $n\in\N$,
+\[\sum_{i=0}^n i^2=\frac{n(n+1)(2n+1)}6.\]
+\end{exercise}
+\begin{proof}
+For $n=0$, both sides are zero. Assuming the result for an arbitrary $n\in\N$, we obtain
+\[\begin{aligned}
+\sum_{i=0}^{n+1}i^2&=\sum_{i=0}^n i^2+(n+1)^2\\
+&=\frac{n(n+1)(2n+1)}6+(n+1)^2\\
+&=\frac{n+1}{6}\big[n(2n+1)+6(n+1)\big]\\
+&=\frac{(n+1)(n+2)(2n+3)}6.
+\end{aligned}\]
+The result follows by induction.
+\end{proof}
+\begin{exercise}[Sum of odd natural numbers]
+Prove that for every $n\in\N$,
+\[\sum_{i=0}^n (2i+1)=(n+1)^2.\]
+\end{exercise}
+\begin{proof}[Supplementary solution]
+For $n=0$, both sides equal $1$. Assume the formula for $n\in\N$. Then
+\[\sum_{i=0}^{n+1}(2i+1)=(n+1)^2+2(n+1)+1=(n+2)^2.\]
+The result follows by induction.
+\end{proof}
+
+\section{Inductive sets}
+\begin{definition}[Inductive set]
+A set $S\subseteq\R$ is inductive if
+\[0\in S,\qquad (\forall x\in S)(x+1\in S).\]
+\end{definition}
+\begin{example}
+The set $(0,\infty)$ is not inductive because it does not contain $0$. The sets $[0,\infty)$, $\Z$ and $\N$ are inductive, since they contain $0$ and are closed under addition of $1$.
+\end{example}
+\begin{proposition}[Intersection of inductive sets]
+The intersection of a nonempty family of inductive subsets of $\R$ is inductive.
+\end{proposition}
+\begin{proof}
+Let $\mathcal F$ be such a family and put $I=\bigcap_{S\in\mathcal F}S$. Clearly $I\subseteq\R$. As each $S\in\mathcal F$ is inductive, $0\in S$ for every $S\in\mathcal F$, so $0\in I$.
+
+If $x\in I$, then $x\in S$ for all $S\in\mathcal F$. Since each $S$ is inductive, $x+1\in S$ for all $S\in\mathcal F$. Hence $x+1\in I$. Thus $I$ is inductive.
+\end{proof}
+\begin{theorem}[The smallest inductive set]\label{thm:smallest}
+The natural numbers form the smallest inductive subset of $\R$ with respect to inclusion. In particular, if
+\[\mathcal I:=\{S\subseteq\R:S\text{ is inductive}\},\]
+then
+\[\N=\bigcap_{S\in\mathcal I}S.\]
+\end{theorem}
+\begin{proof}
+Put $I=\bigcap_{S\in\mathcal I}S$. Since $\N$ is inductive, $\N\in\mathcal I$, so the family is nonempty and $I$ is inductive.
+
+\textbf{First inclusion.} By definition, $I\subseteq S$ for every $S\in\mathcal I$. In particular, $I\subseteq\N$.
+
+\textbf{Reverse inclusion.} Let $S\in\mathcal I$ be arbitrary. The set $X=S\cap\N$ contains $0$ and is closed under successor, since both $S$ and $\N$ are. As $X\subseteq\N$, Theorem~\ref{thm:indset} gives $X=\N$. Hence $\N\subseteq S$. Since $S$ was arbitrary, $\N\subseteq I$.
+
+By double inclusion $I=\N$. Since $I$ is contained in every inductive set, $\N$ is the smallest such set.
+\end{proof}
+\begin{corollary}[Set-theoretic characterization]
+For every $x\in\R$,
+\[x\in\N\iff(\forall S\in\mathcal I)(x\in S).\]
+Equivalently, $\N=\{x\in\R:(\forall S\in\mathcal I)(x\in S)\}$.
+\end{corollary}
+\begin{remark}
+In the lecture, induction is first derived using well-ordering and then used to characterize $\N$ as the smallest inductive set. Conversely, if one starts with this characterization, an inductive subset $X\subseteq\N$ must contain $\N$, hence $X=\N$. A foundational construction would need to specify the ambient structure independently; the present argument establishes a characterization.
+\end{remark}
+
+\chapter{Generalized and Strong Induction}\label{ch:strong}
+\emph{4--10 December 2026}
+
+\section{Induction with an arbitrary starting point}
+\begin{theorem}[Generalized induction]\label{thm:shift}
+Let $a\in\Z$ and let $P(n)$ be a formula defined on $S=\{n\in\Z:n\ge a\}$. If
+\begin{enumerate}[label=(\roman*)]
+\item $P(a)$ holds;
+\item $(\forall n\in S)(P(n)\implies P(n+1))$ holds,
+\end{enumerate}
+then $(\forall n\in S)P(n)$ holds.
+\end{theorem}
+\begin{proof}
+For $n\in\N$, define $Q(n):=P(n+a)$. By (i), $Q(0)=P(a)$ holds. Suppose $Q(n)$ holds for an arbitrary $n\in\N$. Then $P(n+a)$ holds, and $n+a\in S$. By (ii), $P(n+a+1)$ holds, i.e. $Q(n+1)$ holds.
+
+Ordinary induction gives $(\forall n\in\N)Q(n)$. Every $m\in S$ can be written as $m=n+a$ for $n=m-a\in\N$, so $P(m)$ holds for every $m\in S$.
+\end{proof}
+\begin{remark}
+The substitution $n\mapsto n+a$ translates the starting point to zero. Forward induction from $a$ proves the statement on the integer tail $n\ge a$, not on all of $\Z$.
+\end{remark}
+\begin{exercise}
+Prove $2^n>n^3$ for all integers $n\ge10$.
+\end{exercise}
+\begin{proof}
+For $n=10$, $2^{10}=1024>1000=10^3$. Let $n\ge10$ and suppose $2^n>n^3$. Then
+\[\begin{aligned}
+2^{n+1}&=2\cdot2^n>2n^3\\
+&=n^3+n\cdot n^2\\
+&\ge n^3+10n^2\\
+&\ge n^3+3n^2+3n+1=(n+1)^3.
+\end{aligned}\]
+The last inequality follows from $10n^2=3n^2+6n^2+n^2$, $6n^2\ge3n$ and $n^2\ge1$. The result follows by generalized induction.
+\end{proof}
+\begin{remark}
+Although $2^0>0^3$, the inequality fails at $n=2$. A true base case alone is insufficient; the inductive implication must hold on the entire intended range.
+\end{remark}
+\begin{exercise}
+Prove $n^{n+1}>(n+1)^n$ for every integer $n\ge3$.
+\end{exercise}
+\begin{strategy}
+Divide by the positive quantity $n^n$ to obtain the equivalent inequality
+\[\left(1+\frac1n\right)^n<n.\]
+This form makes it possible to use the inductive hypothesis directly.
+\end{strategy}
+\begin{proof}
+For $n=3$, $3^4=81>64=4^3$. Assume $n\ge3$ and $(1+1/n)^n<n$. Since $1/(n+1)<1/n$,
+\[\begin{aligned}
+\left(1+\frac1{n+1}\right)^{n+1}
+&<\left(1+\frac1n\right)^{n+1}\\
+&=\left(1+\frac1n\right)^n\left(1+\frac1n\right)\\
+&<n\left(1+\frac1n\right)=n+1.
+\end{aligned}\]
+Equivalently, $(n+1)^{n+2}>(n+2)^{n+1}$. The result follows by induction starting at $3$.
+\end{proof}
+
+\section{Strong induction}
+\begin{theorem}[Strong induction]\label{thm:strong}
+Let $P(n)$ be a formula with universe $\N$. Suppose
+\begin{enumerate}[label=(\roman*)]
+\item $P(0)$ holds;
+\item for every $k\in\N$,
+\[[P(0)\land P(1)\land\cdots\land P(k)]\implies P(k+1).\]
+\end{enumerate}
+Then $(\forall n\in\N)P(n)$ holds.
+\end{theorem}
+\begin{proof}
+Define $Q(n):=P(0)\land\cdots\land P(n)$. We apply ordinary induction to $Q$.
+
+\textbf{Base case.} $Q(0)=P(0)$ holds by (i).
+
+\textbf{Inductive step.} Let $k\in\N$ and assume $Q(k)$. By (ii), $P(k+1)$ holds, hence $Q(k+1)=Q(k)\land P(k+1)$ holds. Ordinary induction gives $(\forall n\in\N)Q(n)$. Since $Q(n)\implies P(n)$, the desired conclusion follows.
+\end{proof}
+The strong inductive hypothesis asserts $P(i)$ for all $0\le i\le k$, not just $P(k)$. Shifting the variable extends strong induction to any integer starting point.
+\begin{proposition}[Logical identity used in the proof]
+\[(P\Rightarrow Q)\equiv(P\Rightarrow(P\land Q)).\]
+\end{proposition}
+\begin{proof}
+Write $p=T(P)$ and $q=T(Q)$. Since $p^2=p$,
+\[T(P\Rightarrow(P\land Q))=1-p+p^2q=1-p+pq=T(P\Rightarrow Q).\]
+\end{proof}
+Under the assumption $P$, proving $Q$ also proves $P\land Q$. This explains the inductive step for the auxiliary predicate.
+
+\section{Fundamental theorem of arithmetic}
+\begin{theorem}[Fundamental theorem of arithmetic]
+Every natural number $N>1$ is a product of primes, uniquely up to the order of the factors.
+\end{theorem}
+\begin{proof}
+Let $P(N)$ assert existence and uniqueness up to permutation of a prime factorization of $N$. We use strong induction starting at $2$.
+
+\textbf{Base case.} The number $2$ is prime, with the unique factorization consisting of the single factor $2$.
+
+\textbf{Strong inductive step.} Let $N>2$ and assume $P(k)$ for every integer $2\le k<N$. If $N$ is prime, its factorization consists of $N$ alone, and no product of two or more primes can equal $N$. Suppose $N$ is composite.
+
+\textbf{Existence.} Write $N=ab$, where $1<a,b<N$. By the inductive hypothesis, $a$ and $b$ are products of primes. Multiplying their factorizations yields a prime factorization of $N$.
+
+\textbf{Uniqueness.} Suppose
+\[N=\prod_{i=1}^{n}p_i=\prod_{j=1}^{m}q_j,\]
+where all factors are prime. By Euclid's lemma (assumed known: $p\mid ab$ implies $p\mid a$ or $p\mid b$ for prime $p$), $p_1\mid q_j$ for some $j$. Since $q_j$ is prime, $p_1=q_j$. Reorder the second factorization so that $p_1=q_1$. Cancelling yields
+\[M:=N/p_1=\prod_{i=2}^{n}p_i=\prod_{j=2}^{m}q_j,\qquad 1<M<N.\] By the strong inductive hypothesis, the two factorizations of $M$ agree up to permutation. Restoring $p_1=q_1$ proves uniqueness for $N$.
+
+Thus $P(N)$ holds, and the theorem follows by strong induction.
+\end{proof}
+\begin{remark}
+Only uniqueness uses Euclid's lemma. Strong induction is useful since $a,b,N/p_1<N$ need not equal $N-1$.
+\end{remark}
+
+\chapter{Cardinality}\label{ch:card}
+\emph{10--11 December 2026}
+
+\section{Equinumerosity}
+\begin{definition}[Equinumerosity]
+Sets $X,Y$ are equinumerous, written $X\sim Y$ or $|X|=|Y|$, if there exists a bijection $f:X\to Y$.
+\end{definition}
+The notation $|X|=|Y|$ initially denotes the existence of a bijection. A numerical cardinality for finite sets will be justified below.
+\begin{proposition}
+Equinumerosity is an equivalence relation.
+\end{proposition}
+\begin{proof}
+\textbf{Reflexivity.} The identity $\id_X:X\to X$, $\id_X(x)=x$, is a bijection, so $X\sim X$.
+
+\textbf{Symmetry.} If $X\sim Y$, take a bijection $f:X\to Y$. Its inverse $f^{-1}:Y\to X$ is bijective, hence $Y\sim X$.
+
+\textbf{Transitivity.} If $X\sim Y$ and $Y\sim Z$, take bijections $f:X\to Y$ and $g:Y\to Z$. Their composition $g\circ f:X\to Z$ is bijective, hence $X\sim Z$.
+\end{proof}
+\begin{remark}
+Equinumerosity groups sets according to their cardinality. The phrase ``equivalence classes of all sets'' is informal: the collection of all sets is not itself a set in standard set theory.
+\end{remark}
+
+\section{Finite and infinite sets}
+For $n\in\N$, denote the canonical finite set by
+\[\fin n:=\{i\in\N:i<n\}.\]
+In particular, $\fin0=\varnothing$, and $\fin n=\{0,1,\ldots,n-1\}$ for $n>0$.
+\begin{definition}[Finite and infinite sets]
+A set $X$ is finite if there exists $n\in\N$ such that $X\sim\fin n$. A set is infinite if it is not finite.
+\end{definition}
+\begin{remark}
+Finiteness guarantees the existence of such an $n$, but not yet its uniqueness. To define the numerical cardinality of $X$, we must establish uniqueness independently.
+\end{remark}
+
+\section{Equinumerosity of canonical finite sets}
+% The lecture refers to the corresponding statement as Proposition 6.1 in SandP2.
+\begin{proposition}[Canonical finite sets]\label{prop:canonical}
+For every $m,n\in\N$,
+\[\fin m\sim\fin n\iff m=n.\]
+\end{proposition}
+\textit{This is Proposition 6.1 of Structure and Proof. The proof was begun on 10 December and completed on 11 December.}
+
+\begin{strategy}
+We prove the nontrivial implication by induction on $m$, quantifying $n$ within the inductive predicate. In the inductive step, a given bijection $f:\fin{m+1}\to\fin n$ need not map $m$ to $n-1$. Directly restricting $f$ therefore may not produce a bijection between the smaller canonical sets. We rearrange its domain by a permutation, compose, and then restrict.
+\end{strategy}
+\begin{proof}
+\textbf{($\Leftarrow$).} If $m=n$, the identity on $\fin m=\fin n$ is a bijection.
+
+\textbf{($\Rightarrow$).} We prove the predicate
+\[P(m):=(\forall n\in\N)(\fin m\sim\fin n\implies m=n)\]
+by induction on $m$.
+
+\textbf{Base case.} Suppose $\fin0\sim\fin n$. Since $\fin0=\varnothing$, $\fin n$ must be empty as well. If $n>0$, then $0\in\fin n$, a contradiction. Hence $n=0$, proving $P(0)$.
+
+\textbf{Inductive hypothesis.} Fix $m\in\N$ and assume
+\[(\forall n\in\N)(\fin m\sim\fin n\implies m=n).\]
+To prove $P(m+1)$, fix arbitrary $n\in\N$ and suppose $\fin{m+1}\sim\fin n$. Choose a bijection
+\[f:\fin{m+1}\longrightarrow\fin n.\]
+Its domain is nonempty, so $n\ge1$.
+
+\textbf{The desired restriction.} Observe that
+\[\fin{m+1}=\fin m\cup\{m\},\qquad \fin n=\fin{n-1}\cup\{n-1\}.\]
+If $f(m)=n-1$, restriction would yield a bijection $\fin m\to\fin{n-1}$. We cannot assume this equality for the given $f$.
+
+\textbf{Construction of an auxiliary permutation.} Since $f$ is bijective, there is a unique $a=f^{-1}(n-1)\in\fin{m+1}$. If $a=m$, let $g=\id_{\fin{m+1}}$. Otherwise, define
+\[g:\fin{m+1}\longrightarrow\fin{m+1},\qquad
+g(x)=\begin{cases}
+a,&x=m,\\
+m,&x=a,\\
+x,&\text{otherwise}.
+\end{cases}\]
+In the second case, $g$ exchanges $m$ and $a$ and fixes every other element. In both cases $g(m)=a$ and $g\circ g=\id_{\fin{m+1}}$, so $g$ is bijective.
+
+\textbf{Composition.} Set $h=f\circ g$. Then
+\[\fin{m+1}\xrightarrow{\ g\ }\fin{m+1}\xrightarrow{\ f\ }\fin n.\]
+The map $h$ is bijective and satisfies
+\[h(m)=f(g(m))=f(a)=n-1.\]
+\textbf{Restriction.} Define $\widetilde h:\fin m\to\fin{n-1}$ by $\widetilde h(x)=h(x)$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Well-definedness.} For $x\in\fin m$, $x\ne m$. By injectivity of $h$, $h(x)\ne h(m)=n-1$. Thus $h(x)\in\fin{n-1}$.
+\item \emph{Injectivity.} Since $h$ is injective, so is its restriction.
+\item \emph{Surjectivity.} Let $y\in\fin{n-1}$. By surjectivity of $h$, there exists $x\in\fin{m+1}$ with $h(x)=y$. Since $y\ne n-1=h(m)$, $x\ne m$. Hence $x\in\fin m$ and $\widetilde h(x)=y$.
+\end{enumerate}
+Thus $\widetilde h$ is a bijection, i.e. $\fin m\sim\fin{n-1}$. By the inductive hypothesis, $m=n-1$, so $m+1=n$.
+
+This proves $P(m+1)$, and induction gives $P(m)$ for every $m\in\N$. Together with the reverse implication, this establishes the biconditional.
+\end{proof}
+\begin{remark}
+The universal quantification of $n$ inside $P(m)$ is essential for the stated argument: the inductive hypothesis is applied at $n-1$, not at the original $n$. The permutation makes restriction compatible with the smaller codomain.
+\end{remark}
+
+\section{Uniqueness of finite cardinality}
+\begin{corollary}\label{cor:uniquecard}
+If $X$ is finite, then there exists exactly one $n\in\N$ such that $X\sim\fin n$.
+\end{corollary}
+\begin{proof}
+Existence follows from the definition of finiteness. For uniqueness, suppose $X\sim\fin n$ and $X\sim\fin m$. Take bijections $f:X\to\fin n$ and $g:X\to\fin m$. Then
+\[\fin n\xrightarrow{\ f^{-1}\ }X\xrightarrow{\ g\ }\fin m\]
+is a composition of bijections. Thus $\fin n\sim\fin m$. Proposition~\ref{prop:canonical} implies $n=m$.
+\end{proof}
+\begin{definition}[Finite cardinality]
+For a finite set $X$, let $n$ be the unique natural number such that $X\sim\fin n$. The cardinality of $X$ is defined by $|X|:=n$.
+\end{definition}
+In particular, $|\varnothing|=0$ and $|\fin n|=n$. The uniqueness result guarantees that this definition is well-defined.
+
+\section{Injections between finite sets of equal cardinality}
+\begin{exercise}
+Let $X,Y$ be finite sets with $|X|=|Y|$. If $f:X\to Y$ is injective, show that it is bijective.
+\end{exercise}
+\begin{strategy}
+Injectivity is given. The remaining proof obligation is surjectivity, namely
+\[(\forall y\in Y)(\exists x\in X)(f(x)=y).\]
+Its negation is $(\exists y\in Y)(\forall x\in X)(f(x)\ne y)$. Alternatively, show directly that $\ran(f)=Y$.
+\end{strategy}
+\begin{proof}[Lecture proof]
+Since $f$ is injective, the same mapping with codomain restricted to its range,
+\[\widetilde f:X\longrightarrow\ran(f),\qquad \widetilde f(x)=f(x),\]
+is bijective. In particular, $\ran(f)$ is finite, and
+\[|\ran(f)|=|X|=|Y|.\]
+As $\ran(f)\subseteq Y$ and $Y$ is finite, equality of cardinalities implies $\ran(f)=Y$. Hence $f$ is surjective, and therefore bijective.
+\end{proof}
+The proof uses the fact that a proper subset of a finite set cannot be equinumerous with the whole set. The following independent argument supplies that fact; it does not assume the exercise being proved.
+
+\begin{lemma}[Supplement: no injection into the preceding canonical set]\label{lem:noinj}
+For every $r\in\N$, there is no injection $\fin{r+1}\to\fin r$.
+\end{lemma}
+\begin{proof}
+For $r=0$, no function exists from the singleton $\fin1$ into $\fin0=\varnothing$. Assume the result for $r$. Suppose an injection $t:\fin{r+2}\to\fin{r+1}$ exists. Compose $t$ with the permutation of $\fin{r+1}$ exchanging $t(r+1)$ and $r$. The resulting injection maps $r+1$ to $r$. Restricting its domain to $\fin{r+1}$ and its codomain to $\fin r$ yields an injection $\fin{r+1}\to\fin r$, contradicting the inductive hypothesis. The result follows by induction.
+\end{proof}
+\begin{proposition}[Supplement: finite-subset property]\label{prop:subset}
+If $A\subseteq B$, $B$ is finite, and $A\sim B$, then $A=B$.
+\end{proposition}
+\begin{proof}
+Suppose $A\subsetneq B$ and choose $b\in B\setminus A$. Put $k=|B|\ge1$. Take a bijection $u:B\to\fin k$. Composing $u$ with a permutation of $\fin k$ if necessary, arrange $u(b)=k-1$. Its restriction gives a bijection $B\setminus\{b\}\to\fin{k-1}$.
+
+Since $A\sim B$, take a bijection $v:B\to A$. As $A\subseteq B\setminus\{b\}$, we may regard $v$ as an injection into $B\setminus\{b\}$. Composing with the canonical bijections produces an injection $\fin k\to\fin{k-1}$, contrary to Lemma~\ref{lem:noinj}. Hence $A=B$.
+\end{proof}
+\begin{remark}[Role of finiteness]
+The implication $A\subseteq B\land A\sim B\implies A=B$ fails for arbitrary infinite sets. For example, $\N\subsetneq\Z$ but $\N\sim\Z$.
+
+An explicit bijection (supplement) is
+\[f:\N\to\Z,\qquad f(n)=\begin{cases}
+0,&n=0,\\
+(n+1)/2,&n\text{ odd},\\
+-n/2,&n>0\text{ even}.
+\end{cases}\]
+It maps the positive odd integers bijectively to the positive integers and the positive even integers bijectively to the negative integers; $0$ maps to $0$. Thus the proper inclusion does not imply different cardinalities.
+\end{remark}
+
+\section{Ordering between sets}\label{sec:setorder}
+\begin{definition}
+For sets $X,Y$, write
+\[X\preceq Y\iff(\exists f:X\to Y)(f\text{ is injective}).\]
+\end{definition}
+For finite sets this is equivalent to $|X|\le |Y|$. Indeed, if $m\le n$, inclusion gives an injection $\fin m\to\fin n$. If $m>n$, any such injection would restrict to an injection $\fin{n+1}\to\fin n$, contradicting Lemma~\ref{lem:noinj}. Bijections with canonical finite sets transfer the result to $X,Y$ (supplementary justification).
+
+The definition also permits comparison of infinite sets without ordinary counting. The next question is whether $\preceq$ induces an ordering on cardinalities, independently of the sets representing them.
+\begin{remark}[Clarification of the final lecture]
+On sets themselves, $\preceq$ is reflexive (identity) and transitive (composition), but not antisymmetric: $\{0\}\preceq\{1\}$ and $\{1\}\preceq\{0\}$ although the sets are distinct. The intended ordering is on cardinalities, not on all sets as literal objects. In standard set theory, total comparability of arbitrary cardinalities is equivalent to the Axiom of Choice. These observations clarify the final lecture's preview; the subsequent ordering theorems are beyond the recorded lectures.
+\end{remark}
+
+\end{document}
