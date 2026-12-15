@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT \hfill December 4, 2026\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 09\\[4pt]\normalsize Mathematical Induction\end{center}
+
+\begin{enumerate}
+\item Prove by induction that, for every integer $n\geq 0$,
+\[
+\sum_{j=0}^{n}4^j=\frac{4^{n+1}-1}{3}.
+\]
+\item Prove by induction that, for every integer $n\geq 0$,
+\[
+\sum_{j=0}^{n}(2j+1)=(n+1)^2.
+\]
+\item Prove that $12^n>3^n$ for all natural numbers $n\geq 1$ by induction.
+\item Let $(a_n)_{n\geq 1}$ be a sequence of real numbers such that $a_n>-1$ for all $n\geq 1$ and all terms have the same sign. Prove that, for every integer $n\geq 1$,
+\[
+\prod_{i=1}^{n}(1+a_i)\geq 1+\sum_{i=1}^{n}a_i.
+\]
+\item Prove that for every integer $n\geq 4$ we have
+\[
+2^n<n!.
+\]
+\item Let $(a_n)_{n\geq 0}$ be a sequence of real numbers such that
+\[
+a_0=0,\qquad a_n=a_{n-1}+n(3n+1)\quad\text{for }n\geq 1.
+\]
+Prove that $a_n=n(n+1)^2$ for every integer $n\geq 0$.
+\end{enumerate}
+
+\end{document}

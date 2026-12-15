@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT \hfill December 11, 2026\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+
+\begin{center}\Large\bfseries Tutorial 10\\[4pt]\normalsize Induction, Fermat Numbers and Cardinality\end{center}
+
+\medskip\textbf{Induction and Fermat Numbers}
+\begin{enumerate}
+\item Prove that every natural number greater than zero can be written as a sum of distinct powers of two.
+\item Define the $n$th Fermat number to be
+\[
+F_n=2^{2^n}+1,\qquad n\geq 0.
+\]
+\begin{enumerate}
+\item Show that the Fermat numbers satisfy
+\[
+\prod_{k=0}^{n}F_k=F_{n+1}-2\qquad(n\geq 0).
+\]
+\item Conclude that any two distinct Fermat numbers are coprime.
+\end{enumerate}
+\end{enumerate}
+
+\medskip\textbf{Cardinality}
+\begin{enumerate}[resume]
+\item Write the cardinality of each set.
+\begin{enumerate}
+\item $A=\{x\mid x\text{ is a primary color}\}$.
+\item $B=\{x\mid x\text{ is a letter of ``mississippi''}\}$.
+\item $C=\{n\in\N\mid 5<|n|<11\}$.
+\item $D=\{n\in\Z\mid 5<|n|<11\}$.
+\end{enumerate}
+\item Which of the following sets are finite?
+\begin{enumerate}
+\item The set of all grains of sand on Earth.
+\item The set of all five-letter words in English.
+\item The set of rationals in $(0,1)$ with denominator $2^k$ for some $k\in\N$.
+\item $\{x\in\R\mid x^2+4x+5<0\}$.
+\end{enumerate}
+\item Show that any two open intervals $(a,b)$ and $(c,d)$, where $a,b,c,d\in\R$, $a<b$ and $c<d$, have the same cardinality.
+\item Show that:
+\begin{enumerate}
+\item If $A$ and $B$ are finite sets, then $A\cup B$ is finite.
+\item If $A_1,\ldots,A_n$ are finite sets, where $n\geq 1$, then $\displaystyle\bigcup_{i=1}^{n}A_i$ is finite.
+\end{enumerate}
+\item Prove that if $A$ is an infinite set and $|A|=|B|$, then $B$ is an infinite set.
+\end{enumerate}
+\end{document}

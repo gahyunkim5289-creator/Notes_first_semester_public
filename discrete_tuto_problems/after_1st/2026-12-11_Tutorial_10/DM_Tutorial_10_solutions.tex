@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT \hfill December 11, 2026\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+
+\begin{center}\Large\bfseries Tutorial 10 -- Solutions\\[4pt]\normalsize Induction, Fermat Numbers and Cardinality\end{center}
+
+\medskip\textbf{Induction and Fermat Numbers}
+\begin{enumerate}
+\item We prove by strong induction that every integer $n\geq 1$ has a representation
+\[
+n=\sum_{i=1}^{r}2^{v_i},\qquad 0\leq v_1<\cdots<v_r,
+\]
+where $r\geq1$ and the exponents are integers.
+
+\textbf{Base case ($n=1$).} We have $1=2^0$.
+
+\textbf{Inductive step.} Let $k\geq 1$ and assume that every integer $j$ with $1\leq j\leq k$ has such a representation. Consider $k+1$.
+
+\textit{Case 1: $k+1$ is even.} Put $m=(k+1)/2$. Since $1\leq m\leq k$, the induction hypothesis gives $m=\sum_{i=1}^{r}2^{v_i}$ with $0\leq v_1<\cdots<v_r$. Thus
+\[
+k+1=2m=\sum_{i=1}^{r}2^{v_i+1}.
+\]
+The exponents remain distinct and nonnegative.
+
+\textit{Case 2: $k+1$ is odd.} Then $k$ is even. By the induction hypothesis, $k=\sum_{i=1}^{r}2^{v_i}$ with $0\leq v_1<\cdots<v_r$. If $v_1=0$, then the first summand is $1$ and every remaining summand is even, contradicting the fact that $k$ is even. Hence $v_1\geq1$, and
+\[
+k+1=2^0+\sum_{i=1}^{r}2^{v_i}
+\]
+is a sum of distinct powers of two. This completes the strong induction.\hfill $\square$
+
+\item
+\begin{enumerate}
+\item Let $P(n)$ be the assertion $\prod_{i=0}^{n}F_i=F_{n+1}-2$.
+
+\textbf{Base case ($n=0$).} Since $F_0=3$ and $F_1=5$, we have $F_0=F_1-2$.
+
+\textbf{Inductive step.} Let $k\geq0$ and assume $P(k)$. Then
+\begin{align*}
+\prod_{i=0}^{k+1}F_i
+&=(F_{k+1}-2)F_{k+1}\\
+&=(2^{2^{k+1}}-1)(2^{2^{k+1}}+1)\\
+&=2^{2^{k+2}}-1=F_{k+2}-2.
+\end{align*}
+Thus $P(k+1)$ holds, and the identity follows by induction.\hfill $\square$
+
+\item Let $0\leq m<\ell$ and $d=\gcd(F_m,F_\ell)$. By (a), $F_m\mid\prod_{i=0}^{\ell-1}F_i=F_\ell-2$. Therefore $d\mid F_\ell-2$ and $d\mid F_\ell$, so $d\mid 2$. Since $F_\ell$ is odd, $d=1$. Hence any two distinct Fermat numbers are coprime.\hfill $\square$
+\end{enumerate}
+\end{enumerate}
+
+\newpage
+\textbf{Cardinality}
+\begin{enumerate}[resume]
+\item
+\begin{enumerate}
+\item Under the usual three-primary-color convention, $|A|=3$.
+\item $B=\{m,i,s,p\}$, so $|B|=4$.
+\item $C=\{6,7,8,9,10\}$, so $|C|=5$.
+\item $D=\{-10,-9,-8,-7,-6,6,7,8,9,10\}$, so $|D|=10$.
+\end{enumerate}
+\item
+\begin{enumerate}
+\item \textbf{Finite.} At a fixed time, Earth contains finitely many physical grains of sand.
+\item \textbf{Finite.} There are at most $26^5$ strings of five letters in the English alphabet.
+\item \textbf{Infinite.} For every integer $k\geq1$, the rational $1/2^k$ belongs to the set, and these rationals are pairwise distinct.
+\item \textbf{Finite.} Since $x^2+4x+5=(x+2)^2+1>0$ for every $x\in\R$, the set is empty and has cardinality zero.
+\end{enumerate}
+\item Define $f:(a,b)\to(c,d)$ by
+\[
+f(x)=c+\frac{d-c}{b-a}(x-a).
+\]
+For $x\in(a,b)$, we have $0<(x-a)/(b-a)<1$, so $c<f(x)<d$. Thus $f$ is well-defined. Since its slope is positive, $f$ is injective. For any $y\in(c,d)$, let
+\[
+x=a+\frac{b-a}{d-c}(y-c).
+\]
+Then $a<x<b$ and substitution gives $f(x)=y$. Hence $f$ is surjective, so it is a bijection. Therefore $|(a,b)|=|(c,d)|$.\hfill $\square$
+
+\item
+\begin{enumerate}
+\item Since $A$ and $B$ are finite, $B\setminus A$ is finite. The disjoint union $A\cup B=A\cup(B\setminus A)$ has at most $|A|+|B|$ elements. Thus $A\cup B$ is finite.\hfill $\square$
+\item We proceed by induction on $n$. For $n=1$, the union is $A_1$, which is finite. Assume that the union of any $k\geq1$ finite sets is finite. Given finite sets $A_1,\ldots,A_{k+1}$, the set $\bigcup_{i=1}^{k}A_i$ is finite by the induction hypothesis, and $A_{k+1}$ is finite by assumption. By (a),
+\[
+\bigcup_{i=1}^{k+1}A_i=\left(\bigcup_{i=1}^{k}A_i\right)\cup A_{k+1}
+\]
+is finite. The result follows by induction.\hfill $\square$
+\end{enumerate}
+\item Since $|A|=|B|$, there is a bijection $\sigma:A\to B$. If $B$ were finite, then $A$ would have the same finite cardinality, a contradiction. Thus $B$ is infinite.
+
+\textit{Classroom proof.} Using the course's proper-subset characterization of infinity, let $i:A\to X$ be an injection with $X\subsetneq A$. Put $Y=\sigma[X]$. Because $\sigma$ is injective and $X\subsetneq A$, we have $Y\subsetneq B$. Define
+\[
+j:B\to Y,\qquad j=\sigma|_X\circ i\circ\sigma^{-1}.
+\]
+Each factor is injective, so $j$ is an injection into a proper subset of $B$. Thus $B$ is infinite (indeed Dedekind-infinite).\hfill $\square$
+\end{enumerate}
+\end{document}
