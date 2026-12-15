@@ -108,7 +108,7 @@
 \vspace{4pt}
 {\normalsize October--December 2026\par}
 \vspace{12pt}
-Seventeen lectures, 7 October--9 December 2026. Definitions, results, proofs and examples, with selected explanatory remarks. Supplementary arguments and exercises are marked where appropriate. Numbered results share a chapter-based counter; extended lecture proofs retain their original subheadings.\par
+Eighteen lectures, 7 October--15 December 2026. Definitions, results, proofs and examples, with selected explanatory remarks. Supplementary arguments and exercises are marked where appropriate. Numbered results share a chapter-based counter; extended lecture proofs retain their original subheadings.\par
 \vspace{8pt}
 {\large\bfseries Contents\par}
 \makeatletter\@starttoc{toc}\makeatother
@@ -9151,4 +9151,800 @@ The order of choices is \(M\mapsto\delta\mapsto x\) (or
 must work for all admissible points in that neighborhood. Merely finding
 points arbitrarily close to \(a\) at which \(f\) is arbitrarily large
 would not establish a positive infinite limit.
+
+\chapter{Infinite Limits, Limits at Infinity and Continuous
+Functions}\label{ch-infinite-limits-at-infinity-and-continuity}
+
+\emph{15 December 2026}
+
+\section{Infinite Limits (continued)}\label{infinite-limits-continued-dec15}
+
+Recall the definitions of positive and negative infinite function limits
+at a finite accumulation point from Chapter~17. In the positive case,
+the output must eventually exceed every real threshold; in the negative
+case, it must eventually lie below every real threshold.
+
+\subsection{Definition --- One-sided infinite limits}
+\label{definition-one-sided-infinite-limits-dec15}
+
+Let \(D\subseteq\mathbb R\), let \(f:D\to\mathbb R\), and let
+\(a\in\mathbb R\). As before, write
+
+\[D_+:=D\cap(a,+\infty),\qquad D_-:=D\cap(-\infty,a).\]
+
+Assume that \(a\) is an accumulation point of \(D_+\). We write
+
+\[\lim_{x\to a^+}f(x)=+\infty\]
+
+if
+
+\[\lim_{x\to a}(f|_{D_+})(x)=+\infty.\]
+
+Equivalently,
+
+\[\forall M\in\mathbb R\;\exists\delta>0\;\forall x\in D:
+\quad a<x<a+\delta\implies f(x)>M.\]
+
+The other three one-sided infinite limits are defined similarly.
+
+\textbf{Supplement (remaining definitions).} Provided that \(a\) is an
+accumulation point of the corresponding restricted domain,
+
+\[\begin{aligned}
+\lim_{x\to a^-}f(x)=+\infty
+&\iff \lim_{x\to a}(f|_{D_-})(x)=+\infty,\\
+\lim_{x\to a^+}f(x)=-\infty
+&\iff \lim_{x\to a}(f|_{D_+})(x)=-\infty,\\
+\lim_{x\to a^-}f(x)=-\infty
+&\iff \lim_{x\to a}(f|_{D_-})(x)=-\infty.
+\end{aligned}\]
+
+The corresponding input conditions are \(a-\delta<x<a\) for the left
+side and \(a<x<a+\delta\) for the right side. For negative infinite
+output, the required inequality is \(f(x)<m\) for an arbitrary real
+threshold \(m\).
+
+\begin{remark}
+One-sided infinite limits are ordinary infinite limits of restrictions,
+just as finite one-sided limits are ordinary finite limits of
+restrictions. The inequalities defining the input neighborhoods already
+exclude \(a\). The accumulation-point hypothesis must hold for the
+particular side under consideration.
+\end{remark}
+
+\subsection{Example --- Infinite limit of the reciprocal square}
+\label{example-infinite-limit-reciprocal-square-dec15}
+
+Let \(f:\mathbb R\setminus\{0\}\to\mathbb R\) be given by
+\(f(x)=1/x^2\). Then
+
+\[\lim_{x\to0}\frac1{x^2}=+\infty.\]
+
+\begin{proof}
+Let \(M\in\mathbb R\) be arbitrary.
+
+\textbf{Case 1.} If \(M\le0\), take \(\delta=1\). For every
+\(x\in\mathbb R\setminus\{0\}\) with \(|x|<\delta\),
+
+\[\frac1{x^2}>0\ge M.\]
+
+\textbf{Case 2.} If \(M>0\), take
+
+\[\delta=\frac1{\sqrt M}.\]
+
+For every \(x\in\mathbb R\setminus\{0\}\) with \(|x|<\delta\),
+
+\[0<x^2<\delta^2=\frac1M,\]
+
+and therefore \(1/x^2>M\).
+
+In either case, the required implication holds. Hence
+\(\lim_{x\to0}1/x^2=+\infty\).
+\end{proof}
+
+\begin{strategy}
+For \(M>0\), start with the desired output condition. For \(x\ne0\),
+
+\[\frac1{x^2}>M
+\iff x^2<\frac1M
+\iff |x|<\frac1{\sqrt M}.\]
+
+This determines the choice of \(\delta\). When \(M\le0\), the positivity
+of the function is sufficient, so any positive radius works. The case
+distinction is necessary for the particular formula \(1/\sqrt M\).
+\end{strategy}
+
+\subsection{Example --- One-sided infinite limits of the reciprocal
+function}\label{example-one-sided-infinite-reciprocal-dec15}
+
+For \(f(x)=1/x\) on \(\mathbb R\setminus\{0\}\),
+
+\[\lim_{x\to0^+}\frac1x=+\infty,\qquad
+\lim_{x\to0^-}\frac1x=-\infty.\]
+
+\subsubsection{Proof of the right-hand limit}
+
+Let \(M\in\mathbb R\) be arbitrary. If \(M\le0\), take \(\delta=1\).
+For \(0<x<\delta\), we have \(1/x>0\ge M\).
+
+If \(M>0\), take \(\delta=1/M\). For every \(x\) satisfying
+\(0<x<\delta\),
+
+\[0<x<\frac1M\implies\frac1x>M.\]
+
+Hence \(\lim_{x\to0^+}1/x=+\infty\). \(\square\)
+
+\subsubsection{Proof of the left-hand limit (supplement)}
+
+Let \(m\in\mathbb R\) be arbitrary. If \(m\ge0\), take \(\delta=1\).
+For \(-\delta<x<0\), we have \(1/x<0\le m\).
+
+If \(m<0\), take \(\delta=-1/m>0\). For every \(x\) satisfying
+\(-\delta<x<0\),
+
+\[0<-x<\frac1{-m}\implies\frac1{-x}>-m
+\implies\frac1x<m.\]
+
+Thus \(\lim_{x\to0^-}1/x=-\infty\). \(\square\)
+
+\begin{remark}
+The reciprocal function has branches on opposite sides of the
+horizontal axis. Near zero, the right branch diverges to \(+\infty\)
+and the left branch diverges to \(-\infty\). By contrast, the reciprocal
+square diverges to \(+\infty\) from both sides.
+\end{remark}
+
+\subsection{Sequential Characterization of infinite limits}
+
+\begin{proposition}\label{prop-sequential-characterization-infinite-function-limits-dec15}
+Let \(D\subseteq\mathbb R\), let \(a\) be an accumulation point of
+\(D\), and let \(f:D\to\mathbb R\).
+
+Then
+
+\[\lim_{x\to a}f(x)=+\infty\]
+
+if and only if for every sequence \((x_n)\) in \(D\setminus\{a\}\)
+such that \(x_n\to a\),
+
+\[\lim_{n\to\infty}f(x_n)=+\infty.\]
+\end{proposition}
+
+\subsubsection{Proof of the forward direction}
+
+Assume that
+
+\[\lim_{x\to a}f(x)=+\infty.\]
+
+Let \((x_n)\) be an arbitrary sequence in \(D\setminus\{a\}\) such
+that \(x_n\to a\).
+
+Let \(M>0\) be arbitrary. There exists \(\delta>0\) such that, for
+every \(x\in D\setminus\{a\}\),
+
+\[|x-a|<\delta\implies f(x)>M.\]
+
+Since \(x_n\to a\), there exists \(N\in\mathbb N\) such that
+
+\[|x_n-a|<\delta\qquad\text{for every }n\ge N.\]
+
+Consequently,
+
+\[f(x_n)>M\qquad\text{for every }n\ge N.\]
+
+Hence \(f(x_n)\to+\infty\). \(\square\)
+
+\begin{remark}
+It is sufficient to verify the defining condition for positive
+thresholds. For any real \(M\), the positive threshold
+\(\max\{1,M\}\) is at least \(M\). The corresponding output inequality
+therefore implies the required inequality for \(M\).
+\end{remark}
+
+\subsubsection{Proof of the converse}
+
+Assume that every sequence \((x_n)\) in \(D\setminus\{a\}\) with
+\(x_n\to a\) satisfies \(f(x_n)\to+\infty\).
+
+Suppose, for a contradiction, that the asserted positive infinite
+function limit does not hold. By negating its definition,
+
+\[\exists M\in\mathbb R\;\forall\delta>0\;
+\exists x\in D\setminus\{a\}:
+\quad |x-a|<\delta\ \land\ f(x)\le M.\]
+
+For each \(n\in\mathbb N\), take \(\delta=1/n\) and choose a
+corresponding \(x_n\in D\setminus\{a\}\). Then
+
+\[|x_n-a|<\frac1n,\qquad f(x_n)\le M.\]
+
+The first inequality implies \(x_n\to a\), so by assumption
+\(f(x_n)\to+\infty\). The second inequality holds for every
+\(n\in\mathbb N\), which contradicts divergence to \(+\infty\).
+
+Therefore \(\lim_{x\to a}f(x)=+\infty\). \(\square\)
+
+\begin{remark}
+The forward implication has the order of dependence
+\(M\mapsto\delta\mapsto N\). In the converse, the negation supplies
+a fixed threshold \(M\) and a violating point for every positive
+radius. As in the finite sequential characterization of Chapter~16,
+the radii \(1/n\) construct an input sequence converging to \(a\).
+Only the output condition has changed.
+\end{remark}
+
+\textbf{Supplement.} The analogous characterization for negative
+infinite limits follows by applying the positive case to \(-f\),
+or by reversing the output inequalities in the preceding proof.
+
+\subsection{Comparison}
+
+\begin{proposition}\label{prop-comparison-infinite-function-limits-dec15}
+Let \(D\subseteq\mathbb R\), let \(f,g:D\to\mathbb R\), and let
+\(a\) be an accumulation point of \(D\). Suppose there exists \(r>0\)
+such that
+
+\[f(x)\le g(x)\qquad
+\text{for every }x\in D\setminus\{a\}\text{ with }|x-a|<r.\]
+
+Then:
+
+\textbf{(1)} If \(\lim_{x\to a}f(x)=+\infty\), then
+\(\lim_{x\to a}g(x)=+\infty\).
+
+\textbf{(2)} If \(\lim_{x\to a}g(x)=-\infty\), then
+\(\lim_{x\to a}f(x)=-\infty\).
+\end{proposition}
+
+\subsubsection{Proof of (1)}
+
+Let \(M\in\mathbb R\) be arbitrary. Since \(f(x)\to+\infty\) as
+\(x\to a\), there exists \(\delta_0>0\) such that, for every
+\(x\in D\setminus\{a\}\),
+
+\[|x-a|<\delta_0\implies f(x)>M.\]
+
+Set
+
+\[\delta:=\min\{\delta_0,r\}>0.\]
+
+For every \(x\in D\setminus\{a\}\) satisfying \(|x-a|<\delta\),
+both the limit condition and the local comparison apply. Hence
+
+\[g(x)\ge f(x)>M.\]
+
+Thus \(\lim_{x\to a}g(x)=+\infty\). \(\square\)
+
+\subsubsection{Proof of (2) (supplement)}
+
+The second proof is analogous. Let \(m\in\mathbb R\) be arbitrary.
+Since \(g(x)\to-\infty\) as \(x\to a\), there exists \(\delta_0>0\)
+such that, for every admissible \(x\) with \(|x-a|<\delta_0\),
+one has \(g(x)<m\).
+
+Set \(\delta=\min\{\delta_0,r\}\). For every admissible \(x\) with
+\(|x-a|<\delta\),
+
+\[f(x)\le g(x)<m.\]
+
+Therefore \(\lim_{x\to a}f(x)=-\infty\). \(\square\)
+
+\begin{remark}
+The smaller radius ensures that the output estimate and the order
+hypothesis both hold. Unlike finite order preservation, the Comparison
+Proposition establishes the infinite limit of a function without
+assuming its existence in advance. The direction of the inequality
+is essential.
+\end{remark}
+
+\subsection{Remark --- One-sided versions}
+
+The preceding assertions also hold for one-sided limits. Indeed,
+apply the corresponding result to the restriction of the functions to
+\(D_+\) or \(D_-\), subject to the appropriate accumulation-point
+hypothesis.
+
+\subsection{Operations on infinite limits}
+
+The rules for sums, products, quotients and scalar multiplication of
+limits remain valid in the infinite cases whenever the corresponding
+limit operation is defined.
+
+For example, the conventions include
+
+\[\begin{aligned}
+(+\infty)+(+\infty)&=+\infty,\\
+(+\infty)\cdot c&=+\infty &&(c>0),\\
+(+\infty)\cdot c&=-\infty &&(c<0).
+\end{aligned}\]
+
+Thus, for instance, if
+
+\[\lim_{x\to a}f(x)=+\infty,\qquad
+\lim_{x\to a}g(x)=+\infty,\]
+
+then \(\lim_{x\to a}(f+g)(x)=+\infty\).
+
+\textbf{Supplement.} The arithmetic rules can be transferred from
+sequence limits by the sequential characterizations. As a direct
+verification of the displayed sum rule, given \(M\in\mathbb R\),
+choose radii \(\delta_1,\delta_2>0\) such that the two functions exceed
+\(M/2\) in their respective punctured neighborhoods. For
+\(\delta=\min\{\delta_1,\delta_2\}\) and every admissible input with
+\(|x-a|<\delta\),
+
+\[f(x)+g(x)>M/2+M/2=M.\]
+
+Hence the sum diverges to \(+\infty\). \(\square\)
+
+\begin{remark}
+The symbols \(+\infty\) and \(-\infty\) describe limiting behavior,
+not real function values. The rules apply only when the corresponding
+sequence-limit rule is valid and, for a quotient, the expression is
+defined on the relevant domain. They do not assign a value to an
+indeterminate form.
+\end{remark}
+
+\subsection{Remark --- Indeterminate forms}
+
+No conclusion follows from the following forms alone:
+
+\[(+\infty)\cdot0,\qquad (+\infty)-(+\infty),\qquad
+\frac{+\infty}{+\infty},\qquad \frac00,\quad\text{etc.}\]
+
+\textbf{Supplement.} An indeterminate form does not mean that the
+limit necessarily fails to exist; the component limits simply do not
+determine it. For example, as \(x\to0^+\),
+
+\[\frac1x-\frac1x=0,\qquad
+\frac2x-\frac1x=\frac1x,\qquad
+\left(\frac1x+1\right)-\frac1x=1.\]
+
+All three differences have the formal type \(+\infty-(+\infty)\),
+but their limits are \(0,+\infty,1\), respectively.
+
+\section{Limits at Infinity}\label{limits-at-infinity-dec15}
+
+\subsection{Definition --- Finite limits at infinity}
+\label{definition-finite-limits-at-infinity-dec15}
+
+Let \(D\subseteq\mathbb R\) be unbounded above, that is,
+
+\[\forall M\in\mathbb R\;\exists x\in D:\quad x>M.\]
+
+Let \(f:D\to\mathbb R\) and \(L\in\mathbb R\). We write
+
+\[\lim_{x\to+\infty}f(x)=L\]
+
+if
+
+\[\forall\varepsilon>0\;\exists A\in\mathbb R\;\forall x\in D:
+\quad x>A\implies |f(x)-L|<\varepsilon.\]
+
+Similarly, if \(D\) is unbounded below, we write
+
+\[\lim_{x\to-\infty}f(x)=L\]
+
+if
+
+\[\forall\varepsilon>0\;\exists A\in\mathbb R\;\forall x\in D:
+\quad x<A\implies |f(x)-L|<\varepsilon.\]
+
+\begin{remark}
+For positive infinity, the graph must lie within the strip between
+\(L-\varepsilon\) and \(L+\varepsilon\) at every domain point beyond
+the threshold \(A\). The domain need not contain an entire ray; it
+need only be unbounded in the required direction.
+\end{remark}
+
+\textbf{Supplement.} Unboundedness plays the role of the
+accumulation-point hypothesis at a finite point. If \(D\) were bounded
+above, an upper bound could be chosen as \(A\); there would then be
+no admissible input \(x>A\), and the defining implication would hold
+vacuously for every proposed limit.
+
+\subsection{Example --- Reciprocal function at positive infinity}
+\label{example-reciprocal-at-infinity-dec15}
+
+Let \(f:\mathbb R\setminus\{0\}\to\mathbb R\setminus\{0\}\) be
+given by \(f(x)=1/x\). Then
+
+\[\lim_{x\to+\infty}\frac1x=0.\]
+
+\begin{proof}
+Let \(\varepsilon>0\) be arbitrary. Choose \(A=1/\varepsilon>0\).
+For every \(x\in\mathbb R\setminus\{0\}\) satisfying \(x>A\),
+
+\[\left|\frac1x-0\right|=\frac1x<\frac1A=\varepsilon.\]
+
+Therefore \(\lim_{x\to+\infty}1/x=0\).
+\end{proof}
+
+\begin{remark}
+The choice \(A=1/\varepsilon\) is obtained by solving the desired
+output inequality \(1/x<\varepsilon\) for positive \(x\). The limit
+zero does not belong to the image of the reciprocal function, but
+a limit need not be attained.
+\end{remark}
+
+\subsection{Definition --- Infinite limits at infinity}
+\label{definition-infinite-limits-at-infinity-dec15}
+
+Let \(D\subseteq\mathbb R\) be unbounded above and let
+\(f:D\to\mathbb R\). We write
+
+\[\lim_{x\to+\infty}f(x)=+\infty\]
+
+if
+
+\[\forall M\in\mathbb R\;\exists A\in\mathbb R\;\forall x\in D:
+\quad x>A\implies f(x)>M.\]
+
+If \(D\) is unbounded below, we write
+
+\[\lim_{x\to-\infty}f(x)=+\infty\]
+
+if
+
+\[\forall M\in\mathbb R\;\exists A\in\mathbb R\;\forall x\in D:
+\quad x<A\implies f(x)>M.\]
+
+The cases with negative infinite output are defined similarly.
+
+\textbf{Supplement (remaining definitions).} For \(D\) unbounded above,
+
+\[\lim_{x\to+\infty}f(x)=-\infty\]
+
+if
+
+\[\forall m\in\mathbb R\;\exists A\in\mathbb R\;\forall x\in D:
+\quad x>A\implies f(x)<m.\]
+
+For \(D\) unbounded below,
+
+\[\lim_{x\to-\infty}f(x)=-\infty\]
+
+if
+
+\[\forall m\in\mathbb R\;\exists A\in\mathbb R\;\forall x\in D:
+\quad x<A\implies f(x)<m.\]
+
+\begin{remark}
+The sign of the input infinity determines the direction of the tail
+of the domain. The sign of the output infinity determines whether the
+function must eventually exceed every real threshold or lie below
+every real threshold. These are independent choices.
+\end{remark}
+
+\subsection{Sequential Characterization of limits at infinity}
+
+\begin{proposition}\label{prop-sequential-characterization-at-infinity-dec15}
+Let \(D\subseteq\mathbb R\) be unbounded above, let \(f:D\to\mathbb R\),
+and let \(L\in\mathbb R\cup\{-\infty,+\infty\}\).
+
+Then
+
+\[\lim_{x\to+\infty}f(x)=L\]
+
+if and only if for every sequence \((x_n)\) in \(D\) satisfying
+\(x_n\to+\infty\), one has
+
+\[\lim_{n\to\infty}f(x_n)=L.\]
+
+The analogous assertions hold for \(x\to-\infty\) when \(D\) is
+unbounded below.
+\end{proposition}
+
+The result is stated in the lecture. The following argument is a
+supplement based on the earlier sequential characterizations.
+
+\subsubsection{Proof for a finite output at positive infinity
+(supplement)}
+
+\textbf{Forward implication.} Suppose
+\(\lim_{x\to+\infty}f(x)=L\), where \(L\in\mathbb R\). Let
+\((x_n)\) be an arbitrary sequence in \(D\) with \(x_n\to+\infty\).
+
+Given \(\varepsilon>0\), choose \(A\in\mathbb R\) such that
+
+\[x\in D,\quad x>A\implies |f(x)-L|<\varepsilon.\]
+
+There exists \(N\in\mathbb N\) such that \(x_n>A\) for all \(n\ge N\).
+Hence \(|f(x_n)-L|<\varepsilon\) for all \(n\ge N\), proving
+\(f(x_n)\to L\).
+
+\textbf{Reverse implication.} Assume the sequential condition.
+Suppose the asserted function limit fails. Its negation is
+
+\[\exists\varepsilon_0>0\;\forall A\in\mathbb R\;\exists x\in D:
+\quad x>A\ \land\ |f(x)-L|\ge\varepsilon_0.\]
+
+For each \(n\in\mathbb N\), choose a corresponding point with \(A=n\):
+
+\[x_n>n,\qquad |f(x_n)-L|\ge\varepsilon_0.\]
+
+Then \(x_n\to+\infty\), but \(f(x_n)\) cannot converge to \(L\).
+This contradicts the sequential condition. \(\square\)
+
+\subsubsection{Proof for a positive infinite output at positive
+infinity (supplement)}
+
+\textbf{Forward implication.} Suppose
+\(\lim_{x\to+\infty}f(x)=+\infty\). Let \((x_n)\) be an arbitrary
+sequence in \(D\) with \(x_n\to+\infty\). Given \(M\in\mathbb R\),
+choose \(A\) such that \(f(x)>M\) for all \(x\in D\) with \(x>A\).
+Since \(x_n\to+\infty\), there exists \(N\) such that \(x_n>A\)
+for all \(n\ge N\). Hence \(f(x_n)>M\) for all \(n\ge N\),
+which proves \(f(x_n)\to+\infty\).
+
+\textbf{Reverse implication.} If the asserted function limit fails,
+then
+
+\[\exists M\in\mathbb R\;\forall A\in\mathbb R\;\exists x\in D:
+\quad x>A\ \land\ f(x)\le M.\]
+
+For every \(n\in\mathbb N\), choose \(x_n\in D\) with
+
+\[x_n>n,\qquad f(x_n)\le M.\]
+
+Then \(x_n\to+\infty\), but \(f(x_n)\not\to+\infty\), contradicting
+the sequential condition. \(\square\)
+
+\textbf{Supplement (remaining cases).} For negative infinite output,
+apply the positive-output case to \(-f\), or reverse the output
+inequalities. For negative infinite input, use the condition \(x<A\);
+in the converse choose \(A=-n\), obtaining \(x_n<-n\). The other
+steps are the same.
+
+\begin{strategy}
+The converse of a sequential characterization is proved by constructing
+a sequence of violating inputs. At a finite point, choose
+\(0<|x_n-a|<1/n\); at positive infinity choose \(x_n>n\);
+at negative infinity choose \(x_n<-n\). In every case the input
+sequence has the required limiting behavior, while a fixed violation
+of the output condition prevents the asserted output limit.
+\end{strategy}
+
+\subsection{Operations on limits at infinity}
+
+The rules for sums, scalar multiples, products and quotients hold also
+for limits at infinity, with the usual conventions for infinite limits.
+For example, if \(f(x)\to L\) and \(g(x)\to T\) as \(x\to+\infty\),
+where \(L,T\in\mathbb R\), then
+
+\[\lim_{x\to+\infty}f(x)g(x)=LT.\]
+
+\textbf{Supplement.} For the finite cases, let \((x_n)\) be an
+arbitrary sequence in the common domain with \(x_n\to+\infty\).
+By the preceding proposition, \(f(x_n)\to L\) and \(g(x_n)\to T\).
+Apply the arithmetic rules for sequence limits and return to function
+limits by the reverse implication of the proposition. This gives
+the sum, scalar-multiple and product rules and, when \(T\ne0\) and the
+quotient is defined, the quotient rule. The same transfer works for
+the valid infinite-limit operations. The corresponding rules at
+negative infinity follow in the same manner.
+
+\subsection{Comparison at infinity}
+
+\begin{proposition}\label{prop-comparison-at-infinity-dec15}
+Let \(D\subseteq\mathbb R\) be unbounded above and let
+\(f,g:D\to\mathbb R\). Suppose there exists \(A\in\mathbb R\) such that
+
+\[\forall x\in D:\quad x>A\implies f(x)\le g(x).\]
+
+Then:
+
+\textbf{(1)} If \(\lim_{x\to+\infty}f(x)=+\infty\), then
+\(\lim_{x\to+\infty}g(x)=+\infty\).
+
+\textbf{(2)} If \(\lim_{x\to+\infty}g(x)=-\infty\), then
+\(\lim_{x\to+\infty}f(x)=-\infty\).
+
+The analogous assertions hold at negative infinity.
+\end{proposition}
+
+\subsubsection{Proof (supplement)}
+
+For (1), let \(M\in\mathbb R\) be arbitrary. Choose \(B\in\mathbb R\)
+such that \(f(x)>M\) for all \(x\in D\) with \(x>B\).
+Set \(C=\max\{A,B\}\). Then, for every \(x\in D\) with \(x>C\),
+
+\[g(x)\ge f(x)>M.\]
+
+Hence \(g(x)\to+\infty\) as \(x\to+\infty\).
+
+For (2), given \(m\in\mathbb R\), choose \(B\) such that \(g(x)<m\)
+for all \(x\in D\) with \(x>B\). With \(C=\max\{A,B\}\), for
+every \(x\in D\) with \(x>C\),
+
+\[f(x)\le g(x)<m.\]
+
+Thus \(f(x)\to-\infty\) as \(x\to+\infty\). At negative infinity,
+the order assumption and output condition hold on lower tails,
+so take the minimum of the two thresholds instead. \(\square\)
+
+\begin{remark}
+For a finite point one takes a minimum of radii; for positive
+infinity one takes a maximum of thresholds; for negative infinity
+one takes a minimum of thresholds. These choices all restrict the
+inputs to a set on which both required conditions hold.
+\end{remark}
+
+\subsection{Sandwich Theorem at infinity}
+
+\begin{theorem}\label{thm-sandwich-at-infinity-dec15}
+Let \(D\subseteq\mathbb R\) be unbounded above and let
+\(f,g,h:D\to\mathbb R\). Suppose there exists \(A\in\mathbb R\)
+such that
+
+\[\forall x\in D:\quad x>A\implies f(x)\le g(x)\le h(x).\]
+
+If
+
+\[\lim_{x\to+\infty}f(x)=L=\lim_{x\to+\infty}h(x),\qquad L\in\mathbb R,\]
+
+then
+
+\[\lim_{x\to+\infty}g(x)=L.\]
+\end{theorem}
+
+\subsubsection{Proof (supplement)}
+
+Let \(\varepsilon>0\) be arbitrary. Choose \(B_f,B_h\in\mathbb R\)
+such that
+
+\[\begin{aligned}
+x\in D,\quad x>B_f&\implies L-\varepsilon<f(x)<L+\varepsilon,\\
+x\in D,\quad x>B_h&\implies L-\varepsilon<h(x)<L+\varepsilon.
+\end{aligned}\]
+
+Set \(C=\max\{A,B_f,B_h\}\). For every \(x\in D\) with \(x>C\),
+
+\[L-\varepsilon<f(x)\le g(x)\le h(x)<L+\varepsilon.\]
+
+Hence \(|g(x)-L|<\varepsilon\), which proves the assertion.
+\(\square\)
+
+\begin{remark}
+The common limit of the two outer functions is assumed; the
+existence and value of the middle limit are conclusions. The
+corresponding theorem at negative infinity follows by working on
+lower tails. Alternatively, the result follows from the Sandwich
+Theorem for sequences and the sequential characterization.
+\end{remark}
+
+\subsection{Example --- Rationalization and the Sandwich Theorem}
+\label{example-rationalization-sandwich-dec15}
+
+Determine
+
+\[\lim_{x\to+\infty}\left(\sqrt{x^2+1}-x\right).\]
+
+Observe that
+
+\[\begin{aligned}
+(\sqrt{x^2+1}-x)(\sqrt{x^2+1}+x)
+&=x^2+1-x^2\\
+&=1.
+\end{aligned}\]
+
+Consequently,
+
+\[\sqrt{x^2+1}-x=\frac1{\sqrt{x^2+1}+x}.\]
+
+For \(x>0\), we have \(\sqrt{x^2+1}>x\), and therefore
+
+\[0<\frac1{\sqrt{x^2+1}+x}\le\frac1{2x}.\]
+
+On the common domain \((0,+\infty)\), the lower and upper
+functions are \(0\) and \(1/(2x)\), respectively. By the reciprocal
+function example and scalar multiplication,
+
+\[\lim_{x\to+\infty}0=0=\lim_{x\to+\infty}\frac1{2x}.\]
+
+The Sandwich Theorem gives
+
+\[\lim_{x\to+\infty}\left(\sqrt{x^2+1}-x\right)=0.\]
+
+\begin{strategy}
+The expression has the indeterminate form \(+\infty-(+\infty)\).
+Rationalization retains the cancellation that would be lost if the
+two terms were considered separately. It gives a positive reciprocal
+whose denominator exceeds \(2x\) for \(x>0\). The non-strict upper
+bound is sufficient for the Sandwich Theorem.
+\end{strategy}
+
+\begin{remark}
+The denominator \(\sqrt{x^2+1}+x\) is positive for every real \(x\),
+since \(\sqrt{x^2+1}>|x|\). Restricting to positive inputs for the
+comparison does not affect a limit at positive infinity.
+\end{remark}
+
+\section{Continuous Functions}\label{continuous-functions-dec15}
+
+\subsection{Definition --- Continuity at a point and on a domain}
+\label{definition-continuity-at-a-point-and-on-domain-dec15}
+
+Let \(D\subseteq\mathbb R\), let \(a\in D\), and let
+\(f:D\to\mathbb R\).
+
+We say that \(f\) is \textbf{continuous at \(a\)} if
+
+\[\forall\varepsilon>0\;\exists\delta>0\;\forall x\in D:
+\quad |x-a|<\delta\implies |f(x)-f(a)|<\varepsilon.\]
+
+We say that \(f\) is \textbf{continuous on \(D\)} if it is continuous
+at every point of \(D\).
+
+\begin{remark}
+The point \(a\) must belong to \(D\), since \(f(a)\) occurs in the
+definition. In contrast with the definition of a function limit at a
+finite point, no accumulation-point hypothesis is required and the
+quantified inputs include \(a\). Continuity on \(D\) is a pointwise
+condition: the radius may depend on \(a\) as well as on
+\(\varepsilon\).
+\end{remark}
+
+\subsection{Continuity and function limits}
+
+\begin{proposition}\label{prop-continuity-and-function-limits-dec15}
+Let \(f:D\to\mathbb R\) and suppose that \(a\in D\) is an
+accumulation point of \(D\). Then
+
+\[f\text{ is continuous at }a
+\iff \lim_{x\to a}f(x)=f(a).\]
+\end{proposition}
+
+\subsubsection{Example --- A domain with an isolated point}
+\label{example-isolated-point-continuity-dec15}
+
+Consider
+
+\[D=(0,1)\cup\{2\}.\]
+
+The set of accumulation points of \(D\) is \([0,1]\). The preceding
+proposition therefore applies precisely at points
+
+\[a\in D\cap[0,1]=(0,1).\]
+
+\subsubsection{Proof of the proposition}
+
+The two definitions impose the same condition for \(x\ne a\).
+
+For \(x=a\), the condition in the definition of continuity is
+automatically satisfied, since for every \(\varepsilon>0\),
+
+\[|f(a)-f(a)|=0<\varepsilon.\]
+
+Hence the conditions are equivalent. \(\square\)
+
+\begin{remark}
+The membership assumption ensures that \(f(a)\) is defined. The
+accumulation-point assumption ensures that the ordinary function-limit
+expression is defined in the sense used in this course. The proof
+requires no additional limit theorem: the same radius works in both
+definitions.
+\end{remark}
+
+\textbf{Supplement (continuity at an isolated point).} For the
+domain \(D=(0,1)\cup\{2\}\), every function \(f:D\to\mathbb R\)
+is continuous at \(2\). Indeed, given \(\varepsilon>0\), take
+\(\delta=1/2\). If \(x\in D\) and \(|x-2|<\delta\), then \(x=2\),
+so
+
+\[|f(x)-f(2)|=0<\varepsilon.\]
+
+The argument works at any isolated point of a domain by choosing a
+radius whose punctured neighborhood contains no domain point.
+
+\begin{remark}
+At \(2\), the ordinary function limit is not defined under the
+accumulation-point convention of the course, but continuity is
+defined and holds automatically. At \(0\) and \(1\), function limits
+relative to \(D\) may be considered, but continuity at those points
+is not defined because they do not belong to \(D\). At an interior
+point of \((0,1)\), both notions are available and the proposition
+relates them.
+\end{remark}
+
 \end{document}
