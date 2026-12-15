@@ -5,118 +5,175 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Notes</title>
   <style>
-    body { max-width: 42rem; margin: 4rem auto; padding: 0 1.5rem 4rem; background: #faf8f3; color: #39372f; font: 16px/1.6 Georgia, serif; }
-    img { width: 120px; height: 120px; object-fit: cover; object-position: 65% 70%; border-radius: 50%; }
-    h1 { margin-bottom: 0; }
-    h2 { margin-top: 2.5rem; }
-    h3 { margin-bottom: .3rem; }
-    h4 { margin: 1rem 0 .2rem; }
-    p { color: #625f54; }
-    a { color: #665a3e; }
-    li { margin: .25rem 0; }
-    details { margin-top: 2.5rem; }
-    summary { cursor: pointer; font-size: 1.5rem; }
-    .updated { margin: 1.5rem 0; font-size: 1.25rem; font-weight: bold; color: #39372f; }
-
-    .tutorials .tutorial-note { margin: .5rem 0 1.25rem; }
-    .tutorial-period { margin-top: .8rem; border-top: 1px solid #e4e0d6; padding-top: .7rem; }
-    .tutorial-period > summary { font-size: 1rem; font-weight: bold; }
-    .tutorial-period > summary small { margin-left: .4rem; font-weight: normal; color: #777267; }
+    :root { color-scheme: light; --paper: #faf8f3; --ink: #39372f; --muted: #625f54; --line: #e4e0d6; --link: #665a3e; }
+    * { box-sizing: border-box; }
+    body { max-width: 46rem; margin: 3.5rem auto; padding: 0 1.5rem 3rem; background: var(--paper); color: var(--ink); font: 16px/1.6 Georgia, serif; }
+    header img { width: 120px; height: 120px; object-fit: cover; object-position: 65% 70%; border-radius: 50%; display: block; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: .8rem 0 .6rem; }
+    h2 { font-size: 1.45rem; line-height: 1.3; margin: 0 0 .7rem; }
+    p { margin: .55rem 0; color: var(--muted); }
+    a { color: var(--link); text-underline-offset: .17em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible, summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    small, .note { font-size: .85rem; color: var(--muted); }
+    .updated { margin: 1rem 0 0; font-size: .9rem; }
+    .course { margin-top: 1.8rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+    .course-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .95rem; margin: .7rem 0; }
+    .course-links a:first-child { font-weight: bold; }
+    .course-links a:not(:first-child) { font-size: .9rem; }
+    details { margin-top: .9rem; }
+    summary { cursor: pointer; font-weight: bold; padding: .25rem 0; }
+    summary small { margin-left: .35rem; font-weight: normal; }
+    .tutorials > summary, .practice > summary { font-size: 1.1rem; }
+    .tutorial-period, .practice-scope { margin: .65rem 0 0 .8rem; padding: .45rem 0 0 .8rem; border-left: 1px solid var(--line); }
+    .tutorial-period > summary, .practice-scope > summary { font-size: 1rem; }
     .collection { margin: .75rem 0; font-size: .95rem; }
-    .tutorial-list { list-style: none; margin: .65rem 0 0; padding: 0; }
-    .tutorial-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1rem; padding: .5rem 0; margin: 0; border-bottom: 1px solid #e9e5db; }
+    .tutorial-list, .practice-list { list-style: none; margin: .45rem 0 0; padding: 0; }
+    .tutorial-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; align-items: baseline; padding: .45rem 0; border-bottom: 1px solid var(--line); }
     .tutorial-title { font-size: .95rem; }
     .tutorial-links { font-size: .9rem; white-space: nowrap; }
-    .tutorial-links small { color: #777267; }
+    .source-links { margin-left: .3rem; font-size: .75rem; }
+    .difficulty { font-size: .85rem; color: var(--muted); margin: .85rem 0 .25rem; }
+    .practice-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .2rem 1rem; }
+    .practice-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .5rem; padding: .3rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+    .practice-links { white-space: nowrap; font-size: .85rem; }
     @media (max-width: 620px) {
-      body { margin: 2rem auto; }
-      .tutorial-row { grid-template-columns: 1fr; }
+      body { margin: 2rem auto; padding-inline: 1.1rem; }
+      .tutorial-row, .practice-list { grid-template-columns: 1fr; }
       .tutorial-links { white-space: normal; }
+      .tutorial-period, .practice-scope { margin-left: .25rem; padding-left: .65rem; }
     }
   </style>
 </head>
 <body>
-  <img src="profile.jpg" alt="A resting dog">
-  <h1>Notes</h1>
-  <p>Hello! This is my site for sharing notes with friends. Here you can find my personal discrete mathematics lecture notes from after the first midterm, analysis lecture notes, and discrete mathematics tutorial and practice problems.</p>
-  <p>I keep these notes updated throughout the semester, so please check back for the latest versions.</p>
-  <p class="updated">Last updated: December 16, 2026</p>
-  <h2>Discrete Mathematics</h2>
-  <p>Lecture notes are only available for after the first midterm.</p>
-  <p><a href="discrete_math_pdf/Discrete_Mathematics_I_Notes_Revised.pdf">Lecture notes (PDF)</a> · <a href="discrete_math_pdf/Discrete_Mathematics_I_Notes_Revised.tex">TeX</a></p>
-  <p><a href="https://github.com/gahyunkim5289-creator/Notes_first_semester_public/tree/main/discrete_math_personal">Personal notes folder</a></p>
-  <h2>Analysis I</h2>
-  <p><a href="analysis_I_pdf/Analysis_I_Notes_Corrected.pdf">Lecture notes (PDF)</a> · <a href="analysis_I_pdf/Analysis_I_Notes_Corrected.tex">TeX</a></p>
-  <p><a href="https://github.com/gahyunkim5289-creator/Notes_first_semester_public/tree/main/analysis_I_personal">Personal notes folder</a><br><small><strong>Note:</strong> Anything labeled “supplement” was not covered in the lectures and was created to help with understanding.</small></p>
-  <details>
-  <summary><strong>Discrete Mathematics Practice (theory part)</strong></summary>
-  <p><small>These practice problems are unofficial. I cannot guarantee their accuracy and am not responsible for any errors.</small></p>
-  <h3>Current scope</h3>
-  <h4>Easy</h4><ul><li>Mock 21 — <a href="discrete_math_theory_practice/01_Current_Scope/01_Easy/Mock_21.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/01_Easy/Mock_21.tex">TeX</a></li><li>Mock 22 — <a href="discrete_math_theory_practice/01_Current_Scope/01_Easy/Mock_22.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/01_Easy/Mock_22.tex">TeX</a></li><li>Mock 23 Current Only — <a href="discrete_math_theory_practice/01_Current_Scope/01_Easy/Mock_23_Current_Only.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/01_Easy/Mock_23_Current_Only.tex">TeX</a></li></ul>
-<h4>Standard</h4><ul><li>Mock 01 — <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_01.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_01.tex">TeX</a></li><li>Mock 02 — <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_02.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_02.tex">TeX</a></li><li>Mock 03 — <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_03.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_03.tex">TeX</a></li><li>Mock 04 — <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_04.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_04.tex">TeX</a></li><li>Mock 05 — <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_05.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_05.tex">TeX</a></li><li>Mock 06 — <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_06.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_06.tex">TeX</a></li><li>Mock 07 — <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_07.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_07.tex">TeX</a></li><li>Mock 08 — <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_08.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_08.tex">TeX</a></li><li>Mock 09 — <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_09.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_09.tex">TeX</a></li><li>Mock 10 — <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_10.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_10.tex">TeX</a></li></ul>
-<h4>Advanced</h4><ul><li>Mock 17 — <a href="discrete_math_theory_practice/01_Current_Scope/03_Advanced/Mock_17.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/03_Advanced/Mock_17.tex">TeX</a></li><li>Mock 18 — <a href="discrete_math_theory_practice/01_Current_Scope/03_Advanced/Mock_18.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/03_Advanced/Mock_18.tex">TeX</a></li></ul>
-  <h3>Extended scope</h3>
-  <h4>Easy</h4><ul><li>Mock 23 — <a href="discrete_math_theory_practice/02_Extended_Scope/01_Easy/Mock_23.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/01_Easy/Mock_23.tex">TeX</a></li></ul>
-<h4>Standard</h4><ul><li>Mock 11 — <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_11.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_11.tex">TeX</a></li><li>Mock 12 — <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_12.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_12.tex">TeX</a></li><li>Mock 13 — <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_13.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_13.tex">TeX</a></li><li>Mock 14 — <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_14.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_14.tex">TeX</a></li><li>Mock 15 — <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_15.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_15.tex">TeX</a></li><li>Mock 16 — <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_16.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_16.tex">TeX</a></li></ul>
-<h4>Advanced</h4><ul><li>Mock 19 — <a href="discrete_math_theory_practice/02_Extended_Scope/03_Advanced/Mock_19.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/03_Advanced/Mock_19.tex">TeX</a></li><li>Mock 20 — <a href="discrete_math_theory_practice/02_Extended_Scope/03_Advanced/Mock_20.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/03_Advanced/Mock_20.tex">TeX</a></li></ul>
-  </details>
-  <details class="tutorials">
-    <summary><strong>Discrete Mathematics Tutorial Problems</strong></summary>
-    <p>I reconstructed these exercises from my classmates' notes. Many thanks to everyone who kindly shared their notes with me!</p>
-    <p class="tutorial-note"><small><strong>Note:</strong> These are unofficial reconstructions. I have tried to reproduce the original problems as faithfully as possible and correct errors where necessary, but I cannot guarantee complete accuracy.</small></p>
-
-    <details class="tutorial-period">
-      <summary>Before the first midterm <small>01–08</small></summary>
-      <p class="collection"><strong>Combined:</strong> <a href="discrete_tuto_problems/before_1st/Combined/DM_First_Midterm_problems_v3.pdf">Problems (PDF)</a> · <a href="discrete_tuto_problems/before_1st/Combined/DM_First_Midterm_solutions_v3.pdf">Solutions (PDF)</a></p>
-      <ul class="tutorial-list">
-          <li class="tutorial-row">
-            <span class="tutorial-title"><strong>01</strong> — Sets</span>
-            <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_01_Sets/problems.pdf" aria-label="Tutorial 01 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_01_Sets/solutions.pdf" aria-label="Tutorial 01 solutions PDF">Solutions</a> <small>(<a href="discrete_tuto_problems/before_1st/Tutorial_01_Sets/problems.tex" aria-label="Tutorial 01 problems TeX">TeX P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_01_Sets/solutions.tex" aria-label="Tutorial 01 solutions TeX">TeX S</a>)</small></span>
-          </li>
-          <li class="tutorial-row">
-            <span class="tutorial-title"><strong>02</strong> — Functions</span>
-            <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_02_Functions/problems.pdf" aria-label="Tutorial 02 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_02_Functions/solutions.pdf" aria-label="Tutorial 02 solutions PDF">Solutions</a> <small>(<a href="discrete_tuto_problems/before_1st/Tutorial_02_Functions/problems.tex" aria-label="Tutorial 02 problems TeX">TeX P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_02_Functions/solutions.tex" aria-label="Tutorial 02 solutions TeX">TeX S</a>)</small></span>
-          </li>
-          <li class="tutorial-row">
-            <span class="tutorial-title"><strong>03</strong> — Functions (second exercise set)</span>
-            <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_03_Functions_Second_Exercise_Set/problems.pdf" aria-label="Tutorial 03 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_03_Functions_Second_Exercise_Set/solutions.pdf" aria-label="Tutorial 03 solutions PDF">Solutions</a> <small>(<a href="discrete_tuto_problems/before_1st/Tutorial_03_Functions_Second_Exercise_Set/problems.tex" aria-label="Tutorial 03 problems TeX">TeX P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_03_Functions_Second_Exercise_Set/solutions.tex" aria-label="Tutorial 03 solutions TeX">TeX S</a>)</small></span>
-          </li>
-          <li class="tutorial-row">
-            <span class="tutorial-title"><strong>04</strong> — Composition, identity and inverse proofs</span>
-            <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_04_Composition_Identity_and_Inverse_Proofs/problems.pdf" aria-label="Tutorial 04 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_04_Composition_Identity_and_Inverse_Proofs/solutions.pdf" aria-label="Tutorial 04 solutions PDF">Solutions</a> <small>(<a href="discrete_tuto_problems/before_1st/Tutorial_04_Composition_Identity_and_Inverse_Proofs/problems.tex" aria-label="Tutorial 04 problems TeX">TeX P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_04_Composition_Identity_and_Inverse_Proofs/solutions.tex" aria-label="Tutorial 04 solutions TeX">TeX S</a>)</small></span>
-          </li>
-          <li class="tutorial-row">
-            <span class="tutorial-title"><strong>05</strong> — Power sets and cardinality</span>
-            <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_05_Power_Sets_and_Cardinality/problems.pdf" aria-label="Tutorial 05 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_05_Power_Sets_and_Cardinality/solutions.pdf" aria-label="Tutorial 05 solutions PDF">Solutions</a> <small>(<a href="discrete_tuto_problems/before_1st/Tutorial_05_Power_Sets_and_Cardinality/problems.tex" aria-label="Tutorial 05 problems TeX">TeX P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_05_Power_Sets_and_Cardinality/solutions.tex" aria-label="Tutorial 05 solutions TeX">TeX S</a>)</small></span>
-          </li>
-          <li class="tutorial-row">
-            <span class="tutorial-title"><strong>06</strong> — Relations and equivalence</span>
-            <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_06_Relations_and_Equivalence/problems.pdf" aria-label="Tutorial 06 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_06_Relations_and_Equivalence/solutions.pdf" aria-label="Tutorial 06 solutions PDF">Solutions</a> <small>(<a href="discrete_tuto_problems/before_1st/Tutorial_06_Relations_and_Equivalence/problems.tex" aria-label="Tutorial 06 problems TeX">TeX P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_06_Relations_and_Equivalence/solutions.tex" aria-label="Tutorial 06 solutions TeX">TeX S</a>)</small></span>
-          </li>
-          <li class="tutorial-row">
-            <span class="tutorial-title"><strong>07</strong> — Modular arithmetic</span>
-            <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_07_Modular_Arithmetic/problems.pdf" aria-label="Tutorial 07 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_07_Modular_Arithmetic/solutions.pdf" aria-label="Tutorial 07 solutions PDF">Solutions</a> <small>(<a href="discrete_tuto_problems/before_1st/Tutorial_07_Modular_Arithmetic/problems.tex" aria-label="Tutorial 07 problems TeX">TeX P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_07_Modular_Arithmetic/solutions.tex" aria-label="Tutorial 07 solutions TeX">TeX S</a>)</small></span>
-          </li>
-          <li class="tutorial-row">
-            <span class="tutorial-title"><strong>08</strong> — Mixed exercises: sets, functions and relations</span>
-            <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_08_Mixed_Exercises_Sets_Functions_Relations/problems.pdf" aria-label="Tutorial 08 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_08_Mixed_Exercises_Sets_Functions_Relations/solutions.pdf" aria-label="Tutorial 08 solutions PDF">Solutions</a> <small>(<a href="discrete_tuto_problems/before_1st/Tutorial_08_Mixed_Exercises_Sets_Functions_Relations/problems.tex" aria-label="Tutorial 08 problems TeX">TeX P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_08_Mixed_Exercises_Sets_Functions_Relations/solutions.tex" aria-label="Tutorial 08 solutions TeX">TeX S</a>)</small></span>
-          </li>
-      </ul>
-    </details>
-
-    <details class="tutorial-period" open>
-      <summary>After the first midterm <small>09–10</small></summary>
-      <ul class="tutorial-list">
-          <li class="tutorial-row">
-            <span class="tutorial-title"><strong>09</strong> — 4 December 2026</span>
-            <span class="tutorial-links"><a href="discrete_tuto_problems/after_1st/2026-12-04_Tutorial_09/DM_Tutorial_09_problems.pdf" aria-label="Tutorial 09 problems PDF">Problems</a> · <a href="discrete_tuto_problems/after_1st/2026-12-04_Tutorial_09/DM_Tutorial_09_solutions.pdf" aria-label="Tutorial 09 solutions PDF">Solutions</a> <small>(<a href="discrete_tuto_problems/after_1st/2026-12-04_Tutorial_09/DM_Tutorial_09_problems.tex" aria-label="Tutorial 09 problems TeX">TeX P</a> · <a href="discrete_tuto_problems/after_1st/2026-12-04_Tutorial_09/DM_Tutorial_09_solutions.tex" aria-label="Tutorial 09 solutions TeX">TeX S</a>)</small></span>
-          </li>
-          <li class="tutorial-row">
-            <span class="tutorial-title"><strong>10</strong> — 11 December 2026</span>
-            <span class="tutorial-links"><a href="discrete_tuto_problems/after_1st/2026-12-11_Tutorial_10/DM_Tutorial_10_problems.pdf" aria-label="Tutorial 10 problems PDF">Problems</a> · <a href="discrete_tuto_problems/after_1st/2026-12-11_Tutorial_10/DM_Tutorial_10_solutions.pdf" aria-label="Tutorial 10 solutions PDF">Solutions</a> <small>(<a href="discrete_tuto_problems/after_1st/2026-12-11_Tutorial_10/DM_Tutorial_10_problems.tex" aria-label="Tutorial 10 problems TeX">TeX P</a> · <a href="discrete_tuto_problems/after_1st/2026-12-11_Tutorial_10/DM_Tutorial_10_solutions.tex" aria-label="Tutorial 10 solutions TeX">TeX S</a>)</small></span>
-          </li>
-      </ul>
-    </details>
-  </details>
+  <header>
+    <img src="profile.jpg" alt="A resting dog">
+    <h1>Notes</h1>
+    <p>Hello! This is my site for sharing lecture notes, tutorial problems and practice exercises with friends.</p>
+    <p>I keep these notes updated throughout the semester, so please check back for the latest versions.</p>
+    <p class="updated">Last updated: <time datetime="2026-12-16">December 16, 2026</time></p>
+  </header>
+  <main>
+    <section class="course" aria-labelledby="dm">
+      <h2 id="dm">Discrete Mathematics</h2>
+      <p class="note">Lecture notes are available only for the material after the first midterm.</p>
+      <p class="course-links"><a href="discrete_math_pdf/Discrete_Mathematics_I_Notes_Revised.pdf">Lecture notes (PDF)</a><a href="discrete_math_pdf/Discrete_Mathematics_I_Notes_Revised.tex">TeX</a><a href="https://github.com/gahyunkim5289-creator/Notes_first_semester_public/tree/main/discrete_math_personal">Personal notes</a></p>
+      <details class="tutorials">
+        <summary>Tutorial problems <small>01–10</small></summary>
+        <details class="tutorial-period">
+          <summary>Before the first midterm <small>01–08</small></summary>
+          <p>I reconstructed these exercises using 104 photos of my classmates' notes. Many thanks to everyone who kindly shared their notes with me!</p>
+          <p class="note"><strong>Note:</strong> These are unofficial reconstructions. I have tried to reproduce the original problems as faithfully as possible and correct errors where necessary, but I cannot guarantee complete accuracy.</p>
+          <p class="collection"><strong>Combined:</strong> <a href="discrete_tuto_problems/before_1st/Combined/DM_First_Midterm_problems_v3.pdf">Problems (PDF)</a> · <a href="discrete_tuto_problems/before_1st/Combined/DM_First_Midterm_solutions_v3.pdf">Solutions (PDF)</a></p>
+          <ul class="tutorial-list">
+              <li class="tutorial-row">
+                <span class="tutorial-title"><strong>01</strong> — Sets</span>
+                <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_01_Sets/problems.pdf" aria-label="Tutorial 01 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_01_Sets/solutions.pdf" aria-label="Tutorial 01 solutions PDF">Solutions</a> <small class="source-links">TeX: <a href="discrete_tuto_problems/before_1st/Tutorial_01_Sets/problems.tex" aria-label="Tutorial 01 problems TeX">P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_01_Sets/solutions.tex" aria-label="Tutorial 01 solutions TeX">S</a></small></span>
+              </li>
+              <li class="tutorial-row">
+                <span class="tutorial-title"><strong>02</strong> — Functions</span>
+                <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_02_Functions/problems.pdf" aria-label="Tutorial 02 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_02_Functions/solutions.pdf" aria-label="Tutorial 02 solutions PDF">Solutions</a> <small class="source-links">TeX: <a href="discrete_tuto_problems/before_1st/Tutorial_02_Functions/problems.tex" aria-label="Tutorial 02 problems TeX">P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_02_Functions/solutions.tex" aria-label="Tutorial 02 solutions TeX">S</a></small></span>
+              </li>
+              <li class="tutorial-row">
+                <span class="tutorial-title"><strong>03</strong> — Functions (second exercise set)</span>
+                <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_03_Functions_Second_Exercise_Set/problems.pdf" aria-label="Tutorial 03 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_03_Functions_Second_Exercise_Set/solutions.pdf" aria-label="Tutorial 03 solutions PDF">Solutions</a> <small class="source-links">TeX: <a href="discrete_tuto_problems/before_1st/Tutorial_03_Functions_Second_Exercise_Set/problems.tex" aria-label="Tutorial 03 problems TeX">P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_03_Functions_Second_Exercise_Set/solutions.tex" aria-label="Tutorial 03 solutions TeX">S</a></small></span>
+              </li>
+              <li class="tutorial-row">
+                <span class="tutorial-title"><strong>04</strong> — Composition, identity and inverse proofs</span>
+                <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_04_Composition_Identity_and_Inverse_Proofs/problems.pdf" aria-label="Tutorial 04 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_04_Composition_Identity_and_Inverse_Proofs/solutions.pdf" aria-label="Tutorial 04 solutions PDF">Solutions</a> <small class="source-links">TeX: <a href="discrete_tuto_problems/before_1st/Tutorial_04_Composition_Identity_and_Inverse_Proofs/problems.tex" aria-label="Tutorial 04 problems TeX">P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_04_Composition_Identity_and_Inverse_Proofs/solutions.tex" aria-label="Tutorial 04 solutions TeX">S</a></small></span>
+              </li>
+              <li class="tutorial-row">
+                <span class="tutorial-title"><strong>05</strong> — Power sets and cardinality</span>
+                <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_05_Power_Sets_and_Cardinality/problems.pdf" aria-label="Tutorial 05 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_05_Power_Sets_and_Cardinality/solutions.pdf" aria-label="Tutorial 05 solutions PDF">Solutions</a> <small class="source-links">TeX: <a href="discrete_tuto_problems/before_1st/Tutorial_05_Power_Sets_and_Cardinality/problems.tex" aria-label="Tutorial 05 problems TeX">P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_05_Power_Sets_and_Cardinality/solutions.tex" aria-label="Tutorial 05 solutions TeX">S</a></small></span>
+              </li>
+              <li class="tutorial-row">
+                <span class="tutorial-title"><strong>06</strong> — Relations and equivalence</span>
+                <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_06_Relations_and_Equivalence/problems.pdf" aria-label="Tutorial 06 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_06_Relations_and_Equivalence/solutions.pdf" aria-label="Tutorial 06 solutions PDF">Solutions</a> <small class="source-links">TeX: <a href="discrete_tuto_problems/before_1st/Tutorial_06_Relations_and_Equivalence/problems.tex" aria-label="Tutorial 06 problems TeX">P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_06_Relations_and_Equivalence/solutions.tex" aria-label="Tutorial 06 solutions TeX">S</a></small></span>
+              </li>
+              <li class="tutorial-row">
+                <span class="tutorial-title"><strong>07</strong> — Modular arithmetic</span>
+                <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_07_Modular_Arithmetic/problems.pdf" aria-label="Tutorial 07 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_07_Modular_Arithmetic/solutions.pdf" aria-label="Tutorial 07 solutions PDF">Solutions</a> <small class="source-links">TeX: <a href="discrete_tuto_problems/before_1st/Tutorial_07_Modular_Arithmetic/problems.tex" aria-label="Tutorial 07 problems TeX">P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_07_Modular_Arithmetic/solutions.tex" aria-label="Tutorial 07 solutions TeX">S</a></small></span>
+              </li>
+              <li class="tutorial-row">
+                <span class="tutorial-title"><strong>08</strong> — Mixed exercises: sets, functions and relations</span>
+                <span class="tutorial-links"><a href="discrete_tuto_problems/before_1st/Tutorial_08_Mixed_Exercises_Sets_Functions_Relations/problems.pdf" aria-label="Tutorial 08 problems PDF">Problems</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_08_Mixed_Exercises_Sets_Functions_Relations/solutions.pdf" aria-label="Tutorial 08 solutions PDF">Solutions</a> <small class="source-links">TeX: <a href="discrete_tuto_problems/before_1st/Tutorial_08_Mixed_Exercises_Sets_Functions_Relations/problems.tex" aria-label="Tutorial 08 problems TeX">P</a> · <a href="discrete_tuto_problems/before_1st/Tutorial_08_Mixed_Exercises_Sets_Functions_Relations/solutions.tex" aria-label="Tutorial 08 solutions TeX">S</a></small></span>
+              </li>
+          </ul>
+        </details>
+    
+        <details class="tutorial-period" open>
+          <summary>After the first midterm <small>09–10</small></summary>
+          <p class="note">These exercises are based on my own tutorial notes.</p>
+          <ul class="tutorial-list">
+              <li class="tutorial-row">
+                <span class="tutorial-title"><strong>09</strong> — 4 December 2026</span>
+                <span class="tutorial-links"><a href="discrete_tuto_problems/after_1st/2026-12-04_Tutorial_09/DM_Tutorial_09_problems.pdf" aria-label="Tutorial 09 problems PDF">Problems</a> · <a href="discrete_tuto_problems/after_1st/2026-12-04_Tutorial_09/DM_Tutorial_09_solutions.pdf" aria-label="Tutorial 09 solutions PDF">Solutions</a> <small class="source-links">TeX: <a href="discrete_tuto_problems/after_1st/2026-12-04_Tutorial_09/DM_Tutorial_09_problems.tex" aria-label="Tutorial 09 problems TeX">P</a> · <a href="discrete_tuto_problems/after_1st/2026-12-04_Tutorial_09/DM_Tutorial_09_solutions.tex" aria-label="Tutorial 09 solutions TeX">S</a></small></span>
+              </li>
+              <li class="tutorial-row">
+                <span class="tutorial-title"><strong>10</strong> — 11 December 2026</span>
+                <span class="tutorial-links"><a href="discrete_tuto_problems/after_1st/2026-12-11_Tutorial_10/DM_Tutorial_10_problems.pdf" aria-label="Tutorial 10 problems PDF">Problems</a> · <a href="discrete_tuto_problems/after_1st/2026-12-11_Tutorial_10/DM_Tutorial_10_solutions.pdf" aria-label="Tutorial 10 solutions PDF">Solutions</a> <small class="source-links">TeX: <a href="discrete_tuto_problems/after_1st/2026-12-11_Tutorial_10/DM_Tutorial_10_problems.tex" aria-label="Tutorial 10 problems TeX">P</a> · <a href="discrete_tuto_problems/after_1st/2026-12-11_Tutorial_10/DM_Tutorial_10_solutions.tex" aria-label="Tutorial 10 solutions TeX">S</a></small></span>
+              </li>
+          </ul>
+        </details>
+      </details>
+      <details class="practice">
+        <summary>Practice problems <small>theory part</small></summary>
+        <p class="note">These practice problems are unofficial. I cannot guarantee their accuracy and am not responsible for any errors.</p>
+        <details class="practice-scope" open>
+          <summary>Current scope</summary>
+          <h3 class="difficulty">Easy</h3>
+          <ul class="practice-list">
+            <li><span>Mock 21</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/01_Easy/Mock_21.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/01_Easy/Mock_21.tex">TeX</a></span></li>
+            <li><span>Mock 22</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/01_Easy/Mock_22.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/01_Easy/Mock_22.tex">TeX</a></span></li>
+            <li><span>Mock 23 Current Only</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/01_Easy/Mock_23_Current_Only.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/01_Easy/Mock_23_Current_Only.tex">TeX</a></span></li>
+          </ul>
+          <h3 class="difficulty">Standard</h3>
+          <ul class="practice-list">
+            <li><span>Mock 01</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_01.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_01.tex">TeX</a></span></li>
+            <li><span>Mock 02</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_02.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_02.tex">TeX</a></span></li>
+            <li><span>Mock 03</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_03.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_03.tex">TeX</a></span></li>
+            <li><span>Mock 04</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_04.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_04.tex">TeX</a></span></li>
+            <li><span>Mock 05</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_05.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_05.tex">TeX</a></span></li>
+            <li><span>Mock 06</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_06.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_06.tex">TeX</a></span></li>
+            <li><span>Mock 07</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_07.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_07.tex">TeX</a></span></li>
+            <li><span>Mock 08</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_08.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_08.tex">TeX</a></span></li>
+            <li><span>Mock 09</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_09.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_09.tex">TeX</a></span></li>
+            <li><span>Mock 10</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_10.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/02_Standard/Mock_10.tex">TeX</a></span></li>
+          </ul>
+          <h3 class="difficulty">Advanced</h3>
+          <ul class="practice-list">
+            <li><span>Mock 17</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/03_Advanced/Mock_17.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/03_Advanced/Mock_17.tex">TeX</a></span></li>
+            <li><span>Mock 18</span><span class="practice-links"><a href="discrete_math_theory_practice/01_Current_Scope/03_Advanced/Mock_18.pdf">PDF</a> · <a href="discrete_math_theory_practice/01_Current_Scope/03_Advanced/Mock_18.tex">TeX</a></span></li>
+          </ul>
+        </details>
+        <details class="practice-scope">
+          <summary>Extended scope</summary>
+          <h3 class="difficulty">Easy</h3>
+          <ul class="practice-list">
+            <li><span>Mock 23</span><span class="practice-links"><a href="discrete_math_theory_practice/02_Extended_Scope/01_Easy/Mock_23.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/01_Easy/Mock_23.tex">TeX</a></span></li>
+          </ul>
+          <h3 class="difficulty">Standard</h3>
+          <ul class="practice-list">
+            <li><span>Mock 11</span><span class="practice-links"><a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_11.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_11.tex">TeX</a></span></li>
+            <li><span>Mock 12</span><span class="practice-links"><a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_12.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_12.tex">TeX</a></span></li>
+            <li><span>Mock 13</span><span class="practice-links"><a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_13.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_13.tex">TeX</a></span></li>
+            <li><span>Mock 14</span><span class="practice-links"><a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_14.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_14.tex">TeX</a></span></li>
+            <li><span>Mock 15</span><span class="practice-links"><a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_15.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_15.tex">TeX</a></span></li>
+            <li><span>Mock 16</span><span class="practice-links"><a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_16.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/02_Standard/Mock_16.tex">TeX</a></span></li>
+          </ul>
+          <h3 class="difficulty">Advanced</h3>
+          <ul class="practice-list">
+            <li><span>Mock 19</span><span class="practice-links"><a href="discrete_math_theory_practice/02_Extended_Scope/03_Advanced/Mock_19.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/03_Advanced/Mock_19.tex">TeX</a></span></li>
+            <li><span>Mock 20</span><span class="practice-links"><a href="discrete_math_theory_practice/02_Extended_Scope/03_Advanced/Mock_20.pdf">PDF</a> · <a href="discrete_math_theory_practice/02_Extended_Scope/03_Advanced/Mock_20.tex">TeX</a></span></li>
+          </ul>
+        </details>
+      </details>
+    </section>
+    <section class="course" aria-labelledby="analysis">
+      <h2 id="analysis">Analysis I</h2>
+      <p class="course-links"><a href="analysis_I_pdf/Analysis_I_Notes_Corrected.pdf">Lecture notes (PDF)</a><a href="analysis_I_pdf/Analysis_I_Notes_Corrected.tex">TeX</a><a href="https://github.com/gahyunkim5289-creator/Notes_first_semester_public/tree/main/analysis_I_personal">Personal notes</a></p>
+      <p class="note"><strong>Note:</strong> Anything labeled “supplement” was not covered in the lectures and was created to help with understanding.</p>
+    </section>
+  </main>
 </body>
 </html>
