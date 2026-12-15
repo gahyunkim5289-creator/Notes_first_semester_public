@@ -1,0 +1,71 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 06 -- Solutions\\[4pt]\normalsize Relations and Equivalence\end{center}
+
+\begin{enumerate}
+\item By definition,
+\begin{align*}
+A\times B=\{&(1,1),(1,3),(1,5),(1,7),\\
+&(2,1),(2,3),(2,5),(2,7),\\
+&(3,1),(3,3),(3,5),(3,7)\}.
+\end{align*}
+\begin{enumerate}
+\item Yes. Each pair of $R_1$ belongs to $A\times B$, so $R_1\subseteq A\times B$.
+\item No. $(3,2)\in R_2$ but $2\notin B$, so $R_2\nsubseteq A\times B$.
+\end{enumerate}
+\item Applying the respective conditions to each pair of $A\times B$ yields
+\begin{enumerate}
+\item $R_1=\{(1,1),(1,3),(1,5),(1,7),(2,3),(2,5),(2,7),(3,3),(3,5),(3,7)\}$.
+\item $R_2=\set{(2,1),(3,1)}$.
+\item $R_3=\set{(2,1),(2,3),(2,5),(2,7)}$, since every $b\in B$ is odd and $2$ is the only even element of $A$.
+\end{enumerate}
+\item In each subpart, start with the original relation $R$.
+\begin{enumerate}
+\item \textbf{4 pairs.} The missing diagonal pairs are $(b,b),(c,c),(d,d),(f,f)$. Reflexivity requires all four; adding them suffices.
+\item \textbf{1 pair.} Add $(c,b)$, the only missing reverse of a pair in $R$. Symmetry requires this pair and no others.
+\item \textbf{1 pair.} Since $(d,e),(e,d)\in R$, transitivity requires $(d,d)$. Adding it makes the restriction to $\set{d,e}$ equal to $\set{d,e}^2$. The remaining pairs $(a,a)$ and $(b,c)$ introduce no further missing transitive consequences. Hence one pair is necessary and sufficient.
+\item \textbf{5 pairs.} Reflexivity forces the four pairs in (a), and symmetry forces $(c,b)$. These five distinct additions suffice: the resulting relation is
+\[\set{a}^2\cup\set{b,c}^2\cup\set{d,e}^2\cup\set{f}^2,\]
+where $S^2=S\times S$. It relates exactly the elements in the same block of a partition, so it is reflexive, symmetric and transitive. Thus five is minimal.
+\end{enumerate}
+\item
+\begin{enumerate}
+\item Yes. For every $a\in\N$, $a+a=2a$ is even; hence $(a,a)\in R$.
+\item Yes. For every $a\in\Z$, $|a|\leq |a|$; hence $(a,a)\in R$.
+\item Yes. For every $X\in A$, $X\setminus X=\varnothing$ and $2\notin\varnothing$. Thus $XRX$.
+\end{enumerate}
+\newpage
+\item Write $C_1=\set{1,3}$, $C_2=\set{2,4}$ and $C_3=\set{5,6}$. The given list is precisely
+\[R=(C_1\times C_1)\cup(C_2\times C_2)\cup(C_3\times C_3).\]
+These three sets partition $A$.
+
+\textit{Reflexivity.} Each $x\in A$ is in some $C_i$, so $(x,x)\in R$.
+
+\textit{Symmetry.} If $(x,y)\in R$, then $x,y$ belong to the same $C_i$, hence $(y,x)\in R$.
+
+\textit{Transitivity.} If $(x,y),(y,z)\in R$, then $x,y$ belong to some $C_i$ and $y,z$ to some $C_j$. Since $C_i\cap C_j$ contains $y$ and the blocks are disjoint, $i=j$. Thus $(x,z)\in R$.
+
+Therefore $R$ is an equivalence relation, and its distinct equivalence classes are
+\[[1]=[3]=\set{1,3},\quad [2]=[4]=\set{2,4},\quad [5]=[6]=\set{5,6}.\]
+\item The relation associated to a partition contains precisely those pairs whose entries belong to the same block. Hence
+\begin{align*}
+R=\{&(1,1),(1,3),(3,1),(3,3),\\
+&(2,2),(2,6),(2,7),(6,2),(6,6),(6,7),(7,2),(7,6),(7,7),\\
+&(4,4),(4,8),(4,9),(4,10),(8,4),(8,8),(8,9),(8,10),\\
+&(9,4),(9,8),(9,9),(9,10),(10,4),(10,8),(10,9),(10,10),\\
+&(5,5)\}.
+\end{align*}
+Equivalently, $R=\set{1,3}^2\cup\set{2,6,7}^2\cup\set{4,8,9,10}^2\cup\set{5}^2$; there are $4+9+16+1=30$ pairs.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 03\\[4pt]\normalsize Functions -- Second Exercise Set\end{center}
+
+\begin{enumerate}
+\item $X=\set{1,2,3,4}$. Decide whether each set of ordered pairs is a function from $X$ to $X$.
+\begin{enumerate}
+\item $f_1=\set{(1,2),(2,3),(3,4),(4,1)}$.
+\item $f_2=\set{(1,1),(2,2),(3,3)}$.
+\item $f_3=\set{(1,2),(1,3),(2,4),(3,1),(4,2)}$.
+\item $f_4=\set{(1,4),(2,4),(3,4),(4,4)}$.
+\item $f_5=\set{(1,2),(2,3),(3,4),(4,1),(2,2)}$.
+\end{enumerate}
+\item $f:\Z\to\Z$ is defined by
+\[f(a)=\begin{cases}a+4,&\text{if }a\text{ is even},\\ a-3,&\text{if }a\text{ is odd}.\end{cases}\]
+\begin{enumerate}
+\item Decide whether $f$ is injective, surjective or bijective.
+\item Find the range of $f$.
+\item For a fixed $b$ in the range of $f$, describe the set $\set{a\in\Z\mid f(a)=b}$.
+\item Compute $f(f(0))$, $f(f(1))$ and $f(f(f(2)))$.\footnote{The first expression is visible beside a crossed-out or ambiguous answer; the three expressions are reconstructed from the working.}
+\end{enumerate}
+\item \textit{Compositions.} Let $f$ be an algorithm that, given $x$, returns the set of all perfect squares less than or equal to $x$. For example, $f(20)=\set{1,4,9,16}$.
+
+Let $g$ be an algorithm that, given a set $X$, returns all elements of $X$ that are divisible by $3$.
+\begin{enumerate}
+\item Compute $g(f(50))$.
+\item Compute $f(g(\set{1,2,\ldots,30}))$.
+\item Compute $g(f(9))$ and $f(g(f(9)))$.\footnote{The argument in the second expression is faint; $9$ is a tentative reading.}
+\item Is $g\circ f$ always well defined?
+\end{enumerate}
+\item Let $A=\set{1,2,3,4}$ and $f,g:A\to A$,
+\begin{align*}
+f&=\set{(1,2),(2,3),(3,4),(4,1)},\\
+g&=\set{(1,1),(2,4),(3,2),(4,3)}.
+\end{align*}
+\begin{enumerate}
+\item Find $f\circ g$ and $g\circ f$ as sets of ordered pairs.
+\item Determine whether each of $f$, $g$, $f\circ g$, $g\circ f$ is injective, surjective, bijective or none.
+\item Compute $f\circ f$, $g\circ g$ and $f\circ g\circ f$.
+\end{enumerate}
+\newpage
+\item Let $f:A\to B$ be a bijection.
+\begin{enumerate}
+\item Prove that, if both $g:B\to A$ and $h:B\to A$ satisfy
+\begin{align*}
+g\circ f=\mathrm{id}_A&\quad\text{and}\quad f\circ g=\mathrm{id}_B,\\
+h\circ f=\mathrm{id}_A&\quad\text{and}\quad f\circ h=\mathrm{id}_B,
+\end{align*}
+then $g=h$. (Prove that the inverse is unique.)
+\item Show by example that uniqueness of a left inverse can fail if $f$ is only injective (not surjective).\footnote{Editorial clarification: the notes say ``uniqueness can fail without identifying a left inverse.}
+\item For arbitrary functions $f:A\to B$ and $g:B\to A$ (not assuming bijectivity), state precisely which two identities $g$ must satisfy to be the inverse of $f$ and explain why both are needed.\footnote{The scope of the preceding bijectivity assumption is unclear in the notes; this is an editorial clarification.}
+\end{enumerate}
+\item \textit{Images and preimages.} Let
+\[A=\set{-3,-2,-1,0,1,2},\qquad B=\set{-2,0,1,2,3,4,5,10}.\]
+Let $f:A\to B$ be such that $f(x)=x^2+1$.\footnote{Editorial repair: $10$ was added to the recorded codomain so the displayed rule defines a function.}
+\begin{enumerate}
+\item Compute $f[\set{x}]$ for all $x\in A$.
+\item Compute $f[\set{-1,0,1}]$.
+\item Compute $f[\set{-2,0,2}]$.
+\item Compute $f^{-1}[\set{y}]$ for all $y\in B$.
+\item Compute $f^{-1}[\set{1,2,5}]$.
+\item Compute $f^{-1}[\set{0,3,4}]$.
+\item Is $f$ injective? Is it surjective onto $B$?
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

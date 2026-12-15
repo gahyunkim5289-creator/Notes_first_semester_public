@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 06\\[4pt]\normalsize Relations and Equivalence\end{center}
+
+\textit{The source problems are marked Ex. The numbering below is editorial.}
+\begin{enumerate}
+\item Let $A=\set{1,2,3}$, $B=\set{1,3,5,7}$. Find $A\times B$ and decide whether each of the following sets is a relation from $A$ to $B$.
+\begin{enumerate}
+\item $R_1=\set{(1,1),(1,3),(1,7),(3,1),(3,5)}$.
+\item $R_2=\set{(1,1),(1,3),(2,7),(3,2),(3,5)}$.
+\end{enumerate}
+\item Let $A=\set{1,2,3}$, $B=\set{1,3,5,7}$. List the elements of $A\times B$ given by each of the following relations from $A$ to $B$.
+\begin{enumerate}
+\item $(a,b)\in R_1$ iff $a\leq b$.
+\item $(a,b)\in R_2$ iff $a>b$.
+\item $(a,b)\in R_3$ iff $ab$ is even.
+\end{enumerate}
+\item Let $A=\set{a,b,c,d,e,f}$ and let
+\[R=\set{(a,a),(b,c),(d,e),(e,e),(e,d)}\]
+be a relation on $A$. Find the minimum number of ordered pairs that should be added such that $R$ becomes:
+\begin{enumerate}
+\item reflexive;
+\item symmetric;
+\item transitive;
+\item reflexive, symmetric and transitive.
+\end{enumerate}
+\item Decide whether the relation $R$ on $A$ is reflexive.
+\begin{enumerate}
+\item $A=\N$, $R=\set{(a,b)\in\N\times\N\mid a+b\text{ is even}}$.
+\item $A=\Z$, $R=\set{(a,b)\in\Z\times\Z\mid |a|\leq |b|}$.
+\item $A=\set{X\mid X\subseteq\set{1,2,3,4,5}}$, where $XRY$ iff $2\notin X\setminus Y$.
+\end{enumerate}
+\item Let $A=\set{1,2,3,4,5,6}$. Define a relation $R$ on $A$ by
+\begin{align*}
+R=\{&(1,1),(1,3),(3,1),(3,3),(2,2),(2,4),\\
+&(4,4),(4,2),(5,5),(5,6),(6,5),(6,6)\}.
+\end{align*}
+Show that $R$ is an equivalence relation and determine all the equivalence classes.
+\item Let $A=\set{1,2,3,4,5,6,7,8,9,10}$. Find the subset of $A\times A$ associated to the equivalence relation on $A$ given by the partition
+\[\set{\set{1,3},\set{2,6,7},\set{4,8,9,10},\set{5}}.\]
+\end{enumerate}
+
+\end{document}

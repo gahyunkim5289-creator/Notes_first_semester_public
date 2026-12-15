@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 07 -- Solutions\\[4pt]\normalsize Modular Arithmetic\end{center}
+
+\begin{enumerate}
+\item Fix a positive integer $n$ and consider the relation on $\Z$ (the integer domain and positive modulus are implicit in the notes).
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Reflexive: $x-x=0=n\cdot0$, hence $x\equiv x\pmod n$.
+\item Symmetric: if $x-y=nk$ for $k\in\Z$, then $y-x=n(-k)$, hence $y\equiv x\pmod n$.
+\item Transitive: if $x-y=nk$ and $y-z=n\ell$ for $k,\ell\in\Z$, then $x-z=n(k+\ell)$, hence $x\equiv z\pmod n$.
+\end{itemize}
+Thus congruence modulo $n$ is an equivalence relation.
+\item In $\Z_4$, $[i]+[j]=[i+j]$. The entries are the classes of the least nonnegative residues:
+\[
+\begin{array}{c|rrrr}
++ &[0]&[1]&[2]&[3]\\\hline
+[0]&[0]&[1]&[2]&[3]\\{}
+[1]&[1]&[2]&[3]&[0]\\{}
+[2]&[2]&[3]&[0]&[1]\\{}
+[3]&[3]&[0]&[1]&[2]
+\end{array}
+\]
+\item Write $i$ for the class $[i]$ in each respective $\Z_n$. Each entry is the remainder of $i+j$ or $ij$ upon division by $n$.
+\[
+\begin{array}{c|rrrr}
++&0&1&2&3\\\hline
+0&0&1&2&3\\1&1&2&3&0\\2&2&3&0&1\\3&3&0&1&2
+\end{array}
+\qquad
+\begin{array}{c|rrrr}
+\cdot&0&1&2&3\\\hline
+0&0&0&0&0\\1&0&1&2&3\\2&0&2&0&2\\3&0&3&2&1
+\end{array}
+\qquad (\Z_4)
+\]
+\[
+\begin{array}{c|rrrrr}
++&0&1&2&3&4\\\hline
+0&0&1&2&3&4\\1&1&2&3&4&0\\2&2&3&4&0&1\\3&3&4&0&1&2\\4&4&0&1&2&3
+\end{array}
+\qquad
+\begin{array}{c|rrrrr}
+\cdot&0&1&2&3&4\\\hline
+0&0&0&0&0&0\\1&0&1&2&3&4\\2&0&2&4&1&3\\3&0&3&1&4&2\\4&0&4&3&2&1
+\end{array}
+\qquad (\Z_5)
+\]
+\item Since $\bar 2=\bar 0$ in $\Z_2$, commutativity and distributivity give
+\[(\bar a+\bar b)^2=\bar a^2+\bar 2\,\bar a\bar b+\bar b^2=\bar a^2+\bar b^2.\]
+\newpage
+\item
+\begin{enumerate}
+\item $m+3\equiv6\pmod{17}$ iff $m\equiv3\pmod{17}$. Thus $m=3+17k$, $k\in\Z$.
+\item $7m+5\equiv7\pmod5$ iff $2m\equiv2\pmod5$. Multiplication by $3$, the inverse of $2$ modulo $5$, gives $m\equiv1\pmod5$. Conversely, if $m=1+5k$, then $7m+5=12+35k\equiv7\pmod5$. Thus all solutions are $m=1+5k$, $k\in\Z$.
+\item The left-hand side is congruent to $5$ modulo $7$, whereas $7\equiv0\pmod7$. Thus no integer satisfies the recorded equation. The earlier reading $2$ also gives no solutions. The handwritten conclusion that all residue classes work would hold if the right-hand side were $5$ instead.
+\item The congruence is equivalent to $4m\equiv1\pmod6$. This would imply $2\mid1$, since $2\mid4m$ and $2\mid6$, a contradiction. Hence there are no solutions. In general $am\equiv b\pmod n$ has solutions iff $\gcd(a,n)\mid b$; the claim of two residue classes requires that condition. For comparison, $4m\equiv2\pmod6$ has precisely $m\equiv2\pmod3$, i.e. the two classes $[2],[5]$ modulo $6$. This comparison is editorial, not an additional recorded task.
+\end{enumerate}
+\item Let $N$ be a nonnegative integer with decimal expansion
+\[N=\sum_{j=0}^r a_j10^j,\qquad 0\le a_j\le9.\]
+Since $10\equiv1\pmod3$, we have $10^j\equiv1\pmod3$ for all $j\ge0$. Consequently,
+\[N\equiv\sum_{j=0}^r a_j\pmod3.\]
+The residue of $N$ modulo $3$ is therefore congruent to the sum of its decimal digits. The usual unsigned decimal expansion is understood; a negative integer requires accounting for its sign.
+\item Notes A use ``first digit''; this is interpreted as the units digit in the revised problem. The leftmost-digit interpretation is false: $12\equiv2\pmod5$, not $1$.
+
+For a nonnegative integer $N$, write $N=10q+d$, where $q\in\Z$ and $0\le d\le9$. Since $5\mid10q$, we have $N\equiv d\pmod5$. Hence the residue modulo $5$ is congruent to the units digit. The wording of the original question remains unconfirmed.
+\item Let $a,b\in\Z$. By the division algorithm there are integers $q_1,q_2,r_1,r_2$ with
+\[a=mq_1+r_1,\qquad b=mq_2+r_2,\qquad 0\le r_1,r_2<m.\]
+($\Rightarrow$) If $a\equiv b\pmod m$, then $m\mid(a-b)$. Since
+\[a-b=m(q_1-q_2)+(r_1-r_2),\]
+we obtain $m\mid(r_1-r_2)$. But $|r_1-r_2|<m$, so $r_1-r_2=0$. Thus $a,b$ have the same remainder.
+
+($\Leftarrow$) If $r_1=r_2$, then $a-b=m(q_1-q_2)$, so $m\mid(a-b)$ and therefore $a\equiv b\pmod m$.
+\end{enumerate}
+
+\end{document}

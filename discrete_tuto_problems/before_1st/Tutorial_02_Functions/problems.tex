@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 02\\[4pt]\normalsize Functions\end{center}
+
+\begin{enumerate}
+\item $X=\set{a,b,c,d}$. Decide whether each set of ordered pairs is a function from $X$ to $X$.
+\begin{enumerate}
+\item $\set{(b,a),(c,d),(d,a)}$.
+\item $\set{(d,d),(c,a),(a,b),(b,d),(d,b)}$.
+\item $\set{(a,b),(b,b),(c,d),(d,b)}$.
+\end{enumerate}
+\item Consider the function $f:\Z\to\Z$ defined by
+\[f(a)=\begin{cases}a+3,&\text{if }a\text{ is even},\\a-2,&\text{if }a\text{ is odd}.\end{cases}\]
+\begin{enumerate}
+\item Decide if $f$ is injective, surjective or bijective.
+\item Find the range of $f$.
+\item For a fixed $b$ in the range of $f$, describe the set $\set{a\in\Z\mid f(a)=b}$.
+\end{enumerate}
+\item Let $A=\set{1,2,3,4}$. Let $f,g:A\to A$,
+\begin{align*}
+f&=\set{(1,3),(2,1),(3,4),(4,3)},\\
+g&=\set{(1,2),(2,3),(3,1),(4,1)}.
+\end{align*}
+\begin{enumerate}
+\item Find $f\circ g$ and $f\circ f$.
+\item Find $g\circ f$ and $g\circ g$.
+\item Are $f$, $g$, $g\circ f$, $g\circ g$ injective, surjective or bijective?
+\end{enumerate}
+\item $A=\set{-2,-1,0,1,2}$, $B=\set{-1,0,1,2,3}$. $f:A\to B$ is given by $f(x)=x^2-1$. Calculate:
+\begin{multicols}{2}\begin{enumerate}
+\item $f[\set{x}]$ for all $x\in A$.
+\item $f[\set{0,1}]$.
+\item $f[\set{-1,0,1}]$.
+\item $f[\set{-2,-1,0}]$.
+\item $f^{-1}[\set{x}]$ for all $x\in B$.
+\item $f^{-1}[\set{0,-1,3}]$.
+\end{enumerate}\end{multicols}
+\end{enumerate}
+
+\end{document}

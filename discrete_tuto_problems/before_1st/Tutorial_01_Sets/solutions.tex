@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 01 -- Solutions\\[4pt]\normalsize Sets\end{center}
+
+\begin{enumerate}
+\item Listing the distinct elements:
+\begin{enumerate}
+\item $A=\set{m,i,s,p}$, $|A|=4$, if letters are identified regardless of case (the convention used in the notes). If case is significant, $A=\set{M,i,s,p}$, also of cardinality $4$.
+\item $B=\set{6,7,8,9,10}$, $|B|=5$.
+\item $C=\set{-10,-9,-8,-7,-6,6,7,8,9,10}$, $|C|=10$.
+\item $x^2\geq0$ for every $x\in\R$, so $D=\E$ and $|D|=0$.
+\item $x^2+2=(x-i\sqrt2)(x+i\sqrt2)$, so $E=\set{-i\sqrt2,i\sqrt2}$ and $|E|=2$.
+\end{enumerate}
+\item Possible descriptions:
+\begin{enumerate}
+\item $A=\set{x\in\N\mid 1\leq x\leq11,\ x\text{ is odd}}$.
+\item $B=\set{x\in\N\mid \exists k\in\N\ (1\leq k\leq5\land x=k^3)}$.
+\item $C=\set{x\in\set{a,b,\ldots,z}\mid x\text{ is a letter of the word ``set''}}$.
+\item $D=\set{x\in\R\mid x^2=0}$.
+\item $E=\set{x\in\R\mid x\ne x}$.
+\end{enumerate}
+\item Membership and inclusion are distinct: $T\subseteq S$ iff $\forall x\in T,\ x\in S$.
+\begin{enumerate}
+\item True: $2$ is the only element.
+\item False: $\E$ has no elements.
+\item False: neither $1$ nor $2$ is $\E$.
+\item True: $\E$ is a subset of every set.
+\item False under the ordinary convention that $a,b$ are distinct symbols and $a\ne\set{a}$. Without such a convention the statement is not universally false (e.g. $a=b$).
+\item False: $\E$ has no elements.
+\item True: $\E$ is the sole element on the right.
+\item False: $\E$ has no elements.
+\item False: $\set{\E}\ne\E$.
+\item True: every set is a subset of itself.
+\item True: $\E$ is a subset of every set.
+\item False: $\E\in\set{\E}$ but $\E\notin\E$.
+\item True: every set is a subset of itself.
+\item False: $|\set{\E}|=1\ne0=|\E|$.
+\item True: $\set{\E}$ is an element on the right.
+\item True: the sole element $\E$ on the left belongs to the right.
+\end{enumerate}
+\item To disprove $A\subseteq B$ it suffices to exhibit $x\in A\setminus B$.
+\begin{enumerate}
+\item $3\in A$ but $3\notin B$. Hence $A\nsubseteq B$.
+\item $|x+3|\leq1\iff -4\leq x\leq-2$. Since $0\in A\setminus B$, $A\nsubseteq B$.
+\item Under the tentative transcription, put $S=\set{\E,\set{\E}}$. Then $S\in A$ and $|S|=2$, while the elements of $B$ have cardinalities $0$ and $1$. Thus $S\notin B$, so $A\nsubseteq B$.
+\end{enumerate}
+\item All three statements are true for the given sets.
+\begin{enumerate}
+\item $B\cup C=\set{1,3,6,7,8,9,10,11}$, so $A\cap(B\cup C)=\set{1,3,6,10}$. Also $A\cap B=\set{6,10}$ and $A\cap C=\set{1,3,6}$, whose union is $\set{1,3,6,10}$.
+\item $B\cap C=\set{6,11}$, so $A\cup(B\cap C)=\set{1,2,3,5,6,10,11}$. On the other hand,
+\begin{align*}
+A\cup B&=\set{1,2,3,5,6,8,9,10,11},\\
+A\cup C&=\set{1,2,3,5,6,7,10,11},\\
+(A\cup B)\cap(A\cup C)&=\set{1,2,3,5,6,10,11}.
+\end{align*}
+\item In the integer universe, $(A\cup B)^c=\set{0,4,7,12}$, and
+\[
+A^c=\set{0,4,7,8,9,11,12},\quad B^c=\set{0,1,2,3,4,5,7,12}.
+\]
+Their intersection is $\set{0,4,7,12}$. More generally, for any common universe $U$, $x\in(A\cup B)^c\iff x\in U\land x\notin A\land x\notin B\iff x\in A^c\cap B^c$.
+\end{enumerate}
+\item $\set{\set{1,3,5},\set{2,4,6}}$ is a partition: its blocks are nonempty, disjoint, and their union is the given set.
+\item By definition $\mathcal P(A)=\set{S\mid S\subseteq A}$. For finite $A$, $|\mathcal P(A)|=2^{|A|}$ because each element can be included or excluded independently.
+\begin{enumerate}
+\item $\mathcal P(A)=\set{\E,\set{1}}$, cardinality $2$.
+\item $\mathcal P(A)=\set{\E,\set{a},\set{b},\set{a,b}}$, cardinality $4$.
+\item Let $u=\set{1,a}$. The elements $1,a,u$ are distinct under the ordinary symbol convention. Thus
+\begin{multline*}\mathcal P(A)=\{\E,\set{1},\set{a},\set{u},\\\set{1,a},\set{1,u},\set{a,u},\set{1,a,u}\}.\end{multline*}
+where $u=\set{1,a}$. Its cardinality is $8$.
+\end{enumerate}
+\item By definition, $X\times Y=\set{(x,y)\mid x\in X,\ y\in Y}$.
+\begin{enumerate}
+\item Both coordinates must belong to $A\cap B=\set{2,3}$. Hence the set is $\set{(2,2),(2,3),(3,2),(3,3)}$.
+\item Listing both products without repetition gives
+\begin{multline*}
+\{(1,2),(1,3),(1,4),(2,1),(2,2),(2,3),(2,4),\\
+(3,1),(3,2),(3,3),(3,4),(4,1),(4,2),(4,3)\}.
+\end{multline*}
+\item $A\setminus B=\set{1}$, so the set is $\set{(1,1),(2,1),(3,1)}$.
+\end{enumerate}
+\end{enumerate}
+\bigskip\hrule\smallskip
+\textbf{Supplementary classroom example.} The operations give
+\begin{align*}
+A\cup B&=\set{1,2,3,4,5,6,8,10},& A\cap B&=\set{2,4},\\
+A\setminus B&=\set{1,3,5},& B\setminus A&=\set{6,8,10},\\
+A\triangle B&=\set{1,3,5,6,8,10},& (A\cup B)^c&=\set{0,7,9}.
+\end{align*}
+Moreover $(A\setminus B)\setminus C=\set{1,5}$, but $A\setminus(B\setminus C)=A$. This is a counterexample to associativity of set difference.
+
+\end{document}

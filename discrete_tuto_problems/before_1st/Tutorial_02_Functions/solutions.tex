@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 02 -- Solutions\\[4pt]\normalsize Functions\end{center}
+
+\begin{enumerate}
+\item A relation $F\subseteq X\times X$ defines a function $X\to X$ iff $\forall x\in X\ \exists!y\in X:(x,y)\in F$.
+\begin{enumerate}
+\item No. There is no pair whose first coordinate is $a$; existence fails.
+\item No. Both $(d,d)$ and $(d,b)$ occur and $d\ne b$; uniqueness fails.
+\item Yes. Each element of $X$ occurs as the first coordinate of exactly one pair, with second coordinate in $X$.
+\end{enumerate}
+\item Put $O=\set{2k+1\mid k\in\Z}$.
+\begin{enumerate}
+\item $f(-2)=1=f(3)$ and $-2\ne3$, so $f$ is not injective. For even $a$, $a+3$ is odd; for odd $a$, $a-2$ is odd. Therefore $2\in\Z$ has no preimage, and $f$ is not surjective. Consequently it is not bijective.
+\item We show $\operatorname{Ran}(f)=O$.
+
+($\subseteq$) Let $y\in\operatorname{Ran}(f)$. Then $y=f(a)$ for some $a\in\Z$. By (a), $y$ is odd, so $y\in O$.
+
+($\supseteq$) Let $y\in O$. Set $a=y-3\in\Z$. Since $a$ is even, $f(a)=a+3=y$. Hence $y\in\operatorname{Ran}(f)$.
+
+Therefore $\operatorname{Ran}(f)=\set{2k+1\mid k\in\Z}$.
+\item Fix $b\in O$. For every $a\in\Z$,
+\begin{align*}
+f(a)=b&\iff (a\text{ even}\land a+3=b)\lor(a\text{ odd}\land a-2=b)\\
+&\iff a=b-3\lor a=b+2.
+\end{align*}
+The last equivalence holds since $b-3$ is even and $b+2$ is odd. Thus $\set{a\in\Z\mid f(a)=b}=\set{b-3,b+2}$.
+\end{enumerate}
+\item By $(h\circ k)(x)=h(k(x))$, direct evaluation gives
+\begin{center}\begin{tabular}{c|cc|cccc}
+$x$&$f(x)$&$g(x)$&$(f\circ g)(x)$&$(f\circ f)(x)$&$(g\circ f)(x)$&$(g\circ g)(x)$\\\hline
+1&3&2&1&4&1&3\\2&1&3&4&3&2&1\\3&4&1&3&3&1&2\\4&3&1&3&4&1&2
+\end{tabular}\end{center}
+\begin{enumerate}
+\item $f\circ g=\set{(1,1),(2,4),(3,3),(4,3)}$, and $f\circ f=\set{(1,4),(2,3),(3,3),(4,4)}$.
+\item $g\circ f=\set{(1,1),(2,2),(3,1),(4,1)}$, and $g\circ g=\set{(1,3),(2,1),(3,2),(4,2)}$.
+\item Each row below supplies distinct inputs with equal outputs and an element of $A$ not in the range.
+\begin{center}\begin{tabular}{c|l|c}
+Function & Collision & Missing output\\\hline
+$f$&$f(1)=f(4)=3$&2\\
+$g$&$g(3)=g(4)=1$&4\\
+$g\circ f$&$(g\circ f)(1)=(g\circ f)(3)=1$&3\\
+$g\circ g$&$(g\circ g)(3)=(g\circ g)(4)=2$&4
+\end{tabular}\end{center}
+Thus none of the four functions is injective, surjective or bijective.
+\end{enumerate}
+\item For $S\subseteq A$ and $T\subseteq B$,
+\[f[S]=\set{f(x)\mid x\in S},\qquad f^{-1}[T]=\set{x\in A\mid f(x)\in T}.\]
+The preimage does not require the existence of an inverse function.
+\begin{enumerate}
+\item Direct evaluation gives
+\begin{center}\begin{tabular}{c|ccccc}
+$x$&$-2$&$-1$&$0$&$1$&$2$\\\hline
+$f[\set{x}]$&$\set{3}$&$\set{0}$&$\set{-1}$&$\set{0}$&$\set{3}$
+\end{tabular}\end{center}
+\item $f[\set{0,1}]=\set{-1,0}$.
+\item $f[\set{-1,0,1}]=\set{-1,0}$.
+\item $f[\set{-2,-1,0}]=\set{-1,0,3}$.
+\item Solving $x^2=y+1$ for $x\in A$ gives
+\begin{center}\begin{tabular}{c|ccccc}
+$y$&$-1$&$0$&$1$&$2$&$3$\\\hline
+$f^{-1}[\set{y}]$&$\set{0}$&$\set{-1,1}$&$\E$&$\E$&$\set{-2,2}$
+\end{tabular}\end{center}
+\item By the definition of preimage,
+\begin{align*}
+f^{-1}[\set{0,-1,3}]&=f^{-1}[\set{0}]\cup f^{-1}[\set{-1}]\cup f^{-1}[\set{3}]\\
+&=\set{-1,1}\cup\set{0}\cup\set{-2,2}=A.
+\end{align*}
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 03 -- Solutions\\[4pt]\normalsize Functions -- Second Exercise Set\end{center}
+
+\begin{enumerate}
+\item A set $F\subseteq X\times X$ defines a function from $X$ to $X$ iff every $x\in X$ occurs as the first coordinate of exactly one ordered pair in $F$.
+\begin{enumerate}
+\item Yes: all four first coordinates occur exactly once.
+\item No: $4$ has no corresponding output.
+\item No: both $(1,2)$ and $(1,3)$ occur, and $2\ne3$.
+\item Yes: every input has the unique output $4$.
+\item No: both $(2,3)$ and $(2,2)$ occur, and $3\ne2$.
+\end{enumerate}
+\item Let $E=\set{2k\mid k\in\Z}$.
+\begin{enumerate}
+\item $f(4)=8=f(11)$ with $4\ne11$, so $f$ is not injective. For even $a$, $a+4$ is even; for odd $a$, $a-3$ is even. Thus $1\in\Z$ has no preimage. The function is not surjective and hence not bijective.
+\item We prove $\operatorname{Ran}(f)=E$.
+
+($\subseteq$) If $b\in\operatorname{Ran}(f)$, there exists $a\in\Z$ with $b=f(a)$. Both branches of $f$ have even values, so $b\in E$.
+
+($\supseteq$) Let $b\in E$. Then $a=b-4$ is an even integer, and $f(a)=a+4=b$. Thus $b\in\operatorname{Ran}(f)$.
+
+Therefore $\operatorname{Ran}(f)=2\Z$.
+\item Fix $b\in 2\Z$. For every $a\in\Z$,
+\begin{align*}
+f(a)=b&\iff (a\text{ even}\land a+4=b)\lor(a\text{ odd}\land a-3=b)\\
+&\iff a=b-4\lor a=b+3,
+\end{align*}
+since $b-4$ is even and $b+3$ is odd. Hence the required set is $\set{b-4,b+3}$.
+\item $f(f(0))=f(4)=8$, $f(f(1))=f(-2)=2$, and
+\[f(f(f(2)))=f(f(6))=f(10)=14.\]
+\end{enumerate}
+\item The example $f(20)$ establishes that the squares here are positive squares. The intended input to $f$ is a number; the intended input to $g$ is a set of integers.
+\begin{enumerate}
+\item $f(50)=\set{1,4,9,16,25,36,49}$; hence $g(f(50))=\set{9,36}$.
+\item $g(\set{1,2,\ldots,30})=\set{3,6,9,12,15,18,21,24,27,30}$. The resulting set is not a number, so $f$ cannot be applied to it. The expression is undefined under the stated input convention.
+\item $f(9)=\set{1,4,9}$, so $g(f(9))=\set{9}$. The expression $f(g(f(9)))=f(\set{9})$ is undefined: a singleton set is not its numerical element. The latter conclusion is independent of the tentative numerical argument.
+\item Yes, for every admissible input of $f$: its output is a set of integers, which is an admissible input of $g$. Equivalently, $\operatorname{Ran}(f)\subseteq\operatorname{Dom}(g)$ under these intended domains.
+\end{enumerate}
+\newpage
+\item Direct evaluation using $(f\circ g)(x)=f(g(x))$ gives
+\begin{enumerate}
+\item
+\begin{align*}
+f\circ g&=\set{(1,2),(2,1),(3,3),(4,4)},\\
+g\circ f&=\set{(1,4),(2,2),(3,3),(4,1)}.
+\end{align*}
+\item In each of $f$, $g$, $f\circ g$, $g\circ f$, the second coordinates are a permutation of $1,2,3,4$. Thus each output occurs exactly once. All four functions are injective, surjective and bijective.
+\item
+\begin{align*}
+f\circ f&=\set{(1,3),(2,4),(3,1),(4,2)},\\
+g\circ g&=\set{(1,1),(2,3),(3,4),(4,2)},\\
+f\circ g\circ f&=\set{(1,1),(2,3),(3,4),(4,2)}.
+\end{align*}
+\end{enumerate}
+\item
+\begin{enumerate}
+\item Let $b\in B$. Since $f\circ h=\mathrm{id}_B$ and $g\circ f=\mathrm{id}_A$,
+\[g(b)=g(f(h(b)))=(g\circ f)(h(b))=h(b).\]
+As $b$ was arbitrary, $g=h$. In fact only these two identities are needed for this equality.
+\item A two-sided inverse cannot exist if $f$ is not surjective; a left inverse, however, need not be unique. Let $A=\set{3,4}$, $B=\set{3,4,7}$, and $f(a)=a$ for $a\in A$. This map is injective but not surjective. Define $g,h:B\to A$ by
+\[g(3)=h(3)=3,\quad g(4)=h(4)=4,\quad g(7)=3,\quad h(7)=4.\]
+Then $g\circ f=h\circ f=\mathrm{id}_A$, but $g\ne h$. Neither is a two-sided inverse: $7$ is outside the range of $f$.
+\item The identities are $g\circ f=\mathrm{id}_A$ and $f\circ g=\mathrm{id}_B$. They mean that $g$ undoes $f$ on $A$ and $f$ undoes $g$ on $B$.
+
+For arbitrary $f,g$, the first alone ensures injectivity of $f$ (apply $g$ to equal outputs), while the second alone ensures surjectivity (each $b=f(g(b))$). Part (b) shows the first need not imply the second. Conversely, for $A=\set{0,1}$, $B=\set{0}$, $f(0)=f(1)=0$, $g(0)=0$, we have $f\circ g=\mathrm{id}_B$ but $g\circ f(1)=0\ne1$.
+
+If $f$ is bijective, as in part (a), either identity alone already forces the other: the inverse is uniquely determined. Both identities nevertheless characterize a two-sided inverse for general functions.
+\end{enumerate}
+\newpage
+\item The original notes omit $10$ from $B$, even though $f(-3)=10$. The revised question adds $10$ to the codomain. Its range is $\set{1,2,5,10}\subseteq B$.
+
+We now use the corrected function $f:A\to B$ throughout.
+\begin{enumerate}
+\item By direct evaluation,
+\begin{center}\begin{tabular}{c|rrrrrr}
+$x$&$-3$&$-2$&$-1$&$0$&$1$&$2$\\\hline
+$f[\set{x}]$&$\set{10}$&$\set{5}$&$\set{2}$&$\set{1}$&$\set{2}$&$\set{5}$
+\end{tabular}\end{center}
+\item $f[\set{-1,0,1}]=\set{1,2}$.
+\item $f[\set{-2,0,2}]=\set{1,5}$.
+\item Solve $x^2=y-1$ for $x\in A$:
+\begin{center}\begin{tabular}{c|cccccccc}
+$y$&$-2$&$0$&$1$&$2$&$3$&$4$&$5$&$10$\\\hline
+$f^{-1}[\set{y}]$&$\E$&$\E$&$\set{0}$&$\set{-1,1}$&$\E$&$\E$&$\set{-2,2}$&$\set{-3}$
+\end{tabular}\end{center}
+\item $f^{-1}[\set{1,2,5}]=\set{-2,-1,0,1,2}$.
+\item $f^{-1}[\set{0,3,4}]=\E$.
+\item The function is not injective because $f(-1)=f(1)=2$ with $-1\ne1$. It is not surjective onto the corrected $B$, because $0\in B$ has no preimage.
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

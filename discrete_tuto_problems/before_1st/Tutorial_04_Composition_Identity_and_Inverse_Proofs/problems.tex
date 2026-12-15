@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 04\\[4pt]\normalsize Composition, Identity and Inverse Proofs\end{center}
+
+\begin{enumerate}
+\item \textit{Composition.} Let $A=\set{1,2,3,4}$, $f:A\to A$ and $g:A\to A$,
+\begin{align*}
+f&=\set{(1,2),(2,3),(3,4),(4,1)},\\
+g&=\set{(1,1),(2,3),(3,2),(4,4)}.
+\end{align*}
+Compute $f\circ g$, $g\circ f$, $f\circ f$, $g\circ g$. Are the first two the same?
+\item Let $f:\R\to\R$ and $g:\R\to\R$ be given by
+\[f(x)=2x+1,\qquad g(x)=x^2.\]
+Find $f\circ g$ and $g\circ f$.
+\item Let $f:A\to B$, $g:B\to C$, $h:C\to D$. Prove that composition is associative:
+\[(h\circ g)\circ f=h\circ(g\circ f).\]
+\item Let $f:A\to B$, $g:B\to C$. Prove that:
+\begin{enumerate}
+\item If $f$ and $g$ are injective, then $g\circ f$ is injective.
+\item If $f$ and $g$ are surjective, then $g\circ f$ is surjective.
+\item If $g\circ f$ is injective, then $f$ is injective.
+\end{enumerate}
+\end{enumerate}
+\medskip
+\textbf{Identity functions}\par
+\begin{enumerate}[label=2.\arabic*.]
+\item $A=\set{a,b,c}$. Write $\mathrm{id}_A$ as a set of ordered pairs.
+\item Let $f:A\to B$. Prove that
+\[f\circ\mathrm{id}_A=f\qquad\text{and}\qquad\mathrm{id}_B\circ f=f.\]
+\end{enumerate}
+\medskip
+\textbf{Classroom exercise.} Prove the inverse is unique (if it exists).
+\medskip
+\hrule\smallskip
+\textbf{Supplementary reconstruction (2.3).} Let $f:A\to A$. Prove that
+\[
+f\circ f=f\quad\Longleftrightarrow\quad
+\forall y\in\operatorname{Im}(f),\ f(y)=y.
+\]
+{\small\textit{Editorial conjecture, not a verified original exercise.} The cropped source contains $f\circ f=f$ and a reference to $\operatorname{Im}(f)$; the equivalence above preserves the likely mathematical topic.}
+
+\end{document}

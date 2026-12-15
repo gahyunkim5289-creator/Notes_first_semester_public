@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 08 -- Solutions\\[4pt]\normalsize Mixed Exercises: Sets, Functions and Relations\end{center}
+
+\subsection*{Sets}
+\begin{enumerate}
+\item For arbitrary $x$,
+\begin{align*}
+x\in(A\cup B)\cap C
+&\iff (x\in A\lor x\in B)\land x\in C\\
+&\iff (x\in A\land x\in C)\lor(x\in B\land x\in C)\\
+&\iff x\in(A\cap C)\cup(B\cap C).
+\end{align*}
+Both inclusions follow from the equivalences, proving the equality.
+\item For arbitrary $a,b$,
+\begin{align*}
+(a,b)\in(A\times B)\setminus(C\times D)
+&\iff a\in A\land b\in B\land\neg(a\in C\land b\in D)\\
+&\iff a\in A\land b\in B\land(a\notin C\lor b\notin D)\\
+&\iff (a\in A\setminus C\land b\in B)\\
+&\qquad\lor(a\in A\land b\in B\setminus D)\\
+&\iff(a,b)\in((A\setminus C)\times B)\\
+&\qquad\cup(A\times(B\setminus D)).
+\end{align*}
+All members of either side are ordered pairs, so the equivalences establish the set equality. In particular, the negation of membership in $C\times D$ uses a disjunction, not a conjunction.
+\end{enumerate}
+\subsection*{Functions}
+\begin{enumerate}[resume]
+\item
+\begin{enumerate}[label=(\roman*)]
+\item Not injective: $(1,4)\ne(2,3)$ but $f(1,4)=5=f(2,3)$. Surjective: for every $z\in\Z$, $(z,0)\in\Z\times\Z$ and $f(z,0)=z$. Therefore $f$ is not bijective.
+\item Yes. Define $g:\Z\to\Z\times\Z$ by $g(z)=(z,0)$. For every $z\in\Z$,
+\[(f\circ g)(z)=f(z,0)=z=\mathrm{id}_{\Z}(z).\]
+Thus $f\circ g=\mathrm{id}_{\Z}$.
+\item By the definition of preimage,
+\[f^{-1}[\{2\}]=\set{(a,b)\in\Z\times\Z\mid a+b=2}=\set{(k,2-k)\mid k\in\Z}.\]
+This is a preimage, not an inverse function.
+\end{enumerate}
+\end{enumerate}
+\newpage
+\subsection*{Relations}
+\begin{enumerate}[resume]
+\item
+\begin{enumerate}[label=(\roman*)]
+\item Not reflexive: $(2,2)\notin R$. Not symmetric: $(1,2)\in R$ but $(2,1)\notin R$. Not transitive: $(4,5),(5,4)\in R$ but $(4,4)\notin R$.
+\item Let $E$ be any equivalence relation on $X$ containing $R$. From $(1,2),(5,2),(4,5)\in R$, symmetry and transitivity force $1,2,4,5$ into a single equivalence class of $E$. Hence, with $S=\set{1,2,4,5}$,
+\[S\times S\subseteq E.\]
+Also $(3,3)\in E$ by reflexivity. It follows that
+\[|E|\ge |S\times S|+1=16+1=17.\]
+Since $|R|=6$, at least $17-6=11$ ordered pairs must be added.
+
+Conversely, the relation $E_0=(S\times S)\cup\set{(3,3)}$ is the equivalence relation determined by the partition $\set{S,\set{3}}$. It contains $R$ and has exactly $17$ elements. The necessary additions are
+\begin{align*}
+E_0\setminus R=\{&(1,4),(1,5),\\
+&(2,1),(2,2),(2,4),(2,5),\\
+&(4,1),(4,2),(4,4),\\
+&(5,1),(5,5)\}.
+\end{align*}
+Thus the minimum number is $\boxed{11}$. The original student list has nine entries and omits $(1,5)$ and $(5,1)$, which are required by transitivity and symmetry.
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

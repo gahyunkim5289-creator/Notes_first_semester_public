@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 08\\[4pt]\normalsize Mixed Exercises: Sets, Functions and Relations\end{center}
+
+\textit{The notes group these exercises under Sets, Functions and Relations. The numbering below is editorial.}
+\subsection*{Sets}
+\begin{enumerate}
+\item Show that
+\[(A\cup B)\cap C=(A\cap C)\cup(B\cap C).\]
+\item Let $C\subseteq A$, $D\subseteq B$. Show that
+\[(A\times B)\setminus(C\times D)=((A\setminus C)\times B)\cup(A\times(B\setminus D)).\]
+\end{enumerate}
+\subsection*{Functions}
+\begin{enumerate}[resume]
+\item Let $f:\Z\times\Z\to\Z$ be given by $f(a,b)=a+b$.
+\begin{enumerate}[label=(\roman*)]
+\item Is the function injective, surjective or bijective? Explain.
+\item Can you find a function $g:\Z\to\Z\times\Z$ such that $f\circ g=\mathrm{id}_{\Z}$?
+\item Compute $f^{-1}[\{2\}]$.
+\end{enumerate}
+\end{enumerate}
+\subsection*{Relations}
+\begin{enumerate}[resume]
+\item Let $X=\set{1,2,3,4,5}$ and
+\[R=\set{(1,1),(1,2),(3,3),(4,5),(5,4),(5,2)}.\]
+\begin{enumerate}[label=(\roman*)]
+\item Is it reflexive, symmetric or transitive?
+\item Find the minimum number of elements such that by adding them $R$ becomes an equivalence relation.
+\end{enumerate}
+\end{enumerate}
+
+\end{document}

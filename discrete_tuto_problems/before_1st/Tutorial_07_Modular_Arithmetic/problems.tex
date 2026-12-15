@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 07\\[4pt]\normalsize Modular Arithmetic\end{center}
+
+\textit{The exercises are marked Ex in the notes. Numbering is editorial.}
+\begin{enumerate}
+\item $x$ is congruent to $y$ modulo $n$, written $x\equiv y\pmod n$, if $x-y$ is divisible by $n$.
+\begin{enumerate}
+\item Show that this defines an equivalence relation.
+\end{enumerate}
+\item Create addition tables for $\Z_4$.
+\item Create addition and multiplication tables for $\Z_4$ and $\Z_5$.
+\item For any $\bar a,\bar b\in\Z_2$, show that
+\[(\bar a+\bar b)^2=\bar a^2+\bar b^2.\]
+\item Find all integers $m$ such that:
+\begin{enumerate}
+\item $m+3\equiv6\pmod{17}$.
+\item $7m+5\equiv7\pmod5$.
+\item $7m+5\equiv7\pmod7$.\footnote{Notes C (C10/C11): the right-hand digit appears to be $7$ on enlargement; $2$ was an earlier tentative reading. Neither reading agrees with the adjacent working.}
+\item $4m+6\equiv1\pmod6$.\footnote{Notes C (C10/C11); the written answer is inconsistent with this equation.}
+\end{enumerate}
+\item Show that the residue modulo $3$ of a number is congruent to the sum of its digits.
+\item Show that the residue modulo $5$ of a nonnegative integer is congruent to its units digit.\footnote{Editorial clarification: Notes A say ``first digit''; the examples support the units digit.}
+\item Let $m$ be an integer such that $m>1$. Show that $a\equiv b\pmod m$ if and only if $a$ and $b$ have the same remainder in the division by $m$.
+\end{enumerate}
+
+\end{document}

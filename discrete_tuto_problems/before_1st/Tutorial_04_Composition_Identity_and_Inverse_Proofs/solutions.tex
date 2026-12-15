@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 04 -- Solutions\\[4pt]\normalsize Composition, Identity and Inverse Proofs\end{center}
+
+\begin{enumerate}
+\item By the definition of composition, $(u\circ v)(x)=u(v(x))$. Direct calculation gives
+\begin{align*}
+f\circ g&=\set{(1,2),(2,4),(3,3),(4,1)},\\
+g\circ f&=\set{(1,3),(2,2),(3,4),(4,1)},\\
+f\circ f&=\set{(1,3),(2,4),(3,1),(4,2)},\\
+g\circ g&=\set{(1,1),(2,2),(3,3),(4,4)}=\mathrm{id}_A.
+\end{align*}
+The first two are not the same, since $(f\circ g)(1)=2$ whereas $(g\circ f)(1)=3$.
+\item For every $x\in\R$,
+\begin{align*}
+(f\circ g)(x)&=f(x^2)=2x^2+1,\\
+(g\circ f)(x)&=g(2x+1)=(2x+1)^2=4x^2+4x+1.
+\end{align*}
+Both compositions are functions $\R\to\R$.
+\item Both sides are functions from $A$ to $D$. Let $x\in A$. Then
+\begin{align*}
+((h\circ g)\circ f)(x)&=(h\circ g)(f(x))\\
+&=h(g(f(x)))\\
+&=h((g\circ f)(x))\\
+&=(h\circ(g\circ f))(x).
+\end{align*}
+As $x$ was arbitrary, the two functions are equal.
+\item
+\begin{enumerate}
+\item Suppose $f$ and $g$ are injective. Let $x,y\in A$ satisfy $(g\circ f)(x)=(g\circ f)(y)$. Then $g(f(x))=g(f(y))$. By injectivity of $g$, $f(x)=f(y)$; by injectivity of $f$, $x=y$. Hence $g\circ f$ is injective.
+\item Suppose $f$ and $g$ are surjective. Let $c\in C$. By surjectivity of $g$, there exists $b\in B$ with $g(b)=c$. By surjectivity of $f$, there exists $a\in A$ with $f(a)=b$. Thus $(g\circ f)(a)=g(b)=c$. Since $c$ was arbitrary, $g\circ f$ is surjective.
+\item Suppose $g\circ f$ is injective. Let $x,y\in A$ satisfy $f(x)=f(y)$. Applying $g$ gives $(g\circ f)(x)=(g\circ f)(y)$, so $x=y$. Therefore $f$ is injective.
+\end{enumerate}
+\end{enumerate}
+\newpage
+\textbf{Identity functions}\par
+\begin{enumerate}[label=2.\arabic*.]
+\item By definition, $\mathrm{id}_A(x)=x$ for every $x\in A$. Therefore
+\[\mathrm{id}_A=\set{(a,a),(b,b),(c,c)}.\]
+\item All three functions have domain $A$ and codomain $B$. For every $a\in A$,
+\begin{align*}
+(f\circ\mathrm{id}_A)(a)&=f(\mathrm{id}_A(a))=f(a),\\
+(\mathrm{id}_B\circ f)(a)&=\mathrm{id}_B(f(a))=f(a).
+\end{align*}
+Thus $f\circ\mathrm{id}_A=f=\mathrm{id}_B\circ f$.
+\end{enumerate}
+\medskip
+\textbf{Classroom exercise.} Let $f:X\to Y$ and suppose $g_1,g_2:Y\to X$ are inverses of $f$. In particular,
+\[g_1\circ f=\mathrm{id}_X,\qquad f\circ g_2=\mathrm{id}_Y.\]
+By associativity and the identity laws,
+\begin{align*}
+g_1&=g_1\circ\mathrm{id}_Y\\
+&=g_1\circ(f\circ g_2)\\
+&=(g_1\circ f)\circ g_2\\
+&=\mathrm{id}_X\circ g_2=g_2.
+\end{align*}
+Hence any two inverses of $f$ coincide; the inverse, if it exists, is unique.
+\medskip
+\hrule\smallskip
+\textbf{Supplementary reconstruction (2.3).} Suppose $f\circ f=f$ and let $y\in\operatorname{Im}(f)$. There exists $x\in A$ with $y=f(x)$. Hence
+\[f(y)=f(f(x))=(f\circ f)(x)=f(x)=y.\]
+Conversely, suppose $f(y)=y$ for every $y\in\operatorname{Im}(f)$. For every $x\in A$, $f(x)\in\operatorname{Im}(f)$, so
+\[(f\circ f)(x)=f(f(x))=f(x).\]
+Thus $f\circ f=f$.
+
+The original fragment alone is false for arbitrary self-maps: the map swapping $0$ and $1$ is a counterexample. The equivalence proved here is an editorial reconstruction, not confirmed source wording.
+
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 05\\[4pt]\normalsize Power Sets and Cardinality\end{center}
+
+\textit{The photographs contain classroom examples and proofs, not a numbered exercise sheet. The prompts below are minimal reconstructions of the recorded material; their numbering and command verbs are editorial.}
+
+\section*{Classroom examples}
+\begin{enumerate}
+\item Let $A=\set{1,2,3}$. Find $\mathcal P(A)$ and its cardinality.
+\item Let $A=\set{1,2,3}$. How many functions $f:A\to\set{0,1}$ are there?
+\end{enumerate}
+\section*{Classroom proofs}
+\begin{enumerate}[label=P\arabic*.]
+\item Let $A$ be a finite set with $|A|=n$. Show that
+\[|\mathcal P(A)|=2^n.\]
+\item Construct a bijection from $\mathcal P(A)$ to $\set{0,1}^A$, where
+\[\set{0,1}^A=\set{f\mid f:A\to\set{0,1}}.\]
+\end{enumerate}
+\medskip\hrule\smallskip
+{\small\textit{Source note.} P1 and P2 are two recorded approaches to the same cardinality result, not verified independent TA exercises. See the reconstruction log for the other explanatory examples and the incomplete discussion of infinite cardinalities.}
+
+\end{document}

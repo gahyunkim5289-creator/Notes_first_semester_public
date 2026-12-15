@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student notes}
+\begin{center}\Large\bfseries Tutorial 01\\[4pt]\normalsize Sets\end{center}
+
+\begin{enumerate}
+\item Each of the following sets is written in set-builder notation. Write the set by listing its elements. Also state the cardinality of each set.
+\begin{enumerate}
+\item $A=\set{x\mid x\text{ is a letter of the word ``Mississippi''}}$.
+\item $B=\set{n\in\N\mid 5<|n|<11}$.
+\item $C=\set{n\in\Z\mid 5<|n|<11}$.
+\item $D=\set{x\in\R\mid x^2+2=0}$.
+\item $E=\set{x\in\C\mid x^2+2=0}$.
+\end{enumerate}
+\item Rewrite each of the following sets in the form of set-builder notation by finding an appropriate property and a suitable set $X$.
+\begin{multicols}{2}\begin{enumerate}
+\item $A=\set{1,3,5,7,9,11}$.
+\item $B=\set{1,8,27,64,125}$.
+\item $C=\set{s,e,t}$.
+\item $D=\set{0}$.
+\item $E=\E$.
+\end{enumerate}\end{multicols}
+\item Determine whether each of the following statements is true or false.
+\begin{multicols}{2}\begin{enumerate}
+\item $2\in\set{2}$
+\item $5\in\E$
+\item $\E\in\set{1,2}$
+\item $\E\subseteq\set{1,2}$
+\item $a\in\set{\set{a},b}$
+\item $\E\in\E$
+\item $\E\in\set{\E}$
+\item $\set{\E}\in\E$
+\item $\set{\E}\in\set{\E}$
+\item $\E\subseteq\E$
+\item $\E\subseteq\set{\E}$
+\item $\set{\E}\subseteq\E$
+\item $\set{\E}\subseteq\set{\E}$
+\item $\set{\E}=\E$
+\item $\set{\E}\in\set{\set{\E},\E}$
+\item $\set{\E}\subseteq\set{\set{\E},\E}$
+\end{enumerate}\end{multicols}
+\newpage
+\item Determine whether $A\subseteq B$ in each of the following cases:
+\begin{enumerate}
+\item $A=\set{1,2,3},\quad B=\set{-1,1,2,\set{3}}$.
+\item $A=\set{-2,-1,0,1,2},\quad B=\set{x\in\R\mid |x+3|\leq 1}$.
+\item $A=\set{\E,\set{\E,\set{\E}}},\quad B=\set{\E,\set{\set{\E,\set{\E,\set{\E}}}}}$.\footnote{The nested braces are a tentative reading of the notes.}
+\end{enumerate}
+\item Let $A=\set{1,2,3,5,6,10}$, $B=\set{10,8,9,6,11}$, $C=\set{7,1,3,6,11}$ in the universe $U=\set{x\in\Z\mid 0\leq x\leq12}$.\footnote{The integer universe is corroborated by Notes C (C06).} Check truth of the following facts:
+\begin{enumerate}
+\item $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$.
+\item $A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$.
+\item $(A\cup B)^c=A^c\cap B^c$.
+\end{enumerate}
+\item Give a partition of $\set{1,2,3,4,5,6}$.
+\item Find the power set of $A$ and state the number of elements in each of the following cases:
+\begin{enumerate}
+\item $A=\set{1}$.
+\item $A=\set{a,b}$.
+\item $A=\set{1,a,\set{1,a}}$.
+\end{enumerate}
+\item Let $A=\set{1,2,3}$, $B=\set{2,3,4}$. List the elements:
+\begin{enumerate}
+\item $(A\times A)\cap(B\times B)$.
+\item $(A\times B)\cup(B\times A)$.
+\item $A\times(A\setminus B)$.
+\end{enumerate}
+\end{enumerate}
+\bigskip\hrule\smallskip
+{\small\textit{Supplementary classroom example (not a confirmed assigned exercise).} Let $A=\set{1,2,3,4,5}$, $B=\set{2,4,6,8,10}$, $U=\set{0,1,\ldots,10}$, and $C=\set{2,3,4}$. The notes illustrate $A\cup B$, $A\cap B$, $A\setminus B$, $B\setminus A$, $A\triangle B$, $(A\cup B)^c$, and compare $(A\setminus B)\setminus C$ with $A\setminus(B\setminus C)$. The grouping is editorial.}
+
+\end{document}
