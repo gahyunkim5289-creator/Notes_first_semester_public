@@ -108,7 +108,7 @@
 \vspace{4pt}
 {\normalsize October--December 2026\par}
 \vspace{12pt}
-Eighteen lectures, 7 October--15 December 2026. Definitions, results, proofs and examples, with selected explanatory remarks. Supplementary arguments and exercises are marked where appropriate. Numbered results share a chapter-based counter; extended lecture proofs retain their original subheadings.\par
+Nineteen lectures, 7 October--16 December 2026. Definitions, results, proofs and examples, with selected explanatory remarks. Supplementary arguments and exercises are marked where appropriate. Numbered results share a chapter-based counter; extended lecture proofs retain their original subheadings.\par
 \vspace{8pt}
 {\large\bfseries Contents\par}
 \makeatletter\@starttoc{toc}\makeatother
@@ -9946,5 +9946,596 @@ is not defined because they do not belong to \(D\). At an interior
 point of \((0,1)\), both notions are available and the proposition
 relates them.
 \end{remark}
+
+
+\chapter{Continuous Functions and the Extreme Value Theorem}
+\label{ch-continuous-functions-extreme-value}
+
+\emph{16 December 2026}
+
+\section{Continuity and Isolated Points}
+\label{sec-continuity-isolated-dec16}
+
+Recall the definition of continuity from
+Section~\ref{continuous-functions-dec15}. For \(f:D\to\mathbb R\)
+and \(a\in D\), continuity at \(a\) means
+\[
+\forall\varepsilon>0\;\exists\delta>0\;\forall x\in D:
+\quad |x-a|<\delta\implies |f(x)-f(a)|<\varepsilon.
+\]
+
+\begin{proposition}[Continuity and the domain]
+\label{prop-continuity-domain-dec16}
+Let \(D\subseteq\mathbb R\), \(f:D\to\mathbb R\) and \(a\in D\).
+\begin{enumerate}
+\item If \(a\) is an accumulation point of \(D\), then
+\[
+f\text{ is continuous at }a
+\iff \lim_{x\to a}f(x)=f(a).
+\]
+\item If \(a\) is not an accumulation point of \(D\), then \(f\)
+is continuous at \(a\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (1) is Proposition~\ref{prop-continuity-and-function-limits-dec15}.
+
+For (2), since \(a\in D\) is not an accumulation point of \(D\),
+there exists \(\delta_0>0\) such that
+\[
+D\cap(a-\delta_0,a+\delta_0)=\{a\}.
+\]
+Given \(\varepsilon>0\), take \(\delta=\delta_0\).
+For any \(x\in D\) with \(|x-a|<\delta\), we have \(x=a\), and hence
+\[
+|f(x)-f(a)|=0<\varepsilon.
+\]
+Thus \(f\) is continuous at \(a\).
+\end{proof}
+
+\begin{remark}
+At an isolated point, the same radius works for every
+\(\varepsilon>0\). Under our accumulation-point convention the ordinary
+function limit at such a point is not defined, but continuity holds.
+\end{remark}
+
+\begin{example}[Identity and constant functions]
+The identity function \(f(x)=x\) on \(\mathbb R\) is continuous because
+\(\lim_{x\to a}x=a=f(a)\) for every \(a\in\mathbb R\).
+Similarly, the constant function \(g(x)=c\) is continuous on
+\(\mathbb R\), since \(\lim_{x\to a}g(x)=c=g(a)\).
+\end{example}
+
+\begin{example}[A finite limit without continuity]
+Define \(f:\mathbb R\to\mathbb R\) by
+\[
+ f(x)=\begin{cases}
+ 1,&x\ne0,\\
+ 0,&x=0.
+ \end{cases}
+\]
+Then \(\lim_{x\to0}f(x)=1\ne f(0)=0\), so \(f\) is not continuous
+at \(0\).
+\end{example}
+
+\subsection{Continuity on a closed interval}
+
+Let \(a<b\) and \(f:[a,b]\to\mathbb R\). At an interior point
+\(c\in(a,b)\), continuity is equivalent to
+\[
+\lim_{x\to c^-}f(x)=f(c)=\lim_{x\to c^+}f(x).
+\]
+At the endpoints, continuity is equivalent to the corresponding
+one-sided conditions
+\[
+\lim_{x\to a^+}f(x)=f(a),\qquad
+\lim_{x\to b^-}f(x)=f(b),
+\]
+respectively.
+
+Indeed, at an interior point both sides are available, and
+Proposition~\ref{proposition-characterization-by-one-sided-limits}
+applies. At an endpoint, the corresponding one-sided domain is the
+entire punctured domain near that point.
+
+\begin{remark}
+Continuity on \([a,b]\) is relative to that domain; no extension of
+\(f\) outside the interval is required.
+\end{remark}
+
+\section{Sequential Characterization of Continuity}
+\label{sec-sequential-continuity-dec16}
+
+\begin{proposition}[Sequential characterization of continuity]
+\label{prop-sequential-continuity-dec16}
+Let \(f:D\to\mathbb R\), where \(D\subseteq\mathbb R\), and let \(a\in D\).
+Then \(f\) is continuous at \(a\) if and only if for every sequence
+\((x_n)\) in \(D\) with \(x_n\to a\),
+\[
+ f(x_n)\longrightarrow f(a).
+\]
+\end{proposition}
+
+\begin{strategy}
+In the forward direction, combine the definitions of continuity and
+sequence convergence. In the converse, negate continuity and choose
+one violating point for each radius \(1/n\).
+\end{strategy}
+
+\begin{proof}
+\textbf{Forward implication.}
+Suppose \(f\) is continuous at \(a\), and let \((x_n)\) be an arbitrary
+sequence in \(D\) converging to \(a\).
+
+Given \(\varepsilon>0\), choose \(\delta>0\) by continuity so that
+\[
+x\in D,\quad |x-a|<\delta
+\implies |f(x)-f(a)|<\varepsilon.
+\]
+Since \(x_n\to a\), there exists \(N\in\mathbb N\) such that
+\(|x_n-a|<\delta\) for every \(n\ge N\). Therefore
+\[
+|f(x_n)-f(a)|<\varepsilon\qquad(n\ge N),
+\]
+which proves \(f(x_n)\to f(a)\).
+
+\textbf{Reverse implication.}
+Assume that every sequence \((x_n)\) in \(D\) converging to \(a\)
+satisfies \(f(x_n)\to f(a)\). Suppose, for contradiction, that \(f\)
+is not continuous at \(a\). Then
+\[
+\begin{gathered}
+\exists\varepsilon_0>0\;\forall\delta>0\;\exists x\in D:\\
+|x-a|<\delta\quad\text{and}\quad
+|f(x)-f(a)|\ge\varepsilon_0.
+\end{gathered}
+\]
+For each \(n\in\mathbb N\), use \(\delta=1/n\) to choose \(x_n\in D\)
+such that
+\[
+ |x_n-a|<\frac1n,\qquad
+ |f(x_n)-f(a)|\ge\varepsilon_0.
+\]
+The first estimate implies \(x_n\to a\); the hypothesis therefore gives
+\(f(x_n)\to f(a)\). The second estimate contradicts this convergence.
+Hence \(f\) is continuous at \(a\).
+\end{proof}
+
+\begin{remark}
+Unlike the sequential characterization of ordinary function limits
+(Theorem~\ref{theorem-sequential-characterization-of-function-limits}),
+the test sequences here lie in \(D\), not necessarily in
+\(D\setminus\{a\}\). They may equal \(a\), even at every index.
+This is important for the composition theorem below.
+\end{remark}
+
+\section{Operations on Continuous Functions}
+\label{sec-operations-continuity-dec16}
+
+\begin{theorem}[Arithmetic of continuous functions]
+\label{thm-arithmetic-continuity-dec16}
+Let \(f,g:D\to\mathbb R\) be continuous at \(a\in D\) and let
+\(\lambda\in\mathbb R\). Then
+\begin{enumerate}
+\item \(f+g\) is continuous at \(a\).
+\item \(\lambda f\) is continuous at \(a\).
+\item \(fg\) is continuous at \(a\).
+\item If \(g(x)\ne0\) for every \(x\in D\), then \(f/g\) is
+continuous at \(a\).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let \((x_n)\) be an arbitrary sequence in \(D\) with \(x_n\to a\).
+By Proposition~\ref{prop-sequential-continuity-dec16},
+\[
+ f(x_n)\to f(a),\qquad g(x_n)\to g(a).
+\]
+By the sum rule for sequence limits (Chapter~8),
+\[
+ (f+g)(x_n)=f(x_n)+g(x_n)\longrightarrow
+ f(a)+g(a)=(f+g)(a).
+\]
+Since the sequence was arbitrary, the sequential characterization proves
+(1).
+
+\textbf{Supplement (remaining operations).}
+The scalar and product rules for sequence limits similarly give
+\[
+\begin{aligned}
+(\lambda f)(x_n)&\longrightarrow\lambda f(a)=(\lambda f)(a),\\
+(fg)(x_n)&\longrightarrow f(a)g(a)=(fg)(a).
+\end{aligned}
+\]
+If \(g\) is nowhere zero on \(D\), then \(g(x_n)\ne0\) for every
+\(n\), and \(g(a)\ne0\). The quotient rule gives
+\[
+\frac{f(x_n)}{g(x_n)}
+\longrightarrow\frac{f(a)}{g(a)}=(f/g)(a).
+\]
+Apply the same sequential characterization to each identity.
+\end{proof}
+
+\begin{corollary}[Continuity of polynomials]
+\label{cor-polynomial-continuity-dec16}
+Every real polynomial is continuous on \(\mathbb R\).
+\end{corollary}
+
+\begin{proof}
+The identity and constant functions are continuous. Repeated products
+show that each positive integral power \(x\mapsto x^k\) is continuous.
+Scalar multiplication and finite sums then show that
+\[
+p(x)=a_0+a_1x+\cdots+a_mx^m
+\]
+is continuous on \(\mathbb R\).
+\end{proof}
+
+\section{Continuity of Composition}
+\label{sec-composition-continuity-dec16}
+
+\begin{theorem}[Continuity of composition]
+\label{thm-composition-continuity-dec16}
+Let \(D,E\subseteq\mathbb R\), \(f:D\to\mathbb R\) and
+\(g:E\to\mathbb R\), with \(f(D)\subseteq E\).
+If \(f\) is continuous at \(a\in D\) and \(g\) is continuous at
+\(f(a)\), then \(g\circ f\) is continuous at \(a\).
+\end{theorem}
+
+\begin{proof}
+Let \((x_n)\) be an arbitrary sequence in \(D\) converging to \(a\).
+By continuity of \(f\),
+\[
+ y_n:=f(x_n)\longrightarrow f(a).
+\]
+Since \(f(D)\subseteq E\), each \(y_n\) belongs to \(E\).
+Continuity of \(g\) at \(f(a)\) gives
+\[
+(g\circ f)(x_n)=g(y_n)\longrightarrow
+g(f(a))=(g\circ f)(a).
+\]
+Proposition~\ref{prop-sequential-continuity-dec16} proves the assertion.
+\end{proof}
+
+\begin{remark}
+The inclusion \(f(D)\subseteq E\) makes the composition well-defined.
+The intermediate sequence \(y_n\) may equal \(f(a)\), even if
+\(x_n\ne a\); sequential continuity allows this without any separate case.
+\end{remark}
+
+\begin{corollary}
+\label{cor-composition-continuity-dec16}
+Under the domain assumptions of
+Theorem~\ref{thm-composition-continuity-dec16}, if \(f\) is continuous
+on \(D\) and \(g\) is continuous on \(E\), then \(g\circ f\)
+is continuous on \(D\).
+\end{corollary}
+
+\begin{proof}
+Apply the theorem at each \(a\in D\), using \(f(a)\in E\).
+\end{proof}
+
+\begin{example}
+Let \(f:\mathbb R\to\mathbb R\) be continuous. The function
+\[
+h(x)=1+3f(x)+4(f(x))^2+11(f(x))^3
+\]
+is continuous on \(\mathbb R\). Indeed, \(h=p\circ f\), where
+\(p(t)=1+3t+4t^2+11t^3\) is a polynomial.
+\end{example}
+
+\section{Examples of Continuous Functions}
+\label{sec-examples-continuity-dec16}
+
+\subsection{Rational functions}
+
+Let \(p,q\) be real polynomials, with \(q\) not identically zero.
+A rational function is given by the quotient
+\[
+ r(x)=\frac{p(x)}{q(x)},\qquad
+ D=\mathbb R\setminus\operatorname{Zeros}(q),\qquad
+ \operatorname{Zeros}(q)=\{x\in\mathbb R:q(x)=0\}.
+\]
+It is continuous on its domain of definition by the continuity of
+polynomials and the quotient rule, applied to the restrictions of
+\(p,q\) to \(D\). The restriction principle is recorded in
+Section~\ref{sec-restriction-continuity-dec16}.
+
+\begin{example}
+For
+\[
+r(x)=\frac{x^2+1}{3x^2-4},
+\]
+the denominator vanishes precisely at \(x=\pm2/\sqrt3\). Consequently
+\(r\) is continuous on
+\[
+\mathbb R\setminus\left\{-\frac2{\sqrt3},\frac2{\sqrt3}\right\}.
+\]
+\end{example}
+
+\begin{remark}
+Cancelling a factor in a rational expression does not automatically
+extend the function across a point excluded from its original domain.
+An extension requires a new function definition.
+\end{remark}
+
+\subsection{Absolute value}
+
+\begin{proposition}
+\label{prop-absolute-continuity-dec16}
+The function \(f:\mathbb R\to\mathbb R\), \(f(x)=|x|\), is continuous
+on \(\mathbb R\).
+\end{proposition}
+
+\begin{proof}
+Let \(a\in\mathbb R\) and \(\varepsilon>0\). Take
+\(\delta=\varepsilon\). By the reverse triangle inequality,
+\[
+|x-a|<\delta
+\implies
+\bigl||x|-|a|\bigr|\le|x-a|<\varepsilon.
+\]
+Hence \(f\) is continuous at every \(a\in\mathbb R\).
+\end{proof}
+
+Recall also that \(|x|=\max\{x,-x\}\).
+
+\subsection{Square root}
+
+\begin{proposition}
+\label{prop-square-root-continuity-dec16}
+The function \(f:[0,+\infty)\to\mathbb R\), \(f(x)=\sqrt x\),
+is continuous on \([0,+\infty)\).
+\end{proposition}
+
+\begin{proof}
+Fix \(a\ge0\) and \(\varepsilon>0\).
+
+\textbf{Case 1: \(a>0\).}
+For \(x\ge0\),
+\[
+|\sqrt x-\sqrt a|
+=\frac{|x-a|}{\sqrt x+\sqrt a}
+\le\frac{|x-a|}{\sqrt a}.
+\]
+Choose \(\delta=\varepsilon\sqrt a>0\). If \(|x-a|<\delta\),
+then \(|\sqrt x-\sqrt a|<\varepsilon\).
+
+\textbf{Case 2: \(a=0\).}
+Choose \(\delta=\varepsilon^2\). For \(x\ge0\) with
+\(|x|<\delta\),
+\[
+|\sqrt x-\sqrt0|=\sqrt x<\sqrt\delta=\varepsilon.
+\]
+Thus \(f\) is continuous also at \(0\).
+\end{proof}
+
+\begin{remark}
+The estimate in the first case divides by \(\sqrt a\), so it cannot be
+used at \(a=0\). The second estimate handles that endpoint directly.
+\end{remark}
+
+\section{Preservation of Strict Inequalities}
+\label{sec-strict-inequalities-continuity-dec16}
+
+\begin{proposition}[Local preservation of strict inequalities]
+\label{prop-strict-inequalities-continuity-dec16}
+Let \(f,g:D\to\mathbb R\) be continuous at \(a\in D\), and assume
+\(f(a)<g(a)\). Then there exists \(\delta>0\) such that
+\[
+\forall x\in D:\quad |x-a|<\delta\implies f(x)<g(x).
+\]
+\end{proposition}
+
+\begin{strategy}
+Reduce the comparison to preservation of positivity for the continuous
+difference \(h=g-f\). The positive value \(h(a)\) supplies a margin
+that continuity can preserve.
+\end{strategy}
+
+\begin{proof}
+First suppose \(h:D\to\mathbb R\) is continuous at \(a\) and
+\(h(a)>0\). Apply continuity with \(\varepsilon=h(a)/2\).
+There exists \(\delta>0\) such that for every \(x\in D\) with
+\(|x-a|<\delta\),
+\[
+ |h(x)-h(a)|<\frac{h(a)}2,
+ \qquad h(x)>\frac{h(a)}2>0.
+\]
+Now take \(h=g-f\). By the arithmetic of continuous functions,
+\(h\) is continuous at \(a\), and \(h(a)=g(a)-f(a)>0\).
+The preceding argument gives \(g(x)-f(x)>0\) in a relative
+neighborhood of \(a\), as required.
+\end{proof}
+
+\begin{remark}[Supplement]
+A continuous function that is nonzero at \(a\) has the same sign as
+its value at \(a\) in some relative neighborhood of \(a\).
+The strict hypothesis cannot generally be replaced by \(f(a)\le g(a)\):
+take \(f(x)=x\), \(g(x)=0\) and \(a=0\). Equality at the point
+does not supply a positive margin.
+\end{remark}
+
+\section{Restrictions of Continuous Functions}
+\label{sec-restriction-continuity-dec16}
+
+If \(f:D\to\mathbb R\) is continuous on \(D\) and \(D_0\subseteq D\),
+then the restriction \(f|_{D_0}:D_0\to\mathbb R\) is continuous on
+\(D_0\).
+
+\textbf{Proof (supplement).}
+Fix \(a\in D_0\). Given \(\varepsilon>0\), choose \(\delta>0\)
+using continuity of \(f\) at \(a\). The same estimate holds for every
+\(x\in D_0\) with \(|x-a|<\delta\), because \(D_0\subseteq D\).
+Since \(f|_{D_0}(a)=f(a)\), this proves continuity of the restriction
+at \(a\). \(\square\)
+
+\begin{remark}
+The same argument is pointwise. If \(f,g\) are continuous at
+\(a\in D\) and \(g(a)\ne0\), the quotient is continuous at \(a\)
+relative to its natural domain \(D_0=\{x\in D:g(x)\ne0\}\).
+\end{remark}
+
+\section{Boundedness on Closed Intervals}
+\label{sec-boundedness-continuity-dec16}
+
+\begin{theorem}[Boundedness on closed intervals]
+\label{thm-boundedness-continuity-dec16}
+Let \(a,b\in\mathbb R\) with \(a<b\), and let
+\(f:[a,b]\to\mathbb R\) be continuous. Then \(f\) is bounded:
+there exist \(m,M\in\mathbb R\) such that
+\[
+m\le f(x)\le M\qquad(x\in[a,b]).
+\]
+\end{theorem}
+
+\begin{strategy}
+If the image were unbounded above, choose inputs with \(f(x_n)>n\).
+The bounded interval gives a convergent subsequence of inputs;
+closedness keeps the limit inside the domain, where continuity forces
+the corresponding outputs to have a finite limit.
+\end{strategy}
+
+\begin{proof}
+Suppose, for contradiction, that \(f\) is not bounded above.
+For each \(n\in\mathbb N\), choose \(x_n\in[a,b]\) with
+\(f(x_n)>n\).
+
+The sequence \((x_n)\) is bounded. By the Bolzano--Weierstrass
+Theorem (Chapter~10), there is a subsequence
+\[
+ x_{n_k}\longrightarrow c\in\mathbb R.
+\]
+For every \(k\), \(a\le x_{n_k}\le b\). Order preservation for
+sequence limits implies \(a\le c\le b\); in particular, \(c\in[a,b]\).
+
+Continuity of \(f\) at \(c\) and the sequential characterization give
+\[
+ f(x_{n_k})\longrightarrow f(c)\in\mathbb R.
+\]
+However, \(f(x_{n_k})>n_k\ge k\) for every \(k\), so
+\(f(x_{n_k})\to+\infty\), a contradiction. Hence \(f\) is
+bounded above.
+
+\textbf{Lower bound (supplement).}
+The same argument applied to the continuous function \(-f\) proves
+that \(-f\) is bounded above. Hence \(f\) is bounded below.
+\end{proof}
+
+\begin{example}[A bounded domain need not give a bounded image]
+The function \(f:(0,1]\to\mathbb R\), \(f(x)=1/x\), is continuous
+but not bounded above. Indeed, \(1/n\in(0,1]\) and
+\(f(1/n)=n\) for every \(n\in\mathbb N\).
+The missing endpoint is the limit of these inputs.
+\end{example}
+
+\begin{remark}
+Boundedness of the domain provides the convergent subsequence;
+closedness allows its limit to be used as an input of \(f\);
+continuity supplies convergence of the images. These are separate
+roles in the proof.
+\end{remark}
+
+\section{Extreme Value Theorem}
+\label{sec-extreme-value-dec16}
+
+\begin{theorem}[Extreme Value Theorem]
+\label{thm-extreme-value-dec16}
+Let \(a,b\in\mathbb R\) with \(a<b\), and let
+\(f:[a,b]\to\mathbb R\) be continuous. Then there exist
+\(x_{\min},x_{\max}\in[a,b]\) such that
+\[
+ f(x_{\min})\le f(x)\le f(x_{\max})
+ \qquad\text{for every }x\in[a,b].
+\]
+In other words, \(f\) attains both its minimum and its maximum.
+\end{theorem}
+
+\begin{strategy}
+Use boundedness to define the supremum of the image. Choose a sequence
+of inputs whose images approach that supremum, then extract a
+convergent subsequence of inputs. Continuity identifies its limit as
+a point attaining the supremum.
+\end{strategy}
+
+\begin{proof}
+By Theorem~\ref{thm-boundedness-continuity-dec16},
+\(f([a,b])\) is nonempty and bounded. The Supremum Property
+(Theorem~\ref{thm-supremum}) gives
+\[
+ M:=\sup f([a,b])\in\mathbb R.
+\]
+For every \(n\in\mathbb N\), choose \(x_n\in[a,b]\) such that
+\[
+ M-\frac1n<f(x_n)\le M.
+\]
+The Sandwich Theorem for sequences gives \(f(x_n)\to M\).
+
+The sequence \((x_n)\) is bounded. By Bolzano--Weierstrass,
+there exists a subsequence \(x_{n_k}\to c\).
+As \(a\le x_{n_k}\le b\) for every \(k\), order preservation yields
+\(c\in[a,b]\). By continuity,
+\[
+ f(x_{n_k})\longrightarrow f(c).
+\]
+Since \(f(x_{n_k})\) is also a subsequence of the convergent sequence
+\((f(x_n))\), it converges to \(M\).
+Uniqueness of limits gives \(f(c)=M\).
+Taking \(x_{\max}=c\) proves attainment of the maximum.
+
+\textbf{Minimum (supplement).}
+Apply the maximum result to the continuous function \(-f\) on
+\([a,b]\). There is \(x_{\min}\in[a,b]\) such that
+\[
+ -f(x)\le-f(x_{\min})\qquad(x\in[a,b]).
+\]
+Reversing the inequality proves \(f(x_{\min})\le f(x)\).
+\end{proof}
+
+\begin{example}[A supremum need not be attained]
+The function \(f:(0,1)\to\mathbb R\), \(f(x)=x\), is continuous and
+bounded, and
+\[
+\inf f((0,1))=0,\qquad \sup f((0,1))=1.
+\]
+Neither bound is attained because neither endpoint belongs to the domain.
+\end{example}
+
+\begin{remark}
+This open-interval example is written with normalized endpoints.
+Boundedness alone ensures the existence of the supremum and infimum
+of a nonempty image; the Extreme Value Theorem additionally asserts
+that those numbers belong to the image.
+\end{remark}
+
+\begin{remark}
+Compare the final two proofs. The boundedness argument constructs
+outputs tending to \(+\infty\) and obtains a contradiction. The
+extreme-value argument constructs outputs tending to a finite
+supremum and identifies it with a function value. Both use a
+convergent subsequence of inputs, closedness, and continuity.
+\end{remark}
+
+\subsection{Independent proof practice (supplement)}
+
+\begin{exercise}
+\begin{enumerate}
+\item Prove continuity at an isolated domain point. Explain why the
+ordinary function-limit definition is different.
+\item Prove both directions of the sequential characterization of
+continuity, and derive the arithmetic and composition rules.
+\item Prove continuity of \(|x|\) and \(\sqrt x\) directly from the
+definition, including the endpoint \(0\) for the latter.
+\item Prove local preservation of strict inequalities and explain
+why equality at the point is insufficient.
+\item Prove boundedness on closed intervals and the Extreme Value
+Theorem. Identify where boundedness, closedness, continuity and
+completeness enter the arguments.
+\item Give a continuous unbounded function on a bounded nonclosed
+interval, and a continuous bounded function on an open interval
+that attains neither extremum.
+\end{enumerate}
+\end{exercise}
 
 \end{document}
