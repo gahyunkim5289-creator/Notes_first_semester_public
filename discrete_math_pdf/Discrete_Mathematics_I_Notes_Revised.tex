@@ -114,7 +114,7 @@
 \vspace{4pt}
 {\normalsize November--December 2026\par}
 \vspace{12pt}
-Eight lectures, 12 November--11 December 2026. Definitions, results, proofs and examples, arranged by topic from the lecture notes. Selected clarifications and supplementary arguments are identified where appropriate. Throughout these notes, $\N=\{0,1,2,\ldots\}$.\par
+Nine lectures, 12 November--17 December 2026. Definitions, results, proofs and examples, arranged by topic from the lecture notes. Selected clarifications and supplementary arguments are identified where appropriate. Throughout these notes, $\N=\{0,1,2,\ldots\}$.\par
 \vspace{8pt}
 {\large\bfseries Contents\par}
 \makeatletter\@starttoc{toc}\makeatother
@@ -766,7 +766,7 @@ Only uniqueness uses Euclid's lemma. Strong induction is useful since $a,b,N/p_1
 \end{remark}
 
 \chapter{Cardinality}\label{ch:card}
-\emph{10--11 December 2026}
+\emph{10--17 December 2026}
 
 \section{Equinumerosity}
 \begin{definition}[Equinumerosity]
@@ -921,8 +921,225 @@ For sets $X,Y$, write
 For finite sets this is equivalent to $|X|\le |Y|$. Indeed, if $m\le n$, inclusion gives an injection $\fin m\to\fin n$. If $m>n$, any such injection would restrict to an injection $\fin{n+1}\to\fin n$, contradicting Lemma~\ref{lem:noinj}. Bijections with canonical finite sets transfer the result to $X,Y$ (supplementary justification).
 
 The definition also permits comparison of infinite sets without ordinary counting. The next question is whether $\preceq$ induces an ordering on cardinalities, independently of the sets representing them.
-\begin{remark}[Clarification of the final lecture]
-On sets themselves, $\preceq$ is reflexive (identity) and transitive (composition), but not antisymmetric: $\{0\}\preceq\{1\}$ and $\{1\}\preceq\{0\}$ although the sets are distinct. The intended ordering is on cardinalities, not on all sets as literal objects. In standard set theory, total comparability of arbitrary cardinalities is equivalent to the Axiom of Choice. These observations clarify the final lecture's preview; the subsequent ordering theorems are beyond the recorded lectures.
+\emph{Continuation: 17 December 2026}
+
+\begin{proposition}\label{prop:set-preorder}
+The relation $\preceq$ on sets is reflexive and transitive.
+\end{proposition}
+\begin{proof}
+\textbf{Reflexivity.} For every set $X$, the identity $\id_X:X\to X$ is injective, so $X\preceq X$.
+
+\textbf{Transitivity.} Suppose $X\preceq Y$ and $Y\preceq Z$. Take injections $f:X\to Y$ and $g:Y\to Z$. Their composition $h=g\circ f:X\to Z$ is injective: if $h(x)=h(x')$, injectivity of $g$ gives $f(x)=f(x')$, and injectivity of $f$ gives $x=x'$. Hence $X\preceq Z$.
+\end{proof}
+\begin{theorem}[Schr\"oder--Bernstein theorem]\label{thm:schroeder-bernstein}
+For any sets $X,Y$,
+\[(X\preceq Y\land Y\preceq X)\implies |X|=|Y|.\]
+\end{theorem}
+The proof is not given in the lecture; see Theorem 6.4 of \textit{Structure and Proof}. The converse follows by taking a bijection and its inverse.
+
+\begin{remark}
+The conclusion is equality of cardinalities, not equality of sets. For example, $\{0\}\preceq\{1\}$ and $\{1\}\preceq\{0\}$ although the two sets are distinct. Thus $\preceq$ on sets is a preorder, not a partial order. Schr\"oder--Bernstein will give antisymmetry of the induced relation on cardinalities.
+\end{remark}
+
+\textbf{Total comparability (stated).} Assuming the Axiom of Choice, for any sets $X,Y$,
+\[X\preceq Y\quad\text{or}\quad Y\preceq X.\]
+The proof is not developed in the lecture. In ZF, total comparability of arbitrary cardinalities is equivalent to the Axiom of Choice; Schr\"oder--Bernstein itself does not require Choice (foundational clarification).
+
+\section{Ordering on cardinalities}\label{sec:cardorder}
+The comparison of two cardinalities should not depend on the particular sets chosen to represent them.
+\begin{proposition}[Independence of representatives]\label{prop:card-representatives}
+Let $A,A',B,B'$ be sets with $A\sim A'$ and $B\sim B'$. Then
+\[A\preceq B\iff A'\preceq B'.\]
+\end{proposition}
+\begin{strategy}
+Transport an injection between the original representatives to the new representatives using the given bijections. The required domain and codomain determine the direction of each composition.
+\end{strategy}
+\begin{proof}
+Choose bijections $\theta:A\to A'$ and $\varphi:B\to B'$.
+
+\textbf{Forward implication.} Suppose there is an injection $f:A\to B$. Define
+\[
+\begin{array}{ccc}
+ A&\xrightarrow{f}&B\\
+ \downarrow\scriptstyle\theta&&\downarrow\scriptstyle\varphi\\
+ A'&\xrightarrow{h}&B'
+\end{array}
+\qquad
+h=\varphi\circ f\circ\theta^{-1}.
+\]
+Indeed, the composition has the form
+\[A'\xrightarrow{\theta^{-1}} A\xrightarrow{f} B\xrightarrow{\varphi} B'.\]
+Each factor is injective, so $h$ is injective. Hence $A'\preceq B'$.
+
+\textbf{Reverse implication.} Given an injection $h:A'\to B'$, the map
+\[f=\varphi^{-1}\circ h\circ\theta:A\to B\]
+is likewise injective. Therefore $A\preceq B$.
+\end{proof}
+\begin{definition}[Comparison of cardinalities]
+For sets $A,B$, define
+\[|A|\le |B|\iff A\preceq B.\]
+\end{definition}
+Proposition~\ref{prop:card-representatives} ensures that the definition is independent of representatives. Reflexivity and transitivity follow from Proposition~\ref{prop:set-preorder}, while Theorem~\ref{thm:schroeder-bernstein} yields antisymmetry:
+\[(|A|\le |B|\land |B|\le |A|)\implies |A|=|B|.\]
+Thus the induced relation is a partial order on cardinalities, and under the Axiom of Choice it is total.
+
+\section{The natural numbers are infinite}
+\begin{theorem}\label{thm:n-infinite}
+The set $\N$ is infinite.
+\end{theorem}
+\begin{proof}
+We show that no function from a canonical finite set $\fin n$ to $\N$ is surjective. Let $n\in\N$ and let $f:\fin n\to\N$ be arbitrary. Define
+\[a:=1+\sum_{i=0}^{n-1}f(i)\in\N.\]
+For every $j\in\fin n$, since all values of $f$ are nonnegative,
+\[a-f(j)=1+\sum_{\substack{0\le i<n\\i\ne j}}f(i)\ge1.\]
+Hence $a>f(j)$ for every $j\in\fin n$, and in particular
+\[a\notin\ran(f)=\{f(i):i\in\fin n\}.\]
+If $n=0$, the sum is empty and $a=1$ is also outside the empty range. Thus $f$ is not surjective. Since $n$ and $f$ were arbitrary, there is no bijection between any $\fin n$ and $\N$. Therefore $\N$ is infinite.
+\end{proof}
+\begin{remark}
+Adding $1$ makes the sum strictly larger than each possible image. The sum alone could equal an image, for example if every other summand is zero. The constructed $a$ is a witness to the failure of surjectivity.
+\end{remark}
+
+\section{Infinite sets and the Axiom of Choice}
+For any sets $X\subseteq Y$, the inclusion $i:X\to Y$, $i(x)=x$, is injective. Consequently,
+\[X\subseteq Y\implies X\preceq Y\implies |X|\le |Y|.\]
+The converse need not give literal inclusion: an injection identifies its domain with its image in the codomain.
+\begin{theorem}[Comparison with the natural numbers]\label{thm:infinite-lower-bound}
+Assuming the Axiom of Choice, if $X$ is infinite, then $\N\preceq X$.
+\end{theorem}
+\begin{strategy}
+Construct an injection on $\N$ by successively extending finite injective partial maps. Infinitude ensures that a new element is available at each stage.
+\end{strategy}
+\begin{proof}
+\textbf{Base case.} Since $X$ is infinite, it is nonempty. Choose $x_0\in X$ and define $f_0(0)=x_0$.
+
+\textbf{Extension step.} Suppose $x_0,\ldots,x_m$ have been chosen so that the map
+\[f_m:\fin{m+1}\to X,\qquad f_m(i)=x_i,\]
+is injective. The map cannot be surjective, since that would give a bijection between a finite set and $X$. Hence
+\[X\setminus\{x_0,\ldots,x_m\}\ne\varnothing.\]
+Choose $x_{m+1}$ from this difference and extend $f_m$ to $f_{m+1}:\fin{m+2}\to X$ by setting $f_{m+1}(m+1)=x_{m+1}$ and leaving the earlier values unchanged. The extended map is injective.
+
+Continuing these compatible extensions gives a function $f:\N\to X$, $f(i)=x_i$ (the choice needed here is explained below). For $i<j$, the choice of $x_j$ guarantees $x_j\ne x_i$. Thus $f$ is injective and $\N\preceq X$.
+\end{proof}
+\begin{remark}[Supplement: the role of Choice]
+A single selection from a nonempty set does not require the Axiom of Choice. The issue is the existence of an entire compatible sequence of selections. Under Choice, fix a function $c:\mathcal P(X)\setminus\{\varnothing\}\to X$ with $c(S)\in S$. Recursively define
+\[x_0=c(X),\qquad x_{m+1}=c\bigl(X\setminus\{x_0,\ldots,x_m\}\bigr).\]
+The extension argument guarantees that each argument of $c$ is nonempty. This supplies the infinite construction. Full Choice is sufficient; it is not claimed to be necessary for this result.
+\end{remark}
+
+\section{Countable sets and cardinal comparison notation}
+\begin{definition}[Aleph-zero]
+The cardinality of the natural numbers is denoted by $\aleph_0$:
+\[|\N|=\aleph_0.\]
+\end{definition}
+The finite cardinals precede $\aleph_0$:
+\[0<1<2<\cdots<\aleph_0.\]
+Indeed, $\fin n\subseteq\N$ gives $\fin n\preceq\N$, and Theorem~\ref{thm:n-infinite} excludes equinumerosity. Theorem~\ref{thm:infinite-lower-bound} shows that, in the Choice framework, $\aleph_0$ is the least infinite cardinal.
+\begin{definition}[Countable set]\label{def:countable}
+A set $X$ is countable if it is finite or equinumerous with $\N$. A set equinumerous with $\N$ is called countably infinite.
+\end{definition}
+\begin{proposition}\label{prop:countable-bound}
+Assuming Choice, a set $X$ is countable if and only if $|X|\le\aleph_0$.
+\end{proposition}
+\begin{proof}[Proof (supplement)]
+If $X$ is finite, then $X\sim\fin n$ for some $n$, so $|X|\le\aleph_0$. If $X\sim\N$, then $|X|=\aleph_0$. Conversely, suppose $|X|\le\aleph_0$. If $X$ is finite, the assertion follows from the definition. If $X$ is infinite, Theorem~\ref{thm:infinite-lower-bound} gives $\aleph_0\le|X|$. By Schr\"oder--Bernstein, $|X|=\aleph_0$, so $X$ is countable.
+\end{proof}
+Thus $|X|<\aleph_0$ characterizes finite sets, and $|X|=\aleph_0$ characterizes countably infinite sets. In this course, countable includes all finite sets, including the empty set.
+
+\textbf{Strict comparison.} The lecture summarizes the notation as
+\[\begin{aligned}
+X\prec Y&\iff X\preceq Y\land |X|\ne|Y|,\\
+|X|\le|Y|&\iff X\preceq Y,\\
+|X|<|Y|&\iff X\prec Y.
+\end{aligned}\]
+In particular, $X\subsetneq Y$ does not imply $|X|<|Y|$, as illustrated by $\N\subsetneq\Z$ with $\N\sim\Z$.
+
+\section{Surjections and cardinal comparison}
+\begin{proposition}[Surjections and cardinalities]\label{prop:surjection-cardinality}
+Let $X,Y$ be sets with $Y\ne\varnothing$. Assuming the Axiom of Choice,
+\[(\exists f:X\to Y)(f\text{ is surjective})\iff |Y|\le|X|.\]
+\end{proposition}
+The statement corresponds to Proposition 6.15 of \textit{Structure and Proof}. The lecture connects it with Choice, the equivalence relation induced by a function and the term ``pseudo-functions'', but does not give a complete proof or a precise definition of that term.
+\begin{remark}[Empty codomain]
+The restriction $Y\ne\varnothing$ is needed for the biconditional as stated on the board and in the textbook. For example, $|\varnothing|\le|\{0\}|$, but there is no function $\{0\}\to\varnothing$. If both sets are empty, the empty function is surjective. The forward implication remains valid for arbitrary sets.
+\end{remark}
+For a function $f:X\to Y$, the induced equivalence relation is
+\[x\sim_f x'\iff f(x)=f(x').\]
+Its classes are the nonempty fibers $[x]_{\sim_f}=f^{-1}(\{f(x)\})$. In the surjective case every $y\in Y$ has a nonempty fiber.
+\begin{proof}[Supplementary proof of Proposition~\ref{prop:surjection-cardinality}]
+\textbf{Forward implication.} If $f:X\to Y$ is surjective, choose one element $s(y)\in f^{-1}(\{y\})$ for each $y\in Y$ by Choice. This gives $s:Y\to X$ with $f\circ s=\id_Y$. If $s(y)=s(y')$, applying $f$ gives $y=y'$. Hence $s$ is injective and $|Y|\le|X|$.
+
+\textbf{Reverse implication.} Take an injection $i:Y\to X$ and fix $y_0\in Y$. Regard $i$ as a bijection onto its image, with inverse $i^{-1}:i[Y]\to Y$. Define
+\[p:X\to Y,\qquad p(x)=\begin{cases}
+i^{-1}(x),&x\in i[Y],\\
+y_0,&x\notin i[Y].
+\end{cases}\]
+For every $y\in Y$, $p(i(y))=y$, so $p$ is surjective.
+\end{proof}
+\begin{remark}
+The forward argument selects representatives from a family of fibers and uses Choice. The reverse requires only the selection of one element of a nonempty set.
+\end{remark}
+
+\section{Intersections, unions and Cartesian products}
+In preparation for operations on cardinalities, the lecture asks how the cardinalities of unions and Cartesian products of countable sets behave.
+
+For arbitrary sets $A,B$, the inclusions $A\cap B\subseteq A$ and $A\cap B\subseteq B$ give
+\[|A\cap B|\le |A|,\qquad |A\cap B|\le |B|.\]
+In particular, the intersection is countable if either set is countable (supplementary consequence). The following result concerns unions; no separate theorem about Cartesian products is developed in this lecture.
+
+\section{Cantor's theorem for countable unions}\label{sec:countable-union}
+\begin{theorem}[Countable union of countable sets]\label{thm:countable-union}
+Assuming the Axiom of Choice, let $(X_n)_{n\in\N}$ be a family of countable sets. Then
+\[X:=\bigcup_{n\in\N}X_n\quad\text{is countable, i.e.}\quad |X|\le\aleph_0.\]
+\end{theorem}
+This is Theorem 6.16 of \textit{Structure and Proof}. The lecture uses Cantor's first diagonal argument.
+\begin{strategy}
+Enumerate the elements of each set in a column and combine the columns into one enumeration of the union. Traverse the array by finite diagonals rather than trying to complete an infinite column before visiting another one.
+\end{strategy}
+\begin{proof}
+By Proposition~\ref{prop:countable-bound}, $|X_n|\le\aleph_0$ for every $n$. For each nonempty $X_n$, Proposition~\ref{prop:surjection-cardinality} therefore supplies a surjection $f_n:\N\to X_n$. Choice permits these enumerations to be selected simultaneously.
+
+\textbf{Empty sets (supplement).} If $X=\varnothing$, the conclusion holds immediately. Otherwise fix $y_0\in X$ and put
+\[F_n:\N\to X,\qquad F_n(m)=\begin{cases}
+f_n(m),&X_n\ne\varnothing,\\
+y_0,&X_n=\varnothing.
+\end{cases}\]
+When all $X_n$ are nonempty, these are just the lecture's maps $f_n$, viewed as maps into $X$.
+
+Arrange the images in an infinite array:
+\[\begin{array}{c|ccccc}
+ &X_0&X_1&X_2&X_3&\cdots\\ \hline
+0&F_0(0)&F_1(0)&F_2(0)&F_3(0)&\cdots\\
+1&F_0(1)&F_1(1)&F_2(1)&F_3(1)&\cdots\\
+2&F_0(2)&F_1(2)&F_2(2)&F_3(2)&\cdots\\
+3&F_0(3)&F_1(3)&F_2(3)&F_3(3)&\cdots\\
+\vdots&\vdots&\vdots&\vdots&\vdots&\ddots
+\end{array}\]
+Every element of a nonempty $X_n$ occurs in column $n$. Define $g:\N\to X$ by visiting the north-east to south-west diagonals in order:
+\[\begin{aligned}
+g(0)&=F_0(0),\\
+g(1)&=F_1(0),&g(2)&=F_0(1),\\
+g(3)&=F_2(0),&g(4)&=F_1(1),&g(5)&=F_0(2),\\
+g(6)&=F_3(0),&g(7)&=F_2(1),&g(8)&=F_1(2),&g(9)&=F_0(3),\\
+&\vdots
+\end{aligned}\]
+The corresponding enumeration indices are
+\[\begin{array}{c|rrrrr}
+m\backslash n&0&1&2&3&4\\ \hline
+0&0&1&3&6&10\\
+1&2&4&7&11&16\\
+2&5&8&12&17&23\\
+3&9&13&18&24&31\\
+4&14&19&25&32&40
+\end{array}\]
+\textbf{Explicit indexing (supplement).} The diagonal $s=n+m$ contains $s+1$ entries and starts at $T_s=s(s+1)/2$. Thus the traversal is expressed by
+\[g(T_{n+m}+m)=F_n(m).\]
+The triangular numbers $T_s$ increase strictly and are unbounded. For each $k\in\N$ there is exactly one $s$ with $T_s\le k<T_{s+1}$. Putting $m=k-T_s$ and $n=s-m$ gives the unique pair of indices corresponding to $k$. Hence the enumeration defines $g$ on all of $\N$.
+
+\textbf{Surjectivity.} Let $y\in X$. Then $y\in X_n$ for some $n$, and $X_n\ne\varnothing$. Surjectivity of $f_n$ supplies an $m\in\N$ with $F_n(m)=f_n(m)=y$. The diagonal traversal visits that entry, so $g(T_{n+m}+m)=y$. Since $y$ was arbitrary, $g$ is surjective. By Proposition~\ref{prop:surjection-cardinality}, $|X|\le|\N|=\aleph_0$. Thus $X$ is countable.
+\end{proof}
+\begin{remark}
+Repetitions within a column or between columns are allowed. A surjection from $\N$ suffices for the desired upper bound on cardinality. This is different from the construction of Theorem~\ref{thm:infinite-lower-bound}, where distinct images are essential but surjectivity is not required. The diagonal traversal itself is explicit; Choice enters through the selection of enumerations.
 \end{remark}
 
 \end{document}
