@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 18 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 18 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 18: Model solutions}\hfill{\small\bfseries Advanced}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{Define propositional equivalence. Give two nonequivalent formulas sharing a truth value under some assignment, and justify the distinction.}
+Propositional equivalence means equality of truth values under every truth assignment. For example $P,Q$ agree when $p=q=1$, but disagree when $p=1,q=0$; thus they need not be equivalent even though they agree in one assignment.
+
+\question{b}{3}{Let $X,Y$ be nonempty sets. Characterize those pairs $(X,Y)$ for which $(\forall x\in X)(\exists y\in Y)P(x,y)$ and $(\exists y\in Y)(\forall x\in X)P(x,y)$ are equivalent for every predicate on $X\times Y$.}
+The characterization is $|X|=1$ or $|Y|=1$. If $X$ is a singleton, a witness for its unique element works universally; if $Y$ is a singleton, the witness is forced to be the same for every $x$. Conversely, if both have at least two elements, choose $x_0,x_1\in X$ distinct and $y_0,y_1\in Y$ distinct. Let $P(x,y)$ hold precisely when $(x=x_0\land y=y_0)$ or $(x\ne x_0\land y=y_1)$. Each $x$ has a witness, but the witnesses for $x_0,x_1$ cannot coincide. The reverse implication always holds.
+
+\question{c}{4}{Let $P,Q$ be predicates on $U$. Find the largest subset $A\subseteq U$ on which they are equivalent, in terms of their characteristic sets. Express $U\setminus A$ using the two predicates and prove the correspondence with your set-theoretic description.}
+The largest subset is
+\[
+A=(X_P\cap X_Q)\cup(X_P^c\cap X_Q^c).
+\]
+Its members are precisely the points where both predicates are true or both false, so it is exactly the set where the biconditional holds. The complement is $X_{(P\land\neg Q)\lor(\neg P\land Q)}=(X_P\setminus X_Q)\cup(X_Q\setminus X_P)$, the points where their truth values differ. Any set of agreement must be contained in $A$.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $A,B\subseteq U$. Prove that $A\setminus B=\varnothing$ if and only if $A\cap B=A$. Explain how a proof by double inclusion of the latter equality is related to a proof of a universal implication.}
+$A\setminus B=\varnothing$ iff $A\subseteq B$ iff $A\cap B=A$. For the last equality, $A\cap B\subseteq A$ always. Under inclusion, any $x\in A$ also belongs to $B$, proving $A\subseteq A\cap B$. Conversely, the latter inclusion implies that each member of $A$ belongs to $B$. The nonautomatic direction is precisely the universal implication $\forall x\in U\,(x\in A\Rightarrow x\in B)$.
+
+\question{b}{3}{Let $p_1,\ldots,p_k$ be any finite list of primes, with $k\ge1$. Prove that some prime is absent from the list. Does the integer used in your argument have to be prime? Explain how your proof establishes the infinitude of primes.}
+Let $M=p_1\cdots p_k+1>1$. By prime factorization, $M$ has a prime divisor $p$. Each listed $p_i$ divides the product, so if it divided $M$ it would divide $1$, impossible. Thus $p$ is not listed. $M$ itself need not be prime (for example $2\cdot3\cdot5\cdot7\cdot11\cdot13+1=30031=59\cdot509$). If all primes formed a finite list this argument would produce a prime absent from it, a contradiction.
+
+\question{c}{3}{Let $D$ be a well-ordered set with least element $d_0$ in which every element has an immediate successor. Is every subset containing $d_0$ and closed under immediate successors necessarily equal to $D$? If not, construct an example and formulate an additional predecessor condition sufficient to recover the assertion. Prove sufficiency.}
+No. Let $D=\N\times\{0,1\}$, ordered first by the second coordinate and then by the natural first coordinate. Every nonempty subset has a least member by choosing the least occupied block and then its least first coordinate. Its least element is $(0,0)$ and every $(n,i)$ has immediate successor $(n+1,i)$. The first block is closed under these successors but omits the second block. Add the condition that every nonleast element has an immediate predecessor. If a successor-closed subset containing $d_0$ were proper, its complement would have a least element $a\ne d_0$. Its immediate predecessor $b<a$ must belong to the subset. Then closure puts $a$ in it, contradiction.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{State theoretical induction. Assuming this principle, prove that every nonempty subset of $\mathbb N$ has a least element. Explain the relation of your argument to the usual proof of theoretical induction.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+Assume a nonempty $A\subseteq\N$ has no least element. Let $S=\{n\in\N:\{0,\ldots,n\}\cap A=\varnothing\}$. Since $0\in A$ would be least, $0\in S$. If $n\in S$ but $n+1\in A$, then $n+1$ would be least in $A$. Hence $n+1\in S$. Theoretical induction gives $S=\N$, implying $A=\varnothing$, a contradiction. This is the converse to deriving theoretical induction from well-ordering by the least omitted element; both rely on the natural-number predecessor structure.
+
+\question{b}{3}{Let $a,b\in\mathbb Z$ with $a\le b$. Formulate and prove an induction principle for the interval of integers from $a$ to $b$. Explain exactly where the upper bound changes the hypothesis of ordinary shifted induction.}
+If $P(a)$ and $P(n)\Rightarrow P(n+1)$ for every integer $a\le n<b$, then $P(n)$ for every $a\le n\le b$. Define $Q(k)$ for $k\in\N$ to mean $P(a+k)$ when $k\le b-a$, and to be true otherwise. The base holds. For $k<b-a$ the given step proves $Q(k+1)$ from $Q(k)$; for $k\ge b-a$, $Q(k+1)$ is automatically true. Ordinary induction gives the desired cases. No transition out of the endpoint $b$ is required, including when $a=b$.
+
+\question{c}{4}{In the tutorial, existence of a representation of each positive integer as a sum of distinct powers of $2$ was proved. Is this representation unique? Prove your answer by induction, explaining which smaller case is relevant.}
+Yes. Use strong induction on positive integers. For $1$, only $2^0$ can appear. Suppose uniqueness for all positive integers less than $n$, with $n>1$. In any representation, the term $2^0$ appears iff $n$ is odd, since all other powers are even. Remove that forced term if present and divide the remaining sum by $2$. This gives a representation of $\lfloor n/2\rfloor$, a positive smaller integer. The strong hypothesis gives exactly one such representation; doubling its powers and restoring the forced term recovers precisely one representation of $n$. Existence is the given tutorial result.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4}
+\question{a}{3}{On a fixed family of sets, equinumerosity is an equivalence relation. Explain how each of its three defining properties is witnessed by an operation on bijections. What would fail if bijections were replaced by injections?}
+Reflexivity is witnessed by the identity bijection, symmetry by the inverse of a bijection, and transitivity by composition. Injections still have identity and compose, but their inverse need not be a function on the entire codomain, and symmetry can fail: $\{0\}$ injects into $\{0,1\}$, not conversely.
+
+\question{b}{4}{Given surjections $f_n:\mathbb N\to X_n$ for all $n\in\mathbb N$, justify why diagonal traversal enumerates $\bigcup_n X_n$. For any $g:\mathbb N\to\mathcal P(\mathbb N)$, construct a subset omitted by $g$ and prove it is omitted. Compare the roles of surjectivity in these two arguments.}
+Let $T_k=k(k+1)/2$. For each pair $(n,m)\in\N^2$, put $h(T_{n+m}+m)=f_n(m)$. The diagonals $n+m=k$ correspond bijectively to successive blocks $T_k,\ldots,T_k+k$, so $h$ is well defined on $\N$. Each member of $\bigcup_n X_n$ occurs because the corresponding $f_n$ is onto. In contrast set $D=\{n\in\N:n\notin g(n)\}$. If $g(a)=D$ then $a\in D\Leftrightarrow a\notin D$, impossible. Enumeration uses surjectivity of the component functions to establish surjectivity of $h$; Cantor's diagonal constructs a missing value to exclude surjectivity.
+
+\question{c}{4}{Let $f:X\to\mathbb N$ be surjective. Give a counterexample to countability of $X$ in general. Prove that $|X|=\aleph_0$ if and only if every fiber $f^{-1}(\{n\})$ is countable.}
+For a counterexample take $X=\mathcal P(\N)\times\N$ with projection onto $\N$. The injection $S\mapsto(S,0)$ proves $X$ uncountable. If $|X|=\aleph_0$, every fiber is a subset of a countable set, hence countable. Conversely if all fibers are countable, $X=\bigcup_{n\in\N} f^{-1}(\{n\})$ is countable by the union theorem. Surjectivity onto $\N$ implies $\aleph_0\le|X|$ by the surjection criterion (using Choice as in the lectures). Mutual cardinal bounds give equality.
+
+\end{document}

@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 01 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 01 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 01: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What is an open variable in a formula? Give an example in which quantification turns an open formula into a statement.}
+An occurrence of a variable is open (free) if it is not within the scope of a quantifier binding that variable. For example, $P(x):x^2\geq0$ on $\R$ is an open formula. The formula $(\forall x\in\R)(x^2\geq0)$ has no free variable and is a true statement.
+
+\question{b}{3}{Let $P(x)$ be a formula on $U$ and $A\subseteq U$. When does the assertion that $P$ holds for every element of $A$ imply that it holds for some element of $A$? Express the two assertions using sets and identify a hypothesis on $A$ that makes the implication valid for every $P$.}
+The two assertions are $A\subseteq X_P$ and $A\cap X_P\ne\varnothing$, respectively. If $A\ne\varnothing$ and $A\subseteq X_P$, any element of $A$ belongs to $A\cap X_P$. Conversely, if $A=\varnothing$, the universal assertion is vacuously true, but the existential assertion is false. Thus the implication is valid for every $P$ exactly when $A\ne\varnothing$.
+
+\question{c}{4}{Let $A,B\subseteq U$. Prove $(A\cap B)^c=A^c\cup B^c$ by interpreting membership as a logical statement. Which logical equivalence is involved? Explain how the set identity for arbitrary sets can also establish that equivalence.}
+Let $x\in U$. Then
+\[
+x\in(A\cap B)^c\iff\neg(x\in A\land x\in B)
+\iff x\notin A\lor x\notin B
+\iff x\in A^c\cup B^c.
+\]
+The middle step is $\neg(P\land Q)\equiv\neg P\lor\neg Q$. Conversely, for any truth assignment to $P,Q$, take $U=\{u\}$ and let $A$ (respectively $B$) be $U$ when $P$ (respectively $Q$) is true and $\varnothing$ otherwise. Evaluating the set identity at $u$ gives that logical equivalence under the arbitrary assignment.
+\key{Arbitrary element; logical law; singleton realization for the converse.}
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $x,y\in\mathbb Z$. If $xy$ is even, then at least one of $x,y$ is even. Prove the statement using a method of your choice. Express the negation of the original universal statement and explain why your proof rules it out.}
+The negation is $(\exists x,y\in\Z)(2\mid xy\land 2\nmid x\land2\nmid y)$. Suppose such $x,y$ exist. Then $x=2a+1$, $y=2b+1$, with $a,b\in\Z$, so $xy=2(2ab+a+b)+1$ is odd, contradicting $2\mid xy$. Hence the negation is false and the stated implication holds.
+
+\question{b}{3}{Explain the pigeon-hole principle and give an example. How is it related to the existence of injections between finite sets?}
+If $A,B$ are finite, $|A|>|B|$, and $f:A\to B$, then $f$ is not injective: some distinct $a,a'\in A$ satisfy $f(a)=f(a')$. For instance, assigning five objects to four boxes forces two into the same box. Consequently an injection $A\to B$ can exist only if $|A|\leq|B|$; when this inequality holds, identify both sets with their canonical finite sets and use inclusion.
+
+\question{c}{3}{Provide an example of a totally ordered set having a first element but not being well-ordered. Which property of the natural numbers distinguishes them from your example, and where does that property enter the proof of theoretical induction?}
+$[0,\infty)$ has least element $0$, but $(0,1)$ has no least element, since for each $x\in(0,1)$, $x/2$ is a smaller element of that interval. By well-ordering, every nonempty subset of $\N$ has a least element. If $X\subseteq\N$ is inductive but not all of $\N$, the set $\N\setminus X$ therefore has a least element; the proof then uses its predecessor to contradict successor closure.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{The induction principle is both a statement about subsets of $\mathbb N$ and a statement about formulas on $\mathbb N$. Formulate both versions and derive the latter from the former. Explain the correspondence of their hypotheses and conclusions.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+\textbf{Practical formulation.} Let $P(n)$ be a formula with universe $\N$. If $P(0)$ holds and $(\forall n\in\N)(P(n)\Rightarrow P(n+1))$ holds, then $(\forall n\in\N)P(n)$ holds.
+To derive the practical formulation, put $X_P=\{n\in\N:T(P(n))=1\}$. By definition $X_P\subseteq\N$; $P(0)$ gives $0\in X_P$. For arbitrary $n\in\N$,
+\[
+n\in X_P\Rightarrow P(n)\Rightarrow P(n+1)\Rightarrow n+1\in X_P.
+\]
+All three hypotheses of theoretical induction hold, so $X_P=\N$, equivalent to $(\forall n\in\N)P(n)$.
+\key{Check all three set hypotheses; identify the conclusion in both languages.}
+
+\question{b}{3}{In an inductive proof, the next case may depend on earlier cases other than the immediately preceding one. Formulate the principle that accommodates this situation. Does it require a new assumption about the natural numbers? Justify your answer.}
+\textbf{Strong induction.} Let $P(n)$ be a formula on $\N$. If $P(0)$ holds and, for every $k\in\N$, $[P(0)\land\cdots\land P(k)]\Rightarrow P(k+1)$ holds, then $(\forall n\in\N)P(n)$ holds.
+No additional assumption is necessary. Apply ordinary induction to $Q(n)=P(0)\land\cdots\land P(n)$. Its base is $Q(0)=P(0)$. Assuming $Q(n)$, the strong inductive step gives $P(n+1)$, so $Q(n+1)=Q(n)\land P(n+1)$ holds. Thus every $Q(n)$, and hence every $P(n)$, holds.
+
+\question{c}{4}{Consider the existence and uniqueness assertions in the Fundamental Theorem of Arithmetic. Reconstruct the inductive argument for existence. Explain why the same argument alone does not establish uniqueness, identifying the additional arithmetic fact needed.}
+Every integer $n>1$ is a product of primes, uniquely up to their order. For existence, use strong induction starting at $2$: the base $2$ is prime. For $n>2$, assume existence for every $k$ with $2\le k<n$. If $n$ is prime, it is its own one-factor product. Otherwise $n=ab$ with $1<a,b<n$; factor $a$ and $b$ by the hypothesis and concatenate their factors. This proves existence. Uniqueness is not shown by constructing one factorization; to compare any two factorizations use Euclid's lemma (a prime dividing a product divides a factor), match a prime on both sides, cancel it and apply induction to the smaller quotient.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4}
+\question{a}{3}{What does it mean for two sets to be equinumerous? Which are the equivalence classes of this relation on a family of sets?}
+$X\sim Y$ means there exists a bijection $X\to Y$. On a fixed family $\mathcal A$ of sets, the class of $X\in\mathcal A$ is $[X]=\{Y\in\mathcal A:Y\sim X\}$, i.e. the sets with the same cardinality as $X$.
+
+\question{b}{4}{Let $X,Y$ be finite equinumerous sets and $f:X\to Y$ an injection. Prove that $f$ is bijective using a result about proper subsets. Construct an infinite counterexample and identify the step of your proof which fails.}
+Corestrict $f$ to $f[X]$. It is a bijection onto its image, so $|f[X]|=|X|=|Y|$. If $f[X]\subsetneq Y$, the proper-subset theorem for finite sets gives $|f[X]|<|Y|$, a contradiction. Thus $f[X]=Y$ and $f$ is bijective. For $X=Y=\N$, $f(n)=n+1$ is injective but omits $0$; a proper subset of an infinite set can have equal cardinality.
+
+\question{c}{4}{Prove that the integers are countably infinite by expressing $\mathbb Z$ as a union indexed by $\mathbb N$, each member of which has at most two elements. Explain why the conclusion of the union theorem gives only one of the two cardinal inequalities needed.}
+For $n\in\N$ put $X_n=\{n,-n\}$. Every $X_n$ is finite, and $\Z=\bigcup_{n\in\N}X_n$: each member lies in $\Z$, and every $z\in\Z$ belongs to $X_{|z|}$. By the countable-union theorem, $|\Z|\le\aleph_0$. This only proves countability (possibly finite). Since $\N\subseteq\Z$, inclusion gives $\aleph_0\le|\Z|$. Antisymmetry yields $|\Z|=\aleph_0$.
+\key{Use the alternative proof from the Supplement; give both inequalities.}
+
+\end{document}

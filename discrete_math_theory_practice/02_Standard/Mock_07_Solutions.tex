@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 07 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 07 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 07: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What do the terms hypothesis and thesis mean for an implication? How are their roles changed in the converse?}
+In $P\Rightarrow Q$, $P$ is the hypothesis (antecedent) and $Q$ is the thesis (consequent). In the converse $Q\Rightarrow P$, their roles are exchanged; the converse is not generally equivalent to the original.
+
+\question{b}{3}{Consider $P(x):x>0$ and $Q(x):x^2>0$ on $\mathbb R$. Determine the implication valid throughout $\mathbb R$. Find the largest subset of $\mathbb R$ on which the two formulas are equivalent, and justify the result in terms of characteristic sets.}
+$X_P=(0,\infty)$ and $X_Q=\R\setminus\{0\}$, so $X_P\subsetneq X_Q$ and $P\Rightarrow Q$ holds everywhere, but not its converse. The formulas agree exactly outside the symmetric difference $X_P\triangle X_Q=(-\infty,0)$. Thus the largest subset of agreement is $[0,\infty)$.
+
+\question{c}{4}{Prove the logical law that expresses the negation of a disjunction. Explain why an arbitrary pair of subsets of a common universe can be used to realize this law as a set identity.}
+For arbitrary $p=T(P)$, $q=T(Q)$,
+\[
+T(\neg(P\lor Q))=1-p-q+pq=(1-p)(1-q)=T(\neg P\land\neg Q).
+\]
+For any $A,B\subseteq U$, substitute the membership statements $P(x):(x\in A)$ and $Q(x):(x\in B)$ for arbitrary $x\in U$. The logical equivalence gives $x\in(A\cup B)^c\iff x\in A^c\cap B^c$. Hence the set identity holds for all such $A,B$.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $x,y\in\mathbb Z$. If $x+y$ is odd, then $xy$ is even. Prove the statement and decide whether its converse holds. Explain your choice of proof method and justify your conclusion about the converse.}
+If $x+y$ is odd, $x,y$ cannot both be odd or both be even: their sum would be even. Thus at least one is even, making $xy$ even. Equivalently, the contrapositive follows because an odd product requires two odd factors, whose sum is even. The converse fails for $x=y=2$; $xy$ is even but $x+y=4$ is not odd. The parity cases give a direct proof.
+
+\question{b}{3}{Consider any three integers. Prove that two have the same parity by a counting argument, and explain how one can instead find a pair by inspecting the parities. What is the distinction between establishing existence and specifying a witness?}
+Map the three positions in the list to the set $\{0,1\}$ of parities. Since $3>2$, pigeonhole yields two distinct positions with equal parity. To find a pair, inspect the first two; if their parities differ, the third agrees with one of them. The counting assertion guarantees existence without explicitly identifying the indices, whereas inspection constructs a witness.
+
+\question{c}{3}{Compare the usual order on $\mathbb N$ with that on $\mathbb Z$. Explain why successor closure starting at $0$ cannot characterize $\mathbb Z$, even though every integer has a successor.}
+$\N$ is well-ordered and has least element $0$, while $\Z$ is not well-ordered and has no least element. The subset $\N\subsetneq\Z$ contains $0$ and is closed under $n\mapsto n+1$. Thus such closure starting at $0$ cannot imply exhaustion of $\Z$; it reaches only the nonnegative tail.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{Prove the theoretical formulation of induction after stating it precisely. Identify the contradiction that the existence of a least omitted natural number would create, and explain the roles of the base and closure assumptions.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+Suppose $X\ne\N$. By $X\subseteq\N$, the set $Y=\N\setminus X$ is nonempty. By well-ordering let $a=\min Y$. Since $0\in X$, $a\ne0$, so $a=b+1$ for some $b\in\N$. Since $b<a$ and $a=\min Y$, $b\notin Y$, hence $b\in X$. Successor closure gives $a=b+1\in X$, contradicting $a\in Y$. Therefore $X=\N$.
+The base condition excludes $a=0$ so that a predecessor exists. Closure takes the predecessor $b\in X$ back to $a\in X$, contradicting the least omitted element. Both play different roles.
+
+\question{b}{3}{Explain the difference between assuming $P(k)$ for an arbitrary fixed $k$ in an inductive step and assuming $(\forall k\in\mathbb N)P(k)$. Why does only the latter assume the desired conclusion?}
+Fix an arbitrary $k\in\N$ and temporarily assume $P(k)$ solely to prove the implication $P(k)\Rightarrow P(k+1)$. Since $k$ was arbitrary, this proves its universal closure. The assumption does not assert truth of $P(k)$ for every $k$ simultaneously. Assuming $(\forall k\in\N)P(k)$, by contrast, is precisely assuming the desired conclusion and would be circular.
+
+\question{c}{4}{Determine the least starting point $a$ for which $2^n>n^2$ holds for every integer $n\geq a$ with $a\in\mathbb N$. Prove your answer and explain why the starting point is not determined merely by the first value satisfying the inequality.}
+The least starting point is $a=5$. At $n=5$, $2^5=32>25$. If $n\ge5$ and $2^n>n^2$, then
+\[
+2^{n+1}>2n^2>(n+1)^2,
+\]
+since $2n^2-(n+1)^2=n(n-2)-1>0$. By shifted induction, the inequality holds for all $n\ge5$. At $n=4$, $2^4=4^2$, so no $a\le4$ works. Even though $2^0>0^2$, a true isolated base value does not guarantee every later case.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4; provisional cardinal arithmetic}
+\question{a}{3}{Define countable and uncountable sets. Characterize them by comparison with $\aleph_0$, and give an example showing that an infinite proper subset can have the same cardinality as its containing set.}
+Countable means finite or equinumerous with $\N$, equivalently $|X|\le\aleph_0$ under Choice. Uncountable means not countable, equivalently $|X|>\aleph_0$. An infinite proper subset of equal cardinality is $2\N\subsetneq\N$, with bijection $n\mapsto2n$ onto $2\N$.
+
+\question{b}{4}{Let $X$ be nonempty. Show that an injection $i:X\to\mathbb N$ can be used to construct a surjection $g:\mathbb N\to X$. Conversely, given such a surjection, use least preimages to construct an injection into $\mathbb N$. Explain why the nonemptiness condition is needed for the equivalence.}
+Given an injection $i:X\to\N$, choose $x_0\in X$ and define
+\[
+g(n)=\begin{cases}i^{-1}(n)&n\in i[X],\\x_0&n\notin i[X].\end{cases}
+\]
+Then $g(i(x))=x$ for every $x\in X$, proving surjectivity. Conversely, if $g$ is surjective, define $i(x)=\min\{n\in\N:g(n)=x\}$. This minimum exists by well-ordering; if $i(x)=i(y)$, applying $g$ gives $x=y$. Hence $i$ is injective. For $X=\varnothing$, an injection into $\N$ exists but no map $\N\to\varnothing$ exists.
+
+\question{c}{4}{\provisional Define cardinal exponentiation using sets of functions. Construct a bijection proving $2^{|A|}=|\mathcal P(A)|$ for every set $A$, and use a theorem from the lectures to compare $2^{|A|}$ and $|A|$.}
+For $|B|=\alpha$, $|A|=\beta$, define $\alpha^\beta=|\{f:A\to B\}|$. In particular, map $S\subseteq A$ to its characteristic function $\chi_S:A\to\{0,1\}$, defined by $\chi_S(a)=1$ iff $a\in S$. The inverse sends $f$ to $f^{-1}(\{1\})$. This is a bijection, so $2^{|A|}=|\mathcal P(A)|$. Cantor's power-set theorem gives $|A|<2^{|A|}$ for every $A$, including $\varnothing$.
+
+\end{document}

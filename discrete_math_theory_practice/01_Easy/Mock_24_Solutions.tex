@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 24 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 24 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 24: Model solutions}\hfill{\small\bfseries Easy}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What is a truth assignment? What is the condition for an implication between two statements to have truth value zero?}
+A truth assignment assigns each atomic statement a truth value in $\{0,1\}$, extended to compound statements by the rules of the connectives. $T(P\Rightarrow Q)=0$ exactly when $T(P)=1$ and $T(Q)=0$.
+
+\question{b}{3}{State both De Morgan laws for logic and write the corresponding set identity for the negation of a disjunction.}
+\[
+\neg(P\land Q)\equiv\neg P\lor\neg Q,\qquad
+\neg(P\lor Q)\equiv\neg P\land\neg Q.
+\]
+The second corresponds to $(A\cup B)^c=A^c\cap B^c$ for subsets of a common universe.
+
+\question{c}{4}{In words, distinguish $(\forall x\in X)(\exists y\in Y)P(x,y)$ from $(\exists y\in Y)(\forall x\in X)P(x,y)$. State the implication valid in general and negate the first formula using ordinary quantifiers.}
+The first formula states that every $x$ has some witness $y$, possibly depending on $x$; the second demands one $y$ that works for all $x$. The second implies the first. The negation of the first is $(\exists x\in X)(\forall y\in Y)\neg P(x,y)$.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{What is a mathematical theorem? Distinguish an axiom and a conjecture from a theorem.}
+A theorem is a mathematical statement established by proof from accepted axioms, definitions and earlier results. An axiom is accepted as a starting assumption without proof within the system. A conjecture is a proposed statement not yet established by proof or refuted.
+
+\question{b}{3}{Describe a proof by contradiction of an existential statement $(\exists x\in U)P(x)$. Write the negation of that statement.}
+The negation is $(\forall x\in U)\neg P(x)$. Assume that no element satisfies $P$ and derive a contradiction. Hence at least one element satisfies the formula.
+
+\question{c}{3}{Define injectivity, surjectivity and bijectivity for a function $f:X\to Y$ using quantifiers.}
+Injective: $\forall x,x'\in X\,(f(x)=f(x')\Rightarrow x=x')$. Surjective: $\forall y\in Y\,\exists x\in X\,(f(x)=y)$. Bijective: $\forall y\in Y\,\exists!x\in X\,(f(x)=y)$, equivalently both injective and surjective.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{State the theoretical formulation of induction and name the least-element property and predecessor property used in its proof.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+Its proof uses well-ordering of $\N$ (a nonempty set of omitted naturals has a least member) and the predecessor property (each nonzero natural is the successor of a smaller natural).
+
+\question{b}{3}{For a formula $P(n)$ on $\mathbb N$, define the characteristic set used in deriving practical induction from theoretical induction. State the conditions on that set sufficient to conclude that $P$ holds for every natural number.}
+$X_P=\{n\in\N:P(n)\}$. It must satisfy $X_P\subseteq\N$, $0\in X_P$, and $\forall n\in\N\,(n\in X_P\Rightarrow n+1\in X_P)$. Then theoretical induction gives $X_P=\N$, equivalent to $\forall n\in\N\,P(n)$.
+
+\question{c}{4}{State the finite-product theorem for countable sets. Write the inductive predicate for the number of factors, and identify the two-factor result used to justify the induction step.}
+For each positive integer $n$, any product of $n$ countable sets is countable. The predicate $P(n)$ states that every $n$-factor Cartesian product of countable sets is countable. The two-factor theorem says that if $X,Y$ are countable, then $X\times Y$ is countable. Apply it to the countable $n$-factor product given by the inductive hypothesis and the next countable factor, using tuple concatenation.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4; provisional cardinal arithmetic}
+\question{a}{3}{Write $\mathbb Z$ as a union indexed by $\mathbb N$, with each member containing at most two elements. State the theorem used to prove countability and give the lower cardinal bound supplied by an inclusion.}
+$\Z=\bigcup_{n\in\N}\{n,-n\}$. Every member of the family is finite (hence countable), and the index set is countable, so the countable-union theorem gives $|\Z|\le\aleph_0$. Inclusion $\N\hookrightarrow\Z$ gives $\aleph_0\le|\Z|$, hence equality.
+
+\question{b}{4}{State Cantor's power-set theorem. Given $f:X\to\mathcal P(X)$, write the subset used in the proof that $f$ is not surjective. What does its omission imply about cardinal equality?}
+For every set $X$, $|X|<|\mathcal P(X)|$. For an arbitrary $f:X\to\mathcal P(X)$ take $D=\{x\in X:x\notin f(x)\}$. It is not a value of $f$: $f(a)=D$ would imply $a\in D$ iff $a\notin D$. Consequently no bijection exists and the cardinals cannot be equal.
+
+\question{c}{4}{\provisional For each positive finite cardinal $k$, state the values of $\aleph_0+k$ and $\aleph_0\cdot k$. State also $\aleph_0\cdot0$ and how $2^{\aleph_0}$ compares with $\aleph_0$.}
+For each finite $k\ge1$, $\aleph_0+k=\aleph_0$ and $\aleph_0\cdot k=\aleph_0$. Also $\aleph_0\cdot0=0$ and $\aleph_0<2^{\aleph_0}$ by Cantor's theorem.
+
+\end{document}

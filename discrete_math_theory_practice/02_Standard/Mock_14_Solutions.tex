@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 14 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 14 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 14: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What is a characteristic set? Give an example of an open formula whose characteristic set is empty.}
+For a formula $P(x)$ on $U$, $X_P=\{x\in U:P(x)\text{ is true}\}$. For example $P(x):(x^2<0)$ on $\R$ has $X_P=\varnothing$.
+
+\question{b}{3}{For a formula $P(x,y)$ on $X\times Y$, explain why two existential quantifiers can be interchanged. Construct a finite example showing why the same reasoning cannot be used to interchange a universal and an existential quantifier.}
+Both $\exists x\in X\,\exists y\in Y\,P(x,y)$ and its reversed quantifier order assert existence of a pair $(x,y)$ satisfying $P$. The equality predicate on $X=Y=\{0,1\}$ satisfies $\forall x\,\exists y\,P(x,y)$ but not $\exists y\,\forall x\,P(x,y)$: the witness depends on $x$.
+
+\question{c}{4}{Prove the logical law for the negation of a conjunction. Derive the corresponding equality for arbitrary subsets of a universe by translating membership into statements.}
+For arbitrary truth values $p,q\in\{0,1\}$,
+\[
+T(\neg(P\land Q))=1-pq
+=(1-p)+(1-q)-(1-p)(1-q).
+\]
+The right side is $T(\neg P\lor\neg Q)$. For $A,B\subseteq U$, apply this law to membership of an arbitrary $x\in U$; $x\in(A\cap B)^c$ iff $x\notin A$ or $x\notin B$ iff $x\in A^c\cup B^c$. Hence the sets are equal.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $x\in\mathbb Z$. If $x$ is odd, then $x^2$ is odd. Prove the assertion and determine whether oddness of $x$ is necessary as well as sufficient for oddness of $x^2$. Justify both conclusions.}
+If $x=2k+1$ then $x^2=2(2k^2+2k)+1$, odd. If $x$ is even, $x=2k$ and $x^2=4k^2$, even. The second calculation is the contrapositive of $x^2$ odd $\Rightarrow x$ odd. Thus oddness of $x$ is both necessary and sufficient.
+
+\question{b}{3}{Construct a counting argument proving an existential statement about a function on a finite set. Express the negation of the conclusion using quantifiers and explain why the counting argument excludes it.}
+For any function $f:\{0,1,2\}\to\{0,1\}$, $\exists x,y\in\{0,1,2\}\,(x\ne y\land f(x)=f(y))$. Its negation is $\forall x,y\,(x\ne y\Rightarrow f(x)\ne f(y))$, i.e. injectivity. Three distinct inputs cannot have distinct values among only two outputs, so the negation is impossible.
+
+\question{c}{3}{Consider the well-ordered set $D=\mathbb N\cup\{t\}$, where $t\notin\mathbb N$ is a new greatest element. Does a subset of $D$ containing $0$ and closed under $n\mapsto n+1$ for its natural-number elements necessarily equal $D$? Give a counterexample and explain why the proof of ordinary induction does not extend to $D$.}
+$S=\N$ is a proper subset of $D$ containing $0$ and closed under the stated successor operation. The least omitted element $t$ has no immediate predecessor, since each $n<t$ has $n+1<t$. This invalidates the predecessor step of the usual proof.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{State and prove theoretical induction. Explain how the proof uses the least-element property and the fact that every nonzero natural number has a predecessor.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+Suppose $X\ne\N$. By $X\subseteq\N$, the set $Y=\N\setminus X$ is nonempty. By well-ordering let $a=\min Y$. Since $0\in X$, $a\ne0$, so $a=b+1$ for some $b\in\N$. Since $b<a$ and $a=\min Y$, $b\notin Y$, hence $b\in X$. Successor closure gives $a=b+1\in X$, contradicting $a\in Y$. Therefore $X=\N$.
+
+\question{b}{3}{Assume only the theoretical formulation of induction. Determine how to express the claim that a formula holds at every natural number as an equality of sets, and identify the two hypotheses sufficient to establish that equality.}
+Let $X_P=\{n\in\N:P(n)\}$. The equality $X_P=\N$ means precisely $\forall n\in\N\,P(n)$. Besides $X_P\subseteq\N$, which holds by construction, we require $P(0)$ and $\forall n\in\N\,(P(n)\Rightarrow P(n+1))$. They translate into $0\in X_P$ and successor closure; theoretical induction then yields the equality.
+
+\question{c}{4}{Use induction and the theorem for two factors to show that $\mathbb N^n$ is countably infinite for each positive $n$. Explain why this finite-product result cannot be extended to all functions $\mathbb N\to\{0,1\}$, citing the relevant theorem.}
+Let $P(n)$ assert that the product of \emph{any} $n$ countable sets is countable. The case $n=1$ is immediate. Suppose $P(n)$ holds for an arbitrary positive $n$. Given countable $A_1,\ldots,A_{n+1}$, the set $Y=A_1\times\cdots\times A_n$ is countable by the hypothesis. By the two-factor theorem $Y\times A_{n+1}$ is countable; concatenating tuples gives a bijection with $A_1\times\cdots\times A_{n+1}$. This proves $P(n+1)$. Induction starting at $1$ yields the result.
+All factors $\N$ are countable, so $|\N^n|\le\aleph_0$. Since $n\ge1$, $k\mapsto(k,0,\ldots,0)$ is injective, giving $\aleph_0\le|\N^n|$. In contrast, the set of functions $\N\to\{0,1\}$ is in bijection with $\mathcal P(\N)$ via characteristic functions and is uncountable by Cantor's theorem.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4; provisional cardinal arithmetic}
+\question{a}{3}{Let $A$ be countable and $B$ arbitrary. Must $A\cap B$ be countable? Find a necessary and sufficient condition on $B$ for $A\cup B$ to be countable, and justify both directions.}
+$A\cap B\subseteq A$, so it is countable. If $A\cup B$ is countable then $B\subseteq A\cup B$ is countable. Conversely if $B$ is countable, the union of the two countable sets $A,B$ is countable. Thus the necessary and sufficient condition is that $B$ be countable.
+
+\question{b}{4}{Construct two sets with equal cardinalities but neither contained in the other, and two sets in strict inclusion having equal cardinalities. Explain what each example shows about comparing sets versus comparing cardinals.}
+$\{0\}$ and $\{1\}$ are equinumerous with neither included in the other. Also $2\N\subsetneq\N$ and $n\mapsto 2n$ is a bijection $\N\to2\N$. Cardinal equality does not imply equality or inclusion of sets; even proper inclusion need not imply strict cardinal inequality for infinite sets.
+
+\question{c}{4}{\provisional Let $A,B,C$ be sets with $A\cap B=\varnothing$. Identify and prove a set identity that yields distributivity of cardinal multiplication over cardinal addition. Explain why the disjointness condition permits the cardinal interpretation.}
+For $A\cap B=\varnothing$,
+\[
+(A\cup B)\times C=(A\times C)\cup(B\times C).
+\]
+Indeed $(x,c)$ belongs to the left iff $c\in C$ and $(x\in A\lor x\in B)$, exactly the membership condition on the right. The right-hand sets are disjoint since a common pair would have its first coordinate in $A\cap B$. Taking cardinals, with $\alpha=|A|,\beta=|B|,\gamma=|C|$, gives $(\alpha+\beta)\gamma=\alpha\gamma+\beta\gamma$.
+
+\end{document}

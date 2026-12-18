@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 04 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 04 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 04: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What is the characteristic set of a formula? What is the characteristic set of a formula that is true for every value of its variable?}
+For a formula $P(x)$ on $U$, its characteristic set is $X_P=\{x\in U:T(P(x))=1\}$. If it is true for every $x\in U$, then $X_P=U$.
+
+\question{b}{3}{Let $P(x)=(\exists y\in\mathbb R)(x=y^2)$ and $Q(x)=(\forall y\in\mathbb R)(x=y^2)$, with $x\in\mathbb R$. Determine their characteristic sets. Find a nonempty restriction of the universe of $x$ on which the two formulas are equivalent, and justify your choice.}
+$X_P=[0,\infty)$ because a real square is nonnegative and every nonnegative real has a real square root. $X_Q=\varnothing$: the values $y=0$ and $y=1$ would require $x=0$ and $x=1$ simultaneously. On $(-\infty,0)$ both formulas are false at every point, so they are equivalent there.
+
+\question{c}{4}{Let $P,Q$ have common universe $U$. Determine the set of values for which $P\Rightarrow Q$ fails. Use your result to characterize when the implication holds throughout $U$ in purely set-theoretic terms. What would characterize the biconditional instead?}
+$P(x)\Rightarrow Q(x)$ is false exactly when $P(x)$ is true and $Q(x)$ is false; the failure set is $X_P\setminus X_Q$. It is empty iff $X_P\subseteq X_Q$, which characterizes a universally true implication. The biconditional holds on all of $U$ iff both inclusions hold, i.e. $X_P=X_Q$.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Construct a universal implication about divisibility of integers whose converse fails. Prove the implication and refute the converse. Explain what your example says about necessary and sufficient conditions.}
+For every $x\in\Z$, $6\mid x\Rightarrow 2\mid x$: write $x=6k=2(3k)$. Its converse fails at $x=2$. Thus divisibility by $6$ is sufficient but not necessary for evenness; evenness is necessary but not sufficient for divisibility by $6$.
+
+\question{b}{3}{Compare what is needed to prove and to disprove universal and existential statements. Illustrate one of the distinctions with two statements about the same formula on a specified universe.}
+To prove $(\forall x\in U)P(x)$, establish $P(x)$ for arbitrary $x\in U$; to disprove it, give one counterexample. To prove $(\exists x\in U)P(x)$, establish existence of a witness (not necessarily constructively); to disprove it, show $\neg P(x)$ for every $x\in U$. For $U=\N$, $P(x):(x\text{ is even})$, the existential statement is true at $0$, whereas the universal statement is false at $1$.
+
+\question{c}{3}{Explain why a least counterexample is useful in proving theoretical induction. Which two properties of $\mathbb N$ allow the contradiction to be obtained? Give an ordered set illustrating why the existence of a first element is not enough.}
+If $X\subseteq\N$ omits a natural number, well-ordering provides $a=\min(\N\setminus X)$. Because $0\in X$, $a\ne0$. The predecessor property gives $a=b+1$ with $b\in\N$, and minimality gives $b\in X$; successor closure contradicts $a\notin X$. Thus the two properties are well-ordering and existence of a natural predecessor for every nonzero natural. $[0,\infty)$ has first element $0$, but $(0,1)$ has no least element.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{State the two formulations of induction without referring to a particular application. Prove the one expressed in terms of formulas from the one expressed in terms of sets. Identify the mathematical object that makes the translation possible.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+\textbf{Practical formulation.} Let $P(n)$ be a formula with universe $\N$. If $P(0)$ holds and $(\forall n\in\N)(P(n)\Rightarrow P(n+1))$ holds, then $(\forall n\in\N)P(n)$ holds.
+The bridge is $X_P=\{n\in\N:T(P(n))=1\}$. It is a subset of $\N$ containing $0$ because $P(0)$ holds. If $n\in X_P$, then $P(n)$, so $P(n+1)$ and $n+1\in X_P$. Theoretical induction therefore gives $X_P=\N$, i.e. $(\forall n\in\N)P(n)$.
+
+\question{b}{3}{An inductive argument is required for every integer $n\geq-3$. Formulate precisely what must be verified and justify the resulting principle from standard induction.}
+Verify $P(-3)$ and $P(n)\Rightarrow P(n+1)$ for every integer $n\ge-3$. Define $Q(k)=P(k-3)$ for $k\in\N$. Then $Q(0)=P(-3)$ and $Q(k)\Rightarrow Q(k+1)$ by the given step. Ordinary induction gives all $Q(k)$; for every $n\ge-3$ choose $k=n+3\in\N$ to obtain $P(n)$.
+
+\question{c}{4}{Show that $(P\Rightarrow Q)\equiv(P\Rightarrow(P\land Q))$. Identify a proof from the induction lectures where this logical identity plays a role, and explain how it helps establish the next case.}
+For $p=T(P),q=T(Q)$, use $p^2=p$:
+\[
+T(P\Rightarrow(P\land Q))=1-p+p^2q=1-p+pq=T(P\Rightarrow Q).
+\]
+The assignment is arbitrary. In deriving strong induction, use the auxiliary formula $Q_n=P(0)\land\cdots\land P(n)$. The assumed step gives $Q_n\Rightarrow P(n+1)$, equivalently $Q_n\Rightarrow(Q_n\land P(n+1))$, that is, $Q_n\Rightarrow Q_{n+1}$. Thus ordinary induction can be applied to the cumulative predicate.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4}
+\question{a}{3}{State the theorem comparing the cardinality of an arbitrary infinite set with $\aleph_0$, including the assumption used in the lectures. Explain why the theorem implies that $\aleph_0$ is the least infinite cardinal.}
+Assuming the Axiom of Choice, every infinite set $X$ admits an injection $\N\to X$, so $\aleph_0\le|X|$. Since $\N$ is itself infinite, its cardinal $\aleph_0$ is an infinite cardinal no greater than any other infinite cardinal: it is the least one.
+
+\question{b}{4}{A definition of $|X|$ for finite $X$ assigns to $X$ a natural number using bijections. Explain why the existence of such a bijection is insufficient for the definition, and prove that the assigned number is independent of the chosen bijection using the canonical-set theorem.}
+A numerical definition must assign exactly one $n$. Suppose $f:X\to\fin{m}$ and $g:X\to\fin{n}$ are bijective. Then $g\circ f^{-1}:\fin{m}\to\fin{n}$ is a bijection. The canonical finite-set theorem implies $m=n$. Therefore the natural number in the definition of $|X|$ is independent of the chosen bijection.
+
+\question{c}{4}{Let $(X_n)_{n\in\mathbb N}$ be a family of nonempty countable sets. Describe the diagonal enumeration used to establish countability of their union, and justify why every element of the union occurs. Explain why repeated entries do not invalidate the argument and indicate where Choice is used.}
+Put $X=\bigcup_n X_n$. For each $n$, choose a surjection $f_n:\N\to X_n$ (possible since $X_n\ne\varnothing$ and is countable). Choice permits these surjections to be selected simultaneously. Arrange $f_n(m)$ in column $n$ and row $m$. List entries along finite diagonals $n+m=s$ in increasing $s$, with $m=0,\ldots,s$. With $T_s=s(s+1)/2$, define
+\[
+g(T_{n+m}+m)=f_n(m).
+\]
+Each diagonal has $s+1$ indices, partitioning $\N$, so $g$ is well-defined. Every $x\in X$ lies in some $X_n$ and equals $f_n(m)$; hence it is visited. Thus $g:\N\to X$ is surjective, which yields $|X|\le\aleph_0$. Repetitions are permitted because injectivity is not required.
+
+\end{document}

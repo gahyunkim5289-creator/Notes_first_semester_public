@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 20 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 20 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 20: Model solutions}\hfill{\small\bfseries Advanced}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{Let $P,Q$ be predicates on $U$. Express the condition that exactly one of them holds as a formula using $\land,\lor,\neg$. Which set operation corresponds to this formula? Motivate your answer.}
+The formula is $(P\land\neg Q)\lor(\neg P\land Q)$. Its characteristic set is $(X_P\setminus X_Q)\cup(X_Q\setminus X_P)$, the symmetric difference, since exactly one of the two membership statements is true.
+
+\question{b}{3}{Let $P,Q$ be predicates on a nonempty universe $U$. Is $(\forall x\in U)(P(x)\lor Q(x))$ equivalent to $[(\forall x\in U)P(x)]\lor[(\forall x\in U)Q(x)]$ for every $P,Q$? Characterize the universes on which the equivalence always holds and interpret your answer using sets.}
+The second formula always implies the first. If $U$ is a singleton, both reduce to the same disjunction at its sole point. Otherwise choose distinct $a,b\in U$ and set $P(x):(x=a)$, $Q(x):(x\ne a)$. All points satisfy the disjunction but neither predicate holds universally. In set language $X_P\cup X_Q=U$ need not force either set to equal $U$ unless $U$ is a singleton.
+
+\question{c}{4}{Let $P,Q$ be formulas on $U$. Find a condition on $X_P,X_Q$ equivalent to each of the following assertions: the implication $P\Rightarrow Q$ holds throughout $U$, and its converse fails somewhere in $U$. Are the two assertions together equivalent to a strict relation between the two characteristic sets? Prove your conclusion.}
+The implication holds throughout $U$ iff $X_P\subseteq X_Q$. Its converse fails somewhere iff there is a point in $X_Q\setminus X_P$, i.e. $X_Q\not\subseteq X_P$. Together these are exactly $X_P\subsetneq X_Q$: inclusion with a member of the larger set missing from the smaller. Conversely strict inclusion gives both conditions.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $A,B,C\subseteq U$ and suppose $A\cap B=A\cap C$ and $A\cup B=A\cup C$. Is $B=C$ necessarily true? Prove your answer by choosing a suitable way to divide the universe into cases. Can either hypothesis be omitted?}
+Yes. For $x\in A$, $x\in B$ iff $x\in A\cap B=A\cap C$ iff $x\in C$. For $x\notin A$, $x\in B$ iff $x\in A\cup B=A\cup C$ iff $x\in C$. Hence $B=C$. Without intersection equality take $U=A=\{0\}$, $B=\varnothing,C=\{0\}$: the unions agree but $B\ne C$. Without union equality take $U=\{0\}$, $A=B=\varnothing,C=\{0\}$: intersections agree but $B\ne C$.
+
+\question{b}{3}{A function maps an infinite set $X$ into a finite set $Y$. Must there exist a value in $Y$ whose inverse image is infinite? Prove your answer and explain how it is related to the finite pigeon-hole principle.}
+Yes. The fibers indexed by $Y$ are pairwise disjoint and their union is $X$. If every fiber were finite, the union of finitely many finite sets would be finite, contradicting infinitude of $X$. This is the infinite-domain counterpart of the finite pigeonhole principle: too many inputs for finitely many output classes force a large fiber, here an infinite one.
+
+\question{c}{3}{Let $X,Y$ be well-ordered sets, with their given orders, and let $f:X\to Y$ be a bijection. Does it follow that $f$ sends least elements of nonempty subsets to least elements of their images? If not, characterize the bijections with this property.}
+No: the swap of $0,1$ on $\{0,1\}$ sends the least element of the whole set to the greatest. The desired property holds exactly for strictly order-preserving bijections. If $x<x'$, apply the property to $\{x,x'\}$: $f(x)$ must be the least of the two distinct images, so $f(x)<f(x')$. Conversely if $f$ is strictly increasing and $a=\min S$, every $x\in S$ is $a$ or larger, so $f(a)\in f(S)$ is its least member.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{The natural numbers can be characterized as the smallest inductive subset of $\mathbb R$. State the theoretical induction principle and derive this characterization from it. Can the principle itself be recovered from the characterization? Justify your answer.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+The set $\N$ is inductive. For any inductive $S\subseteq\R$, $S\cap\N$ contains $0$ and is successor-closed. Theoretical induction gives $S\cap\N=\N$, hence $\N\subseteq S$. Conversely, if $\N$ is the smallest inductive subset of $\R$, any subset $X\subseteq\N$ containing $0$ and closed under successor is inductive in $\R$, hence contains $\N$. This gives $X=\N$.
+
+\question{b}{3}{Suppose $P$ is a predicate on $\mathbb N$ satisfying, for every $n$, $[(\forall k\in\mathbb N)(k<n\Rightarrow P(k))]\Rightarrow P(n)$. No separate assertion about $P(0)$ is given. Can we conclude that $P$ holds for every natural number? Derive your answer from ordinary induction.}
+For $n=0$, the universal antecedent is vacuously true because there is no natural $k<0$, so $P(0)$ follows. Define $Q(n)=\bigwedge_{j=0}^{n}P(j)$. Base $Q(0)$ holds; $Q(n)$ supplies every case $k<n+1$, so the given condition gives $P(n+1)$. Combining yields $Q(n+1)$. Ordinary induction gives all $Q(n)$, hence all $P(n)$.
+
+\question{c}{4}{Let $E$ be a finite set and $t\notin E$. Find a partition of $\mathcal P(E\cup\{t\})$ into two sets each equinumerous with $\mathcal P(E)$. Use your construction and induction to determine the cardinality of the power set of a finite set.}
+Partition into subsets that do not contain $t$ and those that do. The maps $S\mapsto S$ and $S\mapsto S\cup\{t\}$ from $\mathcal P(E)$ to these classes are bijections (the inverse for the latter deletes $t$). Thus the finite cardinal doubles. Induct on the size $n$ for all finite sets. At $n=0$, $\mathcal P(\varnothing)=\{\varnothing\}$ has cardinal $1=2^0$. A set of size $n+1$ has a member $t$ whose deletion leaves a set of size $n$. By the hypothesis and the partition it has $2\cdot2^n=2^{n+1}$ subsets.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4; provisional cardinal arithmetic}
+\question{a}{3}{Let $\mathcal F$ denote the set of all finite subsets of $\mathbb N$. Is $\mathcal F$ countable? What about $\mathcal P(\mathbb N)$? You may use the theorem that a countable union of countable sets is countable and the theorem for finite Cartesian products. Motivate the distinction.}
+Let $\mathcal F_n$ be the family of subsets with $n$ members. For $n=0$ it is a singleton. For $n\ge1$, each member has a unique increasing enumeration of length $n$, injecting $\mathcal F_n$ into the countable set $\N^n$. Thus $\mathcal F=\bigcup_n\mathcal F_n$ is countable. The injection $n\mapsto\{n\}$ proves it countably infinite. The full $\mathcal P(\N)$ includes infinite subsets and is uncountable by Cantor's theorem; the stratification by finite sizes does not exhaust it.
+
+\question{b}{4}{\provisional Let $A$ and $B$ be disjoint sets. Construct a bijection from $\mathcal P(A\cup B)$ to $\mathcal P(A)\times\mathcal P(B)$. Using the correspondence between subsets and functions to $\{0,1\}$, deduce a cardinal exponential identity. Explain why the disjointness hypothesis is essential to this construction.}
+Define $\Phi(S)=(S\cap A,S\cap B)$. Its inverse sends $(U,V)$ with $U\subseteq A,V\subseteq B$ to $U\cup V$: disjointness ensures $(U\cup V)\cap A=U$ and $(U\cup V)\cap B=V$, and $(S\cap A)\cup(S\cap B)=S$. With $\alpha=|A|,\beta=|B|$, characteristic functions identify the power-set cardinals with $2^\alpha,2^\beta$, giving $2^{\alpha+\beta}=2^\alpha 2^\beta$. If $a\in A\cap B$, the pair $(\{a\},\varnothing)$ cannot be attained since inclusion of $a$ in one intersection forces its inclusion in the other.
+
+\question{c}{4}{Suppose $f:X\to\mathcal P(X)$ is a function. Construct a subset of $X$ whose membership condition makes it impossible for that subset to be a value of $f$. Explain which logical contradiction is involved and how the argument yields a strict cardinal inequality.}
+For every set $X$, Cantor's theorem asserts $|X|<|\mathcal P(X)|$. The singleton map $x\mapsto\{x\}$ is an injection $X\to\mathcal P(X)$. For an arbitrary $f:X\to\mathcal P(X)$ define $D=\{x\in X:x\notin f(x)\}$. If $f(a)=D$ for some $a\in X$, then $a\in D$ iff $a\notin f(a)=D$, a contradiction. Thus $D$ is omitted and no such function is surjective, hence no bijection exists. Together with the injection, this gives the strict inequality, also for $X=\varnothing$.
+
+\end{document}

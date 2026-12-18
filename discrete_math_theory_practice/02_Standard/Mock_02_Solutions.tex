@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 02 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 02 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 02: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What does it mean for two statements to be propositionally equivalent? Give another representative of the equivalence class of $P\Rightarrow Q$.}
+Two propositions are propositionally equivalent if their truth values are equal under every assignment to their atoms. For example, $P\Rightarrow Q\equiv\neg P\lor Q$, since both have truth value $1-p+pq$ for $p=T(P)$, $q=T(Q)$.
+
+\question{b}{3}{Let $P(x,y)$ have variables in $X,Y$, respectively. Compare $(\forall x\in X)(\exists y\in Y)P(x,y)$ and $(\exists y\in Y)(\forall x\in X)P(x,y)$. Prove the valid implication and construct a counterexample to its converse. Explain what changes in the choice of $y$.}
+If $(\exists y\in Y)(\forall x\in X)P(x,y)$ holds, a single witness $y_0$ works for every $x$, so $(\forall x\in X)(\exists y\in Y)P(x,y)$ follows. The converse fails for $X=Y=\{0,1\}$ and $P(x,y):(x=y)$: for each $x$ choose $y=x$, but no one $y$ equals both $0$ and $1$. Thus the first assertion allows the witness to depend on $x$; the second requires a common witness.
+
+\question{c}{4}{For arbitrary statements $P,Q$, find an equivalent expression for $\neg(P\lor Q)$ in which negation applies only to the individual statements. Prove the equivalence and recover the corresponding law of sets.}
+For arbitrary truth values $p=T(P)$ and $q=T(Q)$,
+\[
+T(\neg(P\lor Q))=1-p-q+pq=(1-p)(1-q)=T(\neg P\land\neg Q).
+\]
+Thus $\neg(P\lor Q)\equiv\neg P\land\neg Q$. For $A,B\subseteq U$, put $P(x):(x\in A)$, $Q(x):(x\in B)$. Then $x\in(A\cup B)^c\iff\neg(P(x)\lor Q(x))\iff x\in A^c\cap B^c$, proving $(A\cup B)^c=A^c\cap B^c$.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $x\in\mathbb Z$. If $x^2$ is even, then $x$ is even. Prove this statement by contradiction and explain how the contradiction assumption is related to the contrapositive.}
+Suppose the implication fails: some $x\in\Z$ has even square and is odd. Then $x=2k+1$ and $x^2=2(2k^2+2k)+1$ is odd, a contradiction. Therefore $x^2$ even implies $x$ even. The arithmetic calculation proves the contrapositive (odd $x$ implies odd $x^2$); in contradiction we additionally assume the square is even and derive an impossibility.
+
+\question{b}{3}{Construct an existential assertion concerning a function between finite sets which follows from the pigeon-hole principle. Express its negation and explain why proving that negation false establishes the assertion.}
+For any function $f:A\to B$ between finite sets with $|A|>|B|$, the assertion is $(\exists a,a'\in A)(a\ne a'\land f(a)=f(a'))$. Its negation is $(\forall a,a'\in A)(f(a)=f(a')\Rightarrow a=a')$, i.e. injectivity. Such an injection would identify $A$ with a subset of $B$, forcing $|A|\le|B|$, contrary to the sizes. Hence the existential assertion holds.
+
+\question{c}{3}{Find a nonempty bounded-below subset of $\mathbb R$ having no least element. Explain why the analogous example cannot occur in $\mathbb N$, and distinguish the property used here from mere boundedness.}
+$(0,1)$ is nonempty and bounded below by $0$, yet every $x\in(0,1)$ has a smaller element $x/2$ in the set. Every nonempty subset of $\N$ has a least element by the well-ordering principle. A lower bound need not belong to the subset, whereas a least element must belong to it.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{State and prove theoretical induction. For each of its two conditions concerning membership and successor, construct a proper subset of $\mathbb N$ satisfying the other condition. What do these examples show about the statement of the theorem?}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+Suppose $X\ne\N$. By $X\subseteq\N$, the set $Y=\N\setminus X$ is nonempty. By well-ordering let $a=\min Y$. Since $0\in X$, $a\ne0$, so $a=b+1$ for some $b\in\N$. Since $b<a$ and $a=\min Y$, $b\notin Y$, hence $b\in X$. Successor closure gives $a=b+1\in X$, contradicting $a\in Y$. Therefore $X=\N$.
+The hypotheses $0\in X$ and closure under successor are both necessary for this general conclusion: $\{1,2,\ldots\}$ is closed under successor but omits $0$; $\{0\}$ contains $0$ but is not closed. Both are proper subsets, so neither hypothesis can be dropped.
+
+\question{b}{3}{Formulate an induction principle for integers $n\geq a$, where $a\in\mathbb Z$. Explain how to obtain it from ordinary induction without changing the underlying set on which ordinary induction is applied.}
+Let $P$ be defined for integers $n\ge a$. Assume $P(a)$ and $(\forall n\in\Z)(n\ge a\Rightarrow(P(n)\Rightarrow P(n+1)))$. Put $Q(k)=P(a+k)$ for $k\in\N$. Then $Q(0)$ holds and $Q(k)\Rightarrow Q(k+1)$ follows from the assumed implication for $n=a+k$. Ordinary induction on $\N$ yields $Q(k)$ for every $k\in\N$. Each $n\ge a$ is $a+(n-a)$, so $P(n)$ holds there.
+
+\question{c}{4}{Prove that a Cartesian product of any positive finite number of countable sets is countable. Establish the two-factor case using the countably indexed union theorem, then formulate the induction hypothesis and prove the induction step.}
+For countable $A,B$, write $A\times B=\bigcup_{b\in B}(A\times\{b\})$. The projection $(a,b)\mapsto a$ is a bijection onto $A$ for each fixed $b$; hence each slice is countable. The countable index $B$ and countable-union theorem give countability of the product, including an empty factor.
+Let $P(n)$ assert that the product of \emph{any} $n$ countable sets is countable. The case $n=1$ is immediate. Suppose $P(n)$ holds for an arbitrary positive $n$. Given countable $A_1,\ldots,A_{n+1}$, the set $Y=A_1\times\cdots\times A_n$ is countable by the hypothesis. By the two-factor theorem $Y\times A_{n+1}$ is countable; concatenating tuples gives a bijection with $A_1\times\cdots\times A_{n+1}$. This proves $P(n+1)$. Induction starting at $1$ yields the result.
+\key{Prove the two-factor case, then quantify over all families in the induction.}
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4}
+\question{a}{3}{Define countable and countably infinite sets. Give all possible cardinals of countable sets, and explain how a set can be infinite without being uncountable.}
+A set is countable if finite or equinumerous with $\N$. It is countably infinite exactly when equinumerous with $\N$. The possible cardinals are $0,1,2,\ldots,\aleph_0$. For example $\N$ is infinite (not equinumerous with any canonical finite set) but countable, with cardinal $\aleph_0$.
+
+\question{b}{4}{Explain why comparison by injections is a partial order on cardinals. Identify the properties proved using functions directly and state the separate results needed for antisymmetry and totality.}
+Define $|A|\le |B|$ iff some injection $A\to B$ exists. This is well-defined: for bijections $\theta:A\to A'$ and $\varphi:B\to B'$, an injection $f:A\to B$ gives an injection $\varphi\circ f\circ\theta^{-1}:A'\to B'$; the reverse direction follows by composing with the inverse bijections. Reflexivity follows from identities and transitivity from composition. If both cardinal inequalities hold, Schr\"oder--Bernstein supplies a bijection, proving antisymmetry. The comparability theorem under Choice gives totality. Comparison of literal sets by injections is not antisymmetric: distinct singletons inject into one another without being equal.
+
+\question{c}{4}{State Cantor's theorem for an arbitrary set $X$ and prove it. In your proof, distinguish the argument for the non-strict comparison from the argument that excludes cardinal equality.}
+For every set $X$, Cantor's theorem asserts $|X|<|\mathcal P(X)|$. The singleton map $x\mapsto\{x\}$ is an injection $X\to\mathcal P(X)$. For an arbitrary $f:X\to\mathcal P(X)$ define $D=\{x\in X:x\notin f(x)\}$. If $f(a)=D$ for some $a\in X$, then $a\in D$ iff $a\notin f(a)=D$, a contradiction. Thus $D$ is omitted and no such function is surjective, hence no bijection exists. Together with the injection, this gives the strict inequality, also for $X=\varnothing$.
+
+\end{document}

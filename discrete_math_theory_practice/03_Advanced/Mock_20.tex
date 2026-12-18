@@ -1,0 +1,148 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{report}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=21mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{1}\setcounter{tocdepth}{0} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdftitle={Discrete Mathematics I: Theory Practice Set 20},
+  pdfcreator={LaTeX}}
+
+\author{}
+\date{}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\newtheoremstyle{notesresult}{4pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{notesresult}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{strategy}{Strategy}
+\newtheorem*{example}{Example}
+\newtheorem*{exercise}{Exercise}
+
+\titleformat{\chapter}[hang]{\normalfont\Large\bfseries}{\thechapter.}{0.7em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt}{3pt}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{5pt plus 1pt}{2pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\setlist{nosep,topsep=3pt,leftmargin=*}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ran}{\operatorname{Ran}}
+
+\usepackage{needspace}
+\pagestyle{plain}
+\newcommand{\setheading}[2]{\noindent{\Large\bfseries Practice Set #1}\hfill{\small #2}\par\vspace{2pt}\noindent\rule{\linewidth}{0.4pt}\par}
+\newcommand{\problemheading}[1]{\par\addvspace{6pt}\needspace{3\baselineskip}\noindent\textbf{Exercise #1.}\par}
+\newenvironment{problemitems}{\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,labelsep=.5em,topsep=2pt,itemsep=2pt,parsep=0pt,partopsep=0pt]}{\end{enumerate}}
+\newcommand{\points}[1]{\hspace{.3em}\mbox{\footnotesize\textbf{(#1 points)}}}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\begin{document}
+\setheading{20}{Advanced theory}
+{\small Unofficial practice. Based on lectures through 18 December 2026 and related theory; countable includes finite and countably infinite sets. Assume Choice where needed.\par Throughout, $\mathbb N=\{0,1,2,\ldots\}$ and $\ulcorner n\urcorner=\{i\in\mathbb N:i<n\}$. Complements are relative to the given universe.\par}\vspace{2pt}
+Theoretical part.
+\textbf{Total: 40 points.}\par
+{\small $\dagger$ Formal cardinal arithmetic: provisional coverage; not confirmed in lectures through 18 December.\par}
+\problemheading{1}
+\begin{problemitems}
+\item Let $P,Q$ be predicates on $U$. Express the condition that exactly one of them holds as a formula using $\land,\lor,\neg$. Which set operation corresponds to this formula? Motivate your answer. \points{2}
+\item Let $P,Q$ be predicates on a nonempty universe $U$. Is $(\forall x\in U)(P(x)\lor Q(x))$ equivalent to $[(\forall x\in U)P(x)]\lor[(\forall x\in U)Q(x)]$ for every $P,Q$? Characterize the universes on which the equivalence always holds and interpret your answer using sets. \points{3}
+\item Let $P,Q$ be formulas on $U$. Find a condition on $X_P,X_Q$ equivalent to each of the following assertions: the implication $P\Rightarrow Q$ holds throughout $U$, and its converse fails somewhere in $U$. Are the two assertions together equivalent to a strict relation between the two characteristic sets? Prove your conclusion. \points{4}
+\end{problemitems}
+\problemheading{2}
+\begin{problemitems}
+\item Let $A,B,C\subseteq U$ and suppose $A\cap B=A\cap C$ and $A\cup B=A\cup C$. Is $B=C$ necessarily true? Prove your answer by choosing a suitable way to divide the universe into cases. Can either hypothesis be omitted? \points{3}
+\item A function maps an infinite set $X$ into a finite set $Y$. Must there exist a value in $Y$ whose inverse image is infinite? Prove your answer and explain how it is related to the finite pigeon-hole principle. \points{3}
+\item Let $X,Y$ be well-ordered sets, with their given orders, and let $f:X\to Y$ be a bijection. Does it follow that $f$ sends least elements of nonempty subsets to least elements of their images? If not, characterize the bijections with this property. \points{3}
+\end{problemitems}
+\problemheading{3}
+\begin{problemitems}
+\item The natural numbers can be characterized as the smallest inductive subset of $\mathbb R$. State the theoretical induction principle and derive this characterization from it. Can the principle itself be recovered from the characterization? Justify your answer. \points{4}
+\item Suppose $P$ is a predicate on $\mathbb N$ satisfying, for every $n$, $[(\forall k\in\mathbb N)(k<n\Rightarrow P(k))]\Rightarrow P(n)$. No separate assertion about $P(0)$ is given. Can we conclude that $P$ holds for every natural number? Derive your answer from ordinary induction. \points{3}
+\item Let $E$ be a finite set and $t\notin E$. Find a partition of $\mathcal P(E\cup\{t\})$ into two sets each equinumerous with $\mathcal P(E)$. Use your construction and induction to determine the cardinality of the power set of a finite set. \points{4}
+\end{problemitems}
+\problemheading{4}
+\begin{problemitems}
+\item Let $\mathcal F$ denote the set of all finite subsets of $\mathbb N$. Is $\mathcal F$ countable? What about $\mathcal P(\mathbb N)$? You may use the theorem that a countable union of countable sets is countable and the theorem for finite Cartesian products. Motivate the distinction. \points{3}
+\item \provisional Let $A$ and $B$ be disjoint sets. Construct a bijection from $\mathcal P(A\cup B)$ to $\mathcal P(A)\times\mathcal P(B)$. Using the correspondence between subsets and functions to $\{0,1\}$, deduce a cardinal exponential identity. Explain why the disjointness hypothesis is essential to this construction. \points{4}
+\item Suppose $f:X\to\mathcal P(X)$ is a function. Construct a subset of $X$ whose membership condition makes it impossible for that subset to be a value of $f$. Explain which logical contradiction is involved and how the argument yields a strict cardinal inequality. \points{4}
+\end{problemitems}
+\end{document}

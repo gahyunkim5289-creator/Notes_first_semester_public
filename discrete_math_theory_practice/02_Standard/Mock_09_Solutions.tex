@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 09 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 09 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 09: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What does it mean for a variable to be bound? Give an example of a formula in which one variable is bound and another is open.}
+A variable occurrence is bound when it is within the scope of a quantifier binding that variable. In $(\forall x\in\R)(x+y=y+x)$, $x$ is bound and $y$ is free.
+
+\question{b}{3}{Let $P(x)$ be a formula on $U$ and $A\subseteq U$. Translate the assertion that $P$ holds throughout $A$ and its negation into set language. Explain how failure of an inclusion provides a witness for an existential statement.}
+$(\forall x\in A)P(x)\iff A\subseteq X_P$. Its negation is $A\nsubseteq X_P\iff A\setminus X_P\ne\varnothing$. An element $a$ of this difference satisfies $a\in A$ and $\neg P(a)$, so it witnesses $(\exists x\in A)\neg P(x)$.
+
+\question{c}{4}{Prove $\neg(P\land Q)\equiv\neg P\lor\neg Q$ without truth tables. Explain why this result provides a proof of a set identity rather than merely an analogy between symbols.}
+Under an arbitrary assignment with $p=T(P),q=T(Q)$,
+\[
+T(\neg P\lor\neg Q)=(1-p)+(1-q)-(1-p)(1-q)
+=1-pq=T(\neg(P\land Q)).
+\]
+Hence the logical equivalence holds. For arbitrary $A,B\subseteq U$ and $x\in U$, interpret $P(x)$ and $Q(x)$ as membership. Then $x\in(A\cap B)^c\iff\neg(P(x)\land Q(x))\iff x\in A^c\cup B^c$. Since this holds for every $x$, extensionality gives the set identity.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $x,y\in\mathbb Z$. If $xy$ is odd, then both integers are odd. Prove the statement using a logically equivalent formulation. Identify that formulation and decide whether the converse also holds.}
+Use contraposition: if at least one of $x,y$ is even, then their product is even because the even factor is $2k$ for some integer $k$. This establishes the contrapositive of odd product $\Rightarrow$ both odd. The converse holds since $(2a+1)(2b+1)=2(2ab+a+b)+1$ is odd for any $a,b\in\Z$.
+
+\question{b}{3}{Choose two distinct set-builder descriptions of the same subset of a given universe. Explain how proving the equality of the sets amounts to proving a biconditional. Justify your example.}
+For example, on $\Z$, $A=\{x:6\mid x\}$ and $B=\{x:x=6k\text{ for some }k\in\Z\}$. For arbitrary $x\in\Z$, $6\mid x$ iff there exists $k\in\Z$ with $x=6k$ by the definition of divisibility. Thus $x\in A\Leftrightarrow x\in B$, so $A=B$. Equivalently, the two implications establish both inclusions.
+
+\question{c}{3}{Distinguish a lower bound from a least element. Explain why a lower bound for the set of counterexamples to an inductive assertion cannot by itself replace its least element in the proof.}
+A lower bound of $S$ is an element $b$ of the ambient ordered set satisfying $b\le s$ for every $s\in S$. A least element also belongs to $S$. For $S=\N\setminus X$, a lower bound (e.g. $0$) need not be omitted from $X$, so it cannot produce a contradiction of membership. The least omitted element $a\in S$ ensures every smaller natural lies in $X$, enabling the predecessor argument.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{Use the theoretical formulation of induction to prove that the intersection of all inductive subsets of $\mathbb R$ equals $\mathbb N$. Explain why being inductive is not sufficient by itself to characterize $\mathbb N$.}
+Let $\mathcal I$ consist of inductive subsets of $\R$. As $\N\in\mathcal I$, $\bigcap\mathcal I\subseteq\N$. For any $S\in\mathcal I$, $S\cap\N$ contains $0$ and is closed under successor, so theoretical induction gives $S\cap\N=\N$. Hence $\N$ is contained in every $S\in\mathcal I$, yielding the reverse inclusion. Thus $\N=\bigcap\mathcal I$. Mere inductiveness does not characterize $\N$ uniquely (e.g. $[0,\infty)$ is inductive); the intersection is the smallest such set.
+
+\question{b}{3}{Let $P$ be a formula on $\mathbb Z$. Suppose $P(0)$ holds and, for every integer $k$, both $P(k)\Rightarrow P(k+1)$ and $P(k)\Rightarrow P(k-1)$ hold. Can we conclude that $P$ holds throughout $\mathbb Z$? Justify your answer using ordinary induction and explain why the forward implication alone is insufficient.}
+Yes. Ordinary induction on $\N$ with $Q(n)=P(n)$, using the forward implication and $P(0)$, proves all $P(n)$ for $n\ge0$. Separately, $R(n)=P(-n)$ has $R(0)$ and $R(n)\Rightarrow R(n+1)$ by the backward implication. Hence $P(n)$ holds for every $n\le0$ as well. Forward closure alone is insufficient: $P(k):(k\ge0)$ satisfies the base and forward step but fails at $-1$.
+
+\question{c}{4}{Explain why strong induction can be reduced to ordinary induction even when the immediately preceding case does not suffice for the original inductive step. Reconstruct the auxiliary formula and justify the reduction.}
+With the strong hypotheses, define $Q(n)=\bigwedge_{k=0}^nP(k)$ (equivalently all $P(k)$ for $0\le k\le n$). Then $Q(0)=P(0)$. If $Q(n)$ holds, it contains all information required by the strong step, yielding $P(n+1)$. Hence $Q(n+1)=Q(n)\land P(n+1)$ holds. Ordinary induction on $Q$ proves every $Q(n)$, and $Q(n)$ implies $P(n)$.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4}
+\question{a}{3}{Let $A$ be a countably infinite set and $B\subseteq A$. Why is $B$ countable? Does the conclusion imply $|B|=\aleph_0$? Give examples to justify the distinction.}
+Inclusion gives $|B|\le|A|=\aleph_0$, so $B$ is countable. It may be finite, e.g. $A=\N$, $B=\{0\}$, or countably infinite, e.g. $B=2\N$ with bijection $n\mapsto2n$. Hence equality with $\aleph_0$ requires infinitude as well.
+
+\question{b}{4}{Let $\mathcal R$ be equinumerosity on a family of sets. Prove that $\mathcal R$ is an equivalence relation. If $X$ and $Y$ belong to the same equivalence class, show that replacing $X$ by $Y$ does not change the class.}
+The identity bijection witnesses reflexivity; if $f:X\to Y$ is bijective, its inverse witnesses symmetry; the composition of two bijections witnesses transitivity. If $X\sim Y$, then for any $Z$ in the family, $Z\sim X$ implies $Z\sim Y$ by transitivity, and $Z\sim Y$ implies $Z\sim X$ using symmetry and transitivity. Therefore $[X]_{\mathcal R}=[Y]_{\mathcal R}$.
+
+\question{c}{4}{Let $f:\mathbb N\to\mathbb Z$ be given by $f(n)=-n$. Determine $\operatorname{Ran}(f)$ and prove that it is equinumerous with $\mathbb N$. Deduce $|\mathbb Z|=\aleph_0$ using a union of two countable sets. Why is it incorrect to claim that $f$ itself is bijective onto $\mathbb Z$?}
+$\operatorname{Ran}(f)=\{z\in\Z:z\le0\}$. The corestriction of $f$ to that range is surjective by definition and injective since $-n=-m\Rightarrow n=m$. Thus the range is equinumerous with $\N$. As $\Z=\N\cup\operatorname{Ran}(f)$, the finite-union case of the countable-union theorem gives $|\Z|\le\aleph_0$. Inclusion $\N\subseteq\Z$ gives $\aleph_0\le|\Z|$, so equality follows. The original map does not hit positive integers, so it is not surjective onto $\Z$.
+
+\end{document}

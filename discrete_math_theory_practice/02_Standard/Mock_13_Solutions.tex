@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 13 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 13 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 13: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{When is a condition both necessary and sufficient? Express this property in the language of logic.}
+$P$ is necessary and sufficient for $Q$ precisely when both $Q\Rightarrow P$ and $P\Rightarrow Q$ hold, i.e. $P\Leftrightarrow Q$.
+
+\question{b}{3}{Let $P(x,y)$ have variables in $X,Y$. Determine which implication always holds between $(\forall x\in X)(\exists y\in Y)P(x,y)$ and $(\exists y\in Y)(\forall x\in X)P(x,y)$. Construct a counterexample on a finite universe to the other implication and explain why it works.}
+The existence of a single $y_0\in Y$ for which $P(x,y_0)$ holds for every $x$ supplies a witness for each $x$. Thus $\exists y\,\forall x\,P\Rightarrow\forall x\,\exists y\,P$. Conversely, take $X=Y=\{0,1\}$ and $P(x,y):(x=y)$. Every $x$ has its own witness $y=x$, but neither $y$ works for both $x$.
+
+\question{c}{4}{Let $P(y)=(\forall x\in X)R(x,y)$ for $y\in Y$. Express $\neg(\exists y\in Y)P(y)$ entirely in terms of $R$. Explain the relationship between the successive changes of quantifiers and De Morgan's laws.}
+\[
+\neg(\exists y\in Y)(\forall x\in X)R(x,y)
+\equiv(\forall y\in Y)(\exists x\in X)\neg R(x,y).
+\]
+Negating existence changes it to universal quantification of the negation; negating the inner universal changes it to existence of a failure. These are the quantifier analogues of negating a disjunction and a conjunction, respectively.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $x,y\in\mathbb Z$. If $x+y$ is odd, then $x$ and $y$ have different parity. Which kind of statement is this? Prove it by contraposition.}
+It is a universal implication over $\Z^2$. Its contrapositive says that if $x,y$ have the same parity, their sum is even. If $x=2a,y=2b$, the sum is $2(a+b)$; if $x=2a+1,y=2b+1$, it is $2(a+b+1)$. Both are even, proving the contrapositive.
+
+\question{b}{3}{Explain the pigeon-hole principle using the equivalence classes of congruence modulo a positive integer of your choice. Formulate a universal assertion about finite lists of integers which follows from your argument.}
+Modulo $3$, the integers are partitioned into the three classes $[0],[1],[2]$. For every list of at least four integers, the map from the positions to these classes cannot be injective. Thus two distinct positions carry integers congruent modulo $3$ (equivalently their difference is divisible by $3$).
+
+\question{c}{3}{Give a nonempty subset of $\mathbb Q$ having a lower bound but no least element. Explain which property of $\mathbb N$ excludes the analogous situation and why that matters for theoretical induction.}
+$S=\{q\in\Q:q>0\}$ has lower bound $0$, but $q/2\in S$ and $q/2<q$ for every $q\in S$. The well-ordering principle of $\N$ ensures that every nonempty subset has a least element, so a nonempty set of failures in theoretical induction has a least failure.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{Provide both formulations of induction and prove that each can be recovered from the other. Explain why the two versions have the same mathematical content despite referring to different kinds of objects.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+
+\textbf{Practical formulation.} Let $P(n)$ be a formula with universe $\N$. If $P(0)$ holds and $(\forall n\in\N)(P(n)\Rightarrow P(n+1))$ holds, then $(\forall n\in\N)P(n)$ holds.
+
+From theoretical induction, put $X_P=\{n\in\N:P(n)\}$. It is a subset of $\N$ by definition; $P(0)$ gives $0\in X_P$, and the step gives $n\in X_P\Rightarrow n+1\in X_P$. Hence $X_P=\N$, the universal conclusion. Conversely, for $X$ satisfying the theoretical hypotheses apply practical induction to $P(n):(n\in X)$; every $n\in\N$ belongs to $X$, and $X\subseteq\N$ gives equality.
+
+\question{b}{3}{Explain the difference between ordinary and strong induction through the existence part of prime factorization. Why does the proof naturally use smaller cases rather than only the immediately preceding one?}
+Ordinary induction derives $P(k+1)$ from $P(k)$, whereas strong induction allows every preceding case. For prime factorization start at $2$, which is prime. Assume every integer $2,\ldots,k$ is a product of primes. If $k+1$ is prime it is already such a product. Otherwise write $k+1=ab$ with $2\le a,b\le k$. The strong hypothesis gives prime products for both $a,b$, whose concatenation factors $k+1$. The relevant factors need not equal $k$, so the immediately preceding case alone is insufficient for this argument.
+
+\question{c}{4}{Let $A_1,\ldots,A_n$ be countable sets, $n\geq1$. Assuming the theorem for two factors, prove that $A_1\times\cdots\times A_n\times\mathbb Q$ is countable. Determine precisely when it is countably infinite and justify the distinction.}
+Let $P(n)$ assert that the product of \emph{any} $n$ countable sets is countable. The case $n=1$ is immediate. Suppose $P(n)$ holds for an arbitrary positive $n$. Given countable $A_1,\ldots,A_{n+1}$, the set $Y=A_1\times\cdots\times A_n$ is countable by the hypothesis. By the two-factor theorem $Y\times A_{n+1}$ is countable; concatenating tuples gives a bijection with $A_1\times\cdots\times A_{n+1}$. This proves $P(n+1)$. Induction starting at $1$ yields the result.
+Since $\Q$ is countable, the same result with $n+1$ factors applies. If some $A_i$ is empty the product is empty. Otherwise fix $a_i\in A_i$; the injection $q\mapsto(a_1,\ldots,a_n,q)$ gives lower bound $\aleph_0$. With the upper bound from countability, Schr\"oder--Bernstein proves equality.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4}
+\question{a}{3}{Define countably infinite sets. Give an example of such a set whose elements are themselves sets. Describe a construction producing an uncountable set from it and identify the theorem that guarantees the strict increase in cardinality.}
+$S$ is countably infinite if there is a bijection $\N\to S$. For example $S=\{\{n\}:n\in\N\}$, via $n\mapsto\{n\}$. Cantor's theorem gives $|S|<|\mathcal P(S)|$, so its power set is uncountable.
+
+\question{b}{4}{Which property of a partial order fails for comparison of arbitrary sets by injections? Explain why the Schröder--Bernstein theorem establishes that property for comparison of cardinals instead. Is that theorem sufficient by itself to establish total comparability?}
+Antisymmetry fails for sets: $\{0\}$ and $\{1\}$ admit injections both ways but are distinct. Schr\"oder--Bernstein converts mutual injections into a bijection, hence equality of cardinals, proving antisymmetry there. It does not supply an injection in either direction for arbitrary sets; the comparability theorem under Choice gives totality.
+
+\question{c}{4}{For a set $X$, compare the collection of all subsets of $X$ with the collection of all functions $X\to\{0,1\}$. Construct a bijection between them and explain which theorem compares their common cardinal with $|X|$.}
+For $S\subseteq X$ define $\chi_S(x)=1$ if $x\in S$ and $0$ otherwise. Its inverse sends a function $h:X\to\{0,1\}$ to $h^{-1}(\{1\})$. Both compositions are identities, so $\mathcal P(X)$ and the function set are equinumerous. Cantor's theorem gives $|X|<|\mathcal P(X)|$.
+
+\end{document}

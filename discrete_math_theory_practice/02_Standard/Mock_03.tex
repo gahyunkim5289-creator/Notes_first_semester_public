@@ -1,0 +1,147 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{report}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=21mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{1}\setcounter{tocdepth}{0} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdftitle={Discrete Mathematics I: Theory Practice Set 03},
+  pdfcreator={LaTeX}}
+
+\author{}
+\date{}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\newtheoremstyle{notesresult}{4pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{notesresult}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{strategy}{Strategy}
+\newtheorem*{example}{Example}
+\newtheorem*{exercise}{Exercise}
+
+\titleformat{\chapter}[hang]{\normalfont\Large\bfseries}{\thechapter.}{0.7em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt}{3pt}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{5pt plus 1pt}{2pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\setlist{nosep,topsep=3pt,leftmargin=*}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ran}{\operatorname{Ran}}
+
+\usepackage{needspace}
+\pagestyle{plain}
+\newcommand{\setheading}[2]{\noindent{\Large\bfseries Practice Set #1}\hfill{\small #2}\par\vspace{2pt}\noindent\rule{\linewidth}{0.4pt}\par}
+\newcommand{\problemheading}[1]{\par\addvspace{8pt}\needspace{3\baselineskip}\noindent\textbf{Exercise #1.}\par}
+\newenvironment{problemitems}{\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,labelsep=.5em,topsep=2pt,itemsep=4pt,parsep=0pt,partopsep=0pt]}{\end{enumerate}}
+\newcommand{\points}[1]{\hspace{.3em}\mbox{\footnotesize\textbf{(#1 points)}}}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\begin{document}
+\setheading{03}{Core theory}
+{\small Unofficial practice. Based on lectures through 18 December 2026 and related theory; countable includes finite and countably infinite sets. Assume Choice where needed.\par Throughout, $\mathbb N=\{0,1,2,\ldots\}$ and $\ulcorner n\urcorner=\{i\in\mathbb N:i<n\}$. Complements are relative to the given universe.\par}\vspace{2pt}
+Theoretical part.
+\textbf{Total: 40 points.}\par
+\problemheading{1}
+\begin{problemitems}
+\item Define necessary and sufficient conditions for formulas on a common universe. How is being both necessary and sufficient expressed by a logical connective? \points{2}
+\item Let $P(x):x>0$ and $Q(x):x^2>0$. Choose a universe on which $P$ is sufficient but not necessary for $Q$, and another on which it is both. Explain the change in terms of characteristic sets. \points{3}
+\item Let $P(x)=(\exists y\in Y)R(x,y)$. Negate $(\forall x\in X)P(x)$ using only $R$ and logical operations. Explain why replacing the two resulting quantifiers by quantifiers of the same kind would not in general preserve the meaning; give a counterexample to one such replacement. \points{4}
+\end{problemitems}
+\problemheading{2}
+\begin{problemitems}
+\item Let $x,y\in\mathbb Z$. If $x$ and $y$ have different parity, then $x-y$ is odd. Identify the hypothesis and thesis, and prove the implication by contradiction. \points{3}
+\item State the pigeon-hole principle in terms of a function between finite sets. Write its conclusion using quantifiers, and explain how this conclusion can be used to prove a universal assertion about all functions with the given domain and codomain sizes. \points{3}
+\item Compare $\mathbb N$, $\mathbb Z$ and $[0,\infty)$ under their usual orders. Identify a nonempty subset without a least element in each of the latter two sets and explain the relevance of this distinction to induction. \points{3}
+\end{problemitems}
+\problemheading{3}
+\begin{problemitems}
+\item Explain in what sense $\mathbb N$ is the smallest inductive subset of $\mathbb R$. Prove the characterization of $\mathbb N$ as an intersection, distinguishing the two inclusions in the proof. \points{4}
+\item Can a proper subset $S$ of $\mathbb N$ satisfy $(\forall n\in S)(n+1\in S)$? Construct two different examples and identify exactly what prevents either example from contradicting theoretical induction. \points{3}
+\item Formulate theoretical induction in terms of sets and derive its logical formulation. Conversely, if only the logical formulation were available, how could the set-theoretic result be recovered? \points{4}
+\end{problemitems}
+\problemheading{4}
+\begin{problemitems}
+\item What does $X\sim\ulcorner n\urcorner$ mean? If $X$ is finite, can two different natural numbers satisfy this condition? State the relevant result. \points{3}
+\item Let $X\sim Y$ and $Y\sim Z$. Prove transitivity of equinumerosity. Identify the property of composition that also gives transitivity of cardinal comparison, and explain the distinction between the two arguments. \points{4}
+\item A student tries to prove that $\mathbb Q$ is countable by defining $f:\mathbb Z\times\mathbb Z\to\mathbb Q$ by $f(a,b)=a/b$. Identify the defect and repair the function without changing its domain. Prove surjectivity and explain why it suffices to obtain $|\mathbb Q|=\aleph_0$ when combined with a suitable lower bound. \points{4}
+\end{problemitems}
+\end{document}

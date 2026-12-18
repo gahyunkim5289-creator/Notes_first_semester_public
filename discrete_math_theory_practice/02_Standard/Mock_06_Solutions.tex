@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 06 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 06 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 06: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What is an open formula? When does a formula become a statement after substitution? Give an example.}
+An open formula has free variables ranging over specified universes. Substituting values from those universes for every free variable produces a statement. For $P(x,y):(x+y=3)$ on $\Z^2$, $P(1,2)$ is a true statement, while $P(1,y)$ is still open.
+
+\question{b}{3}{For a formula $P(x,y)$ with variables in $X,Y$, decide when the order of quantification can always be reversed: two universal quantifiers, two existential quantifiers, or one of each. Justify the distinction, using a counterexample for the mixed case.}
+Two like quantifiers commute:
+\[
+(\forall x)(\forall y)P(x,y)\iff(\forall y)(\forall x)P(x,y),\quad
+(\exists x)(\exists y)P(x,y)\iff(\exists y)(\exists x)P(x,y).
+\]
+Both sides respectively mean that all pairs, or at least one pair, in $X\times Y$ satisfy $P$. For mixed quantifiers, $(\exists y)(\forall x)P$ implies $(\forall x)(\exists y)P$ but not conversely. On $X=Y=\{0,1\}$ with $P(x,y):(x=y)$, the latter holds and the former fails.
+
+\question{c}{4}{Let $P,Q$ be formulas on a common universe. Establish the equality of characteristic sets associated with $\neg(P\lor Q)$. Can equality of characteristic sets be used in the reverse direction to establish equivalence of formulas on that universe? Explain.}
+For $x\in U$, $x\in X_{\neg(P\lor Q)}\iff\neg(P(x)\lor Q(x))\iff\neg P(x)\land\neg Q(x)$ by De Morgan's law. Hence $X_{\neg(P\lor Q)}=X_{\neg P\land\neg Q}=X_P^c\cap X_Q^c$. Conversely if $X_R=X_S$, for every $x\in U$, $R(x)\iff x\in X_R\iff x\in X_S\iff S(x)$, so $R,S$ are pointwise equivalent on $U$. This does not claim equivalence under unrelated interpretations.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $H(x),P(x)$ be formulas on $U$. Express the precise condition for a counterexample to $(\forall x\in U)(H(x)\Rightarrow P(x))$. Compare what a proof by contradiction and a proof by contraposition must establish.}
+A counterexample has $x\in U$, $H(x)$ true and $P(x)$ false. The negation of the universal implication is $(\exists x\in U)(H(x)\land\neg P(x))$. Contradiction assumes this existence and derives an impossibility. Contraposition instead proves $(\forall x\in U)(\neg P(x)\Rightarrow\neg H(x))$, logically equivalent to the original.
+
+\question{b}{3}{Let $|A|=n+1$ and $|B|=n$ with $n\geq1$. Determine which of injectivity and surjectivity are possible for functions in each direction. Explain how the pigeon-hole principle constrains the impossible cases.}
+No injection $A\to B$ exists by pigeonhole; a surjection does exist (map $n$ elements bijectively onto $B$ and the remaining element to any member). An injection $B\to A$ exists (identify canonical finite sets and include); no surjection $B\to A$ exists, since one distinct preimage of each of the $n+1$ targets would require at least $n+1$ domain elements. In neither direction can a bijection exist.
+
+\question{c}{3}{Prove that no function from a canonical finite set $\ulcorner n\urcorner$ to $\mathbb N$ can be surjective. Construct an element outside its range and explain how the conclusion proves that $\mathbb N$ is infinite.}
+Let $f:\fin n\to\N$. If $n=0$, $0$ is outside its range. Otherwise take $a=1+\sum_{i=0}^{n-1}f(i)$, which is strictly larger than each $f(i)$ since all terms are nonnegative. Thus $a\notin f[\fin n]$. No canonical finite set admits a surjection, and therefore no bijection, onto $\N$. Hence $\N$ is infinite.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{Assume the logical formulation of induction and derive the theoretical formulation. Formulate each precisely. Explain why the conclusion of the logical formulation, applied to your chosen formula, is an equality of sets.}
+\textbf{Practical formulation.} Let $P(n)$ be a formula with universe $\N$. If $P(0)$ holds and $(\forall n\in\N)(P(n)\Rightarrow P(n+1))$ holds, then $(\forall n\in\N)P(n)$ holds.
+
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+Assume the practical formulation. For $X$ satisfying the theoretical hypotheses, take $P(n):(n\in X)$ with universe $\N$. The base and step follow from $0\in X$ and successor closure. Practical induction yields $(\forall n\in\N)(n\in X)$, i.e. $\N\subseteq X$. Combine with $X\subseteq\N$ to get equality.
+
+\question{b}{3}{Construct a formula on $\mathbb Z$ true at $0$ and satisfying $P(n)\Rightarrow P(n+1)$ for every integer $n$, but not true everywhere on $\mathbb Z$. Identify the largest domain guaranteed by ordinary induction and explain how a different starting point changes that guarantee.}
+Let $P(n):(n\ge0)$ on $\Z$. It holds at $0$ and $P(n)\Rightarrow P(n+1)$ for every integer $n$, but fails at $-1$. Ordinary induction guarantees truth precisely on the forward tail $n\ge0$ (nothing about negative integers in general). Beginning at $a$ with $P(a)$ and the corresponding step guarantees all $n\ge a$, by applying ordinary induction to $Q(k)=P(a+k)$.
+
+\question{c}{4}{Let $A$ be a countably infinite set. Assuming the two-factor countability theorem, prove by induction that for each positive integer $n$ the set of sequences of length $n$ with entries in $A$ is countably infinite. Make the inductive statement precise and justify the lower bound.}
+Let $P(n)$ mean $|A^n|=\aleph_0$ for positive $n$. For $n=1$, $A^1\sim A$. Assuming $|A^n|=\aleph_0$, the natural grouping bijection $A^{n+1}\sim A^n\times A$ and two-factor theorem give $|A^{n+1}|\le\aleph_0$. Fix $a_0\in A$; sending $a$ to $(a,a_0,\ldots,a_0)$ is an injection $A\to A^{n+1}$, so $\aleph_0\le|A^{n+1}|$. Antisymmetry gives equality and induction concludes.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4}
+\question{a}{3}{For $n\in\mathbb N$, recall the definition of $\ulcorner n\urcorner$. When do $\ulcorner m\urcorner$ and $\ulcorner n\urcorner$ represent the same cardinal?}
+$\fin n=\{i\in\N:i<n\}$ (in particular $\fin 0=\varnothing$). The canonical finite-set theorem states $\fin m\sim\fin n$ iff $m=n$.
+
+\question{b}{4}{Let $f:\ulcorner m+1\urcorner\to\ulcorner n\urcorner$ be a bijection. Construct a bijection $\ulcorner m\urcorner\to\ulcorner n-1\urcorner$ without assuming $f(m)=n-1$. Identify the theorem whose inductive step this construction completes.}
+The nonempty domain implies $n\ge1$. Let $a=f^{-1}(n-1)$. Define a permutation $g$ of $\fin{m+1}$ interchanging $a,m$ and fixing all other elements (identity if $a=m$). Then $h=f\circ g$ is bijective and $h(m)=n-1$. Restrict $h$ to $\fin m$: its images avoid $n-1$ and it is injective. Each $y\in\fin{n-1}$ has a preimage under $h$, which cannot be $m$, so the restriction is surjective as well. This is the inductive step of the canonical finite-set theorem: by induction $m=n-1$, so $m+1=n$.
+
+\question{c}{4}{Let $A\sim A'$ and $B\sim B'$. Prove $A\preceq B$ if and only if $A'\preceq B'$, where $\preceq$ denotes comparison by injections. Explain why the equivalence is required in order to define a relation on cardinals.}
+Choose bijections $\theta:A\to A'$ and $\varphi:B\to B'$. If $f:A\to B$ is injective, $\varphi\circ f\circ\theta^{-1}:A'\to B'$ is injective. Conversely any injection $h:A'\to B'$ yields $\varphi^{-1}\circ h\circ\theta:A\to B$. Thus $A\preceq B\iff A'\preceq B'$. Replacing representatives by equinumerous sets does not change the comparison, making the relation on cardinals well-defined.
+
+\end{document}

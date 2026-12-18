@@ -1,0 +1,147 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{report}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=21mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{1}\setcounter{tocdepth}{0} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdftitle={Discrete Mathematics I: Theory Practice Set 09},
+  pdfcreator={LaTeX}}
+
+\author{}
+\date{}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\newtheoremstyle{notesresult}{4pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{notesresult}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{strategy}{Strategy}
+\newtheorem*{example}{Example}
+\newtheorem*{exercise}{Exercise}
+
+\titleformat{\chapter}[hang]{\normalfont\Large\bfseries}{\thechapter.}{0.7em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt}{3pt}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{5pt plus 1pt}{2pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\setlist{nosep,topsep=3pt,leftmargin=*}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ran}{\operatorname{Ran}}
+
+\usepackage{needspace}
+\pagestyle{plain}
+\newcommand{\setheading}[2]{\noindent{\Large\bfseries Practice Set #1}\hfill{\small #2}\par\vspace{2pt}\noindent\rule{\linewidth}{0.4pt}\par}
+\newcommand{\problemheading}[1]{\par\addvspace{8pt}\needspace{3\baselineskip}\noindent\textbf{Exercise #1.}\par}
+\newenvironment{problemitems}{\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,labelsep=.5em,topsep=2pt,itemsep=4pt,parsep=0pt,partopsep=0pt]}{\end{enumerate}}
+\newcommand{\points}[1]{\hspace{.3em}\mbox{\footnotesize\textbf{(#1 points)}}}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\begin{document}
+\setheading{09}{Core theory}
+{\small Unofficial practice. Based on lectures through 18 December 2026 and related theory; countable includes finite and countably infinite sets. Assume Choice where needed.\par Throughout, $\mathbb N=\{0,1,2,\ldots\}$ and $\ulcorner n\urcorner=\{i\in\mathbb N:i<n\}$. Complements are relative to the given universe.\par}\vspace{2pt}
+Theoretical part.
+\textbf{Total: 40 points.}\par
+\problemheading{1}
+\begin{problemitems}
+\item What does it mean for a variable to be bound? Give an example of a formula in which one variable is bound and another is open. \points{2}
+\item Let $P(x)$ be a formula on $U$ and $A\subseteq U$. Translate the assertion that $P$ holds throughout $A$ and its negation into set language. Explain how failure of an inclusion provides a witness for an existential statement. \points{3}
+\item Prove $\neg(P\land Q)\equiv\neg P\lor\neg Q$ without truth tables. Explain why this result provides a proof of a set identity rather than merely an analogy between symbols. \points{4}
+\end{problemitems}
+\problemheading{2}
+\begin{problemitems}
+\item Let $x,y\in\mathbb Z$. If $xy$ is odd, then both integers are odd. Prove the statement using a logically equivalent formulation. Identify that formulation and decide whether the converse also holds. \points{3}
+\item Choose two distinct set-builder descriptions of the same subset of a given universe. Explain how proving the equality of the sets amounts to proving a biconditional. Justify your example. \points{3}
+\item Distinguish a lower bound from a least element. Explain why a lower bound for the set of counterexamples to an inductive assertion cannot by itself replace its least element in the proof. \points{3}
+\end{problemitems}
+\problemheading{3}
+\begin{problemitems}
+\item Use the theoretical formulation of induction to prove that the intersection of all inductive subsets of $\mathbb R$ equals $\mathbb N$. Explain why being inductive is not sufficient by itself to characterize $\mathbb N$. \points{4}
+\item Let $P$ be a formula on $\mathbb Z$. Suppose $P(0)$ holds and, for every integer $k$, both $P(k)\Rightarrow P(k+1)$ and $P(k)\Rightarrow P(k-1)$ hold. Can we conclude that $P$ holds throughout $\mathbb Z$? Justify your answer using ordinary induction and explain why the forward implication alone is insufficient. \points{3}
+\item Explain why strong induction can be reduced to ordinary induction even when the immediately preceding case does not suffice for the original inductive step. Reconstruct the auxiliary formula and justify the reduction. \points{4}
+\end{problemitems}
+\problemheading{4}
+\begin{problemitems}
+\item Let $A$ be a countably infinite set and $B\subseteq A$. Why is $B$ countable? Does the conclusion imply $|B|=\aleph_0$? Give examples to justify the distinction. \points{3}
+\item Let $\mathcal R$ be equinumerosity on a family of sets. Prove that $\mathcal R$ is an equivalence relation. If $X$ and $Y$ belong to the same equivalence class, show that replacing $X$ by $Y$ does not change the class. \points{4}
+\item Let $f:\mathbb N\to\mathbb Z$ be given by $f(n)=-n$. Determine $\operatorname{Ran}(f)$ and prove that it is equinumerous with $\mathbb N$. Deduce $|\mathbb Z|=\aleph_0$ using a union of two countable sets. Why is it incorrect to claim that $f$ itself is bijective onto $\mathbb Z$? \points{4}
+\end{problemitems}
+\end{document}

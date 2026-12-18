@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 03 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 03 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 03: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{Define necessary and sufficient conditions for formulas on a common universe. How is being both necessary and sufficient expressed by a logical connective?}
+$P$ is sufficient for $Q$ on $U$ if $(\forall x\in U)(P(x)\Rightarrow Q(x))$; it is necessary if $(\forall x\in U)(Q(x)\Rightarrow P(x))$. Both hold exactly when $(\forall x\in U)(P(x)\Leftrightarrow Q(x))$, equivalently $X_P=X_Q$.
+
+\question{b}{3}{Let $P(x):x>0$ and $Q(x):x^2>0$. Choose a universe on which $P$ is sufficient but not necessary for $Q$, and another on which it is both. Explain the change in terms of characteristic sets.}
+On $\R$, $X_P=(0,\infty)$ and $X_Q=\R\setminus\{0\}$, so $X_P\subsetneq X_Q$: $x=-1$ shows necessity fails. On $[0,\infty)$ both characteristic sets are $(0,\infty)$, so $P$ is both necessary and sufficient for $Q$ there.
+
+\question{c}{4}{Let $P(x)=(\exists y\in Y)R(x,y)$. Negate $(\forall x\in X)P(x)$ using only $R$ and logical operations. Explain why replacing the two resulting quantifiers by quantifiers of the same kind would not in general preserve the meaning; give a counterexample to one such replacement.}
+Successive quantifier negations give
+\[
+\neg(\forall x\in X)(\exists y\in Y)R(x,y)
+\equiv(\exists x\in X)(\forall y\in Y)\neg R(x,y).
+\]
+The order of variables is unchanged and each crossed quantifier switches. Take $X=Y=\{0,1\}$ and $R(x,y):(x=y)$. The resulting mixed statement is false since each $x$ has $y=x$ with $R$ true. Replacing it by $(\exists x)(\exists y)\neg R(x,y)$ makes it true (take $x=0,y=1$); hence such replacement is invalid.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $x,y\in\mathbb Z$. If $x$ and $y$ have different parity, then $x-y$ is odd. Identify the hypothesis and thesis, and prove the implication by contradiction.}
+The hypothesis is that $x,y$ have different parity and the thesis is that $x-y$ is odd. Suppose the hypothesis holds but $x-y$ is even. If $x=2a$ and $y=2b+1$, then $x-y=2(a-b-1)+1$ is odd; if $x=2a+1$ and $y=2b$, then $x-y=2(a-b)+1$ is odd. Both contradict evenness. Hence the implication holds.
+
+\question{b}{3}{State the pigeon-hole principle in terms of a function between finite sets. Write its conclusion using quantifiers, and explain how this conclusion can be used to prove a universal assertion about all functions with the given domain and codomain sizes.}
+For finite $A,B$ with $|A|>|B|$, the pigeonhole principle states that every $f:A\to B$ satisfies $(\exists a,a'\in A)(a\ne a'\land f(a)=f(a'))$. This existential statement is true for every such $f$, so the outer universal claim is that no function from $A$ to $B$ is injective. The principle supplies existence of a collision without locating it.
+
+\question{c}{3}{Compare $\mathbb N$, $\mathbb Z$ and $[0,\infty)$ under their usual orders. Identify a nonempty subset without a least element in each of the latter two sets and explain the relevance of this distinction to induction.}
+All three sets are totally ordered by the usual order. $\N$ is well-ordered. In $\Z$, the subset $\Z$ has no least element since $z-1<z$ for every $z$. In $[0,\infty)$, the subset $(0,1)$ has no least element. Well-ordering supplies a least omitted natural number in theoretical induction, and the predecessor property then supplies its smaller predecessor. The existence of a least element of the ambient set alone is not enough.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{Explain in what sense $\mathbb N$ is the smallest inductive subset of $\mathbb R$. Prove the characterization of $\mathbb N$ as an intersection, distinguishing the two inclusions in the proof.}
+A subset $S\subseteq\R$ is inductive if $0\in S$ and $s\in S\Rightarrow s+1\in S$. Let $\mathcal I$ be the family of all inductive subsets and $I=\bigcap_{S\in\mathcal I}S$. Since $\N$ itself is inductive, $I\subseteq\N$. Conversely, for each $S\in\mathcal I$, $S\cap\N$ is an inductive subset of $\N$ (it contains $0$ and is closed under successor). Theoretical induction gives $S\cap\N=\N$, hence $\N\subseteq S$. As $S$ was arbitrary, $\N\subseteq I$. Thus $I=\N$, and $\N$ is contained in every inductive subset of $\R$.
+
+\question{b}{3}{Can a proper subset $S$ of $\mathbb N$ satisfy $(\forall n\in S)(n+1\in S)$? Construct two different examples and identify exactly what prevents either example from contradicting theoretical induction.}
+Yes. $S_1=\{n\in\N:n\ge1\}$ and $S_2=\{n\in\N:n\ge2\}$ are distinct proper subsets, both closed under successor. Neither contains $0$, so neither satisfies the base-element hypothesis of theoretical induction.
+
+\question{c}{4}{Formulate theoretical induction in terms of sets and derive its logical formulation. Conversely, if only the logical formulation were available, how could the set-theoretic result be recovered?}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+\textbf{Practical formulation.} Let $P(n)$ be a formula with universe $\N$. If $P(0)$ holds and $(\forall n\in\N)(P(n)\Rightarrow P(n+1))$ holds, then $(\forall n\in\N)P(n)$ holds.
+If the practical hypotheses hold, $X_P=\{n\in\N:P(n)\}$ contains $0$, is a subset of $\N$, and $n\in X_P\Rightarrow P(n)\Rightarrow P(n+1)\Rightarrow n+1\in X_P$. Theoretical induction gives $X_P=\N$, so all $P(n)$ hold. Conversely, for any $X$ satisfying the theoretical hypotheses, define $P(n):(n\in X)$ on $\N$. The hypotheses give $P(0)$ and the inductive implication. Practical induction gives $\N\subseteq X$; together with $X\subseteq\N$ this yields $X=\N$.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4}
+\question{a}{3}{What does $X\sim\ulcorner n\urcorner$ mean? If $X$ is finite, can two different natural numbers satisfy this condition? State the relevant result.}
+$X\sim\fin{n}$ means there is a bijection $X\to\{i\in\N:i<n\}$. If $X\sim\fin{n}$ and $X\sim\fin{m}$, compose a bijection from $\fin{n}$ to $X$ with one from $X$ to $\fin{m}$; the canonical finite-set theorem $\fin{n}\sim\fin{m}\iff n=m$ gives uniqueness.
+
+\question{b}{4}{Let $X\sim Y$ and $Y\sim Z$. Prove transitivity of equinumerosity. Identify the property of composition that also gives transitivity of cardinal comparison, and explain the distinction between the two arguments.}
+Choose bijections $f:X\to Y$, $g:Y\to Z$. Their composition $g\circ f$ is injective (cancel $g$, then $f$) and surjective (choose a preimage under $g$ and then under $f$), so $X\sim Z$. For comparison $|X|\le|Y|\le|Z|$, compose the injections; injectivity alone suffices, and no surjectivity is required.
+
+\question{c}{4}{A student tries to prove that $\mathbb Q$ is countable by defining $f:\mathbb Z\times\mathbb Z\to\mathbb Q$ by $f(a,b)=a/b$. Identify the defect and repair the function without changing its domain. Prove surjectivity and explain why it suffices to obtain $|\mathbb Q|=\aleph_0$ when combined with a suitable lower bound.}
+The expression $a/b$ is undefined for $b=0$, so it is not a function on the proposed domain. Define instead
+\[
+f(a,b)=\begin{cases}a/b&b\ne0,\\0&b=0.\end{cases}
+\]
+Every rational $q$ is $a/b$ for some $a,b\in\Z$, $b\ne0$, so $f$ is surjective. Since $\Z$ is countable, its square is countable by the finite-product theorem. The surjection criterion gives $|\Q|\le|\Z\times\Z|\le\aleph_0$. Inclusion $\N\subseteq\Q$ gives the reverse inequality; thus $|\Q|=\aleph_0$.
+\key{Defined on the entire domain; only surjectivity is needed, not injectivity.}
+
+\end{document}

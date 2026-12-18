@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol,tikz}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}\newcommand{\Q}{\mathbb Q}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT \hfill December 18, 2026\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student and instructor notes}
+
+\begin{center}\Large\bfseries Tutorial 11 -- Solutions\\[4pt]\normalsize Pigeonhole Principle and Countable Sets\end{center}
+
+
+\smallskip
+Throughout, $\N=\{0,1,2,\ldots\}$, countable means finite or countably infinite, and $\mathfrak c=|\R|$. Classroom proof methods are preserved; minor notation and omitted justification have been repaired.
+
+\textit{Notation for Exercise 1.} Here $N_n=\{0,\ldots,n\}$ has $n+1$ elements; the theory notes use $\ulcorner n\urcorner=\{0,\ldots,n-1\}$ (and $\ulcorner0\urcorner=\E$). Thus $N_n=\ulcorner n+1\urcorner$.
+
+\medskip\textbf{Classroom exercises}
+\begin{enumerate}
+\item Put $N_r=\{0,1,\ldots,r\}$. Let $P(r)$ mean that, for every $n>r$, every function $f:N_n\to N_r$ fails to be injective.
+
+\textbf{Base case ($r=0$).} If $n>0$, then $0,1\in N_n$, and $f(0)=f(1)=0$ because $N_0=\{0\}$. Thus $f$ is not injective.
+
+\textbf{Inductive step.} Assume $P(k)$ for some $k\geq0$. Let $n>k+1$ and $f:N_n\to N_{k+1}$. Consider the fibre $F=f^{-1}(\{k+1\})$.
+
+\textit{Case 1: $F=\E$.} The range of $f$ is contained in $N_k$. Define $\bar f:N_n\to N_k$ by $\bar f(y)=f(y)$. Since $n>k$, the induction hypothesis implies that $\bar f$ is not injective; hence neither is $f$. Merely noting that $f$ is not surjective does not suffice.
+
+\textit{Case 2: $|F|\geq2$.} Two distinct elements of $N_n$ have image $k+1$. Thus $f$ is not injective.
+
+\textit{Case 3: $F=\{x\}$.} Remove $x$ and its image $k+1$. Define
+\[
+\bar f:N_n\setminus\{x\}\to N_k,\qquad \bar f(y)=f(y).
+\]
+Identify $N_n\setminus\{x\}$ with $N_{n-1}$ by the bijection
+\[
+g:N_{n-1}\to N_n\setminus\{x\},\qquad
+g(y)=\begin{cases}y,&0\leq y<x,\\y+1,&x\leq y\leq n-1.\end{cases}
+\]
+Its branches have disjoint ranges $\{0,\ldots,x-1\}$ and $\{x+1,\ldots,n\}$, allowing empty ranges. Each branch is injective and together they cover the target set.
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=.75cm,>=stealth,every node/.style={font=\small}]
+\node[anchor=east] at (0,1.2) {$N_n\setminus\{x\}$};
+\node[anchor=east] at (0,0) {$N_{n-1}$};
+\foreach \pos/\topval/\botval in {1/0/0,2/{\cdots}/{\cdots},3/{x-1}/{x-1},4/{x+1}/x,5/{\cdots}/{\cdots},6/n/{n-1}} {
+\node (t\pos) at (\pos,1.2) {$\topval$};
+\node (b\pos) at (\pos,0) {$\botval$};
+}
+\foreach \pos in {1,3,4,6} \draw[->] (b\pos) -- (t\pos);
+\node[anchor=west] at (6.6,.6) {$g$};
+\end{tikzpicture}
+
+{\footnotesize Reconstructed correspondence (interior $x$ shown): skip the removed element $x$. Reverse the arrows to obtain $g^{-1}$, the compression in the student sketch.}
+\end{center}
+Now
+\[
+N_{n-1}\xrightarrow{\ g\ }N_n\setminus\{x\}\xrightarrow{\ \bar f\ }N_k.
+\]
+As $n-1>k$, $\bar f\circ g$ is not injective by $P(k)$. Since $g$ is injective, $\bar f$ is not injective. Thus $f$ is not injective.
+
+All cases give $P(k+1)$, completing the induction.\hfill $\square$
+
+\textit{Consequence.} If a finite set has bijections to two different initial segments of $\N$, their composition (inverting one of them) gives a bijection from the larger segment to the smaller one, a contradiction. Hence finite cardinality is unique, with the empty set handled separately.
+
+\newpage
+\item
+\begin{enumerate}
+\item Define $f:(1,\infty)\to\R$ and $g:\R\to(1,\infty)$ by
+\[
+f(x)=\ln(x-1),\qquad g(y)=e^y+1.
+\]
+We have $f(g(y))=y$ for $y\in\R$ and $g(f(x))=x$ for $x>1$. Thus $g=f^{-1}$ and $f$ is bijective.\hfill $\square$
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.65cm,>=stealth,every node/.style={font=\small}]
+\draw[->] (-.15,0)--(5.5,0) node[right] {$x$};
+\draw[->] (0,-2.6)--(0,1.85) node[above] {$y$};
+\draw[dashed] (1,-2.6)--(1,1.65);
+\draw[thick,domain=1.083:5.25,samples=75] plot (\x,{ln(\x-1)});
+\fill (2,0) circle (1.4pt);
+\node[below left] at (1,0) {$1$};
+\node[below right] at (2,0) {$2$};
+\node[above] at (3.4,1.5) {$\ln(x-1)$};
+\end{tikzpicture}
+\hspace{10mm}
+\begin{tikzpicture}[x=.88cm,y=.53cm,>=stealth,every node/.style={font=\small}]
+\draw[->] (-2.5,0)--(1.8,0) node[right] {$x$};
+\draw[->] (0,-.2)--(0,5.9) node[above] {$y$};
+\draw[dashed] (-2.55,1)--(1.8,1);
+\draw[thick,domain=-2.5:1.55,samples=70] plot (\x,{exp(\x)+1});
+\fill (0,2) circle (1.4pt);
+\node[below left] at (0,1) {$1$};
+\node[above left] at (0,2) {$2$};
+\node[anchor=east] at (-.15,4.4) {$e^x+1$};
+\end{tikzpicture}
+
+{\footnotesize Reconstructed from student notes p.~5. The dashed lines are the asymptotes $x=1$ and $y=1$; the two functions are inverses.}
+\end{center}
+\item For every $a\in\R$, define $f_a:(a,\infty)\to\R$ by $f_a(x)=\ln(x-a)$. Its inverse is $f_a^{-1}(y)=e^y+a$. Both maps have the indicated domains and codomains, and their compositions are identities.\hfill $\square$
+\item \textit{Shifting trick.} Let $S=\{1,1/2,1/3,\ldots\}\subseteq(0,1]$. Define
+\[
+h:(0,1]\to(0,1),\qquad h(x)=
+\begin{cases}
+\dfrac{1}{n+1},&x=\dfrac1n,\ n\geq1,\\[4pt]
+x,&x\notin S.
+\end{cases}
+\]
+The shift $1\mapsto\frac12\mapsto\frac13\mapsto\cdots$ bijectively maps $S$ to $S\setminus\{1\}$. On the complement of $S$, the identity is a bijection onto the complement of $S\setminus\{1\}$ in $(0,1)$. Therefore $h$ is bijective.
+\[
+\begin{array}{c|ccccc}
+x\in S & 1 & \frac12 & \frac13 & \frac14 & \cdots \\[2pt]
+&\downarrow&\downarrow&\downarrow&\downarrow&\\[2pt]
+h(x)\in S\setminus\{1\}&\frac12&\frac13&\frac14&\frac15&\cdots
+\end{array}
+\]
+{\small This is the classroom shifting trick: only the selected sequence moves; every other point is fixed.}
+
+The reflection $x\mapsto 1-x$ maps $[0,1)$ bijectively onto $(0,1]$, so composing with $h$ gives the half-open interval result.
+
+For the fully closed interval, include both endpoints in the chain:
+\[
+H:[0,1]\to(0,1),\qquad H(x)=
+\begin{cases}
+\tfrac12,&x=0,\\[2pt]
+\dfrac{1}{n+2},&x=\dfrac1n,\ n\geq1,\\[4pt]
+x,&x\notin S\cup\{0\}.
+\end{cases}
+\]
+The chain $0,1,\frac12,\frac13,\ldots$ is mapped bijectively to $\frac12,\frac13,\frac14,\ldots$; all other points stay fixed. Thus $H$ is bijective.\footnote{The instructor's shift acts on $(0,1]$; student notes write $[0,1]$ but do not give a value at $0$. The additional formula handles that endpoint explicitly.}\hfill $\square$
+\newpage
+\item The linear map $x\mapsto\pi(x-\tfrac12)$ bijects $(0,1)$ with $(-\pi/2,\pi/2)$, on which $\tan$ is bijective to $\R$. Therefore
+\[
+t:(0,1)\to\R,\qquad t(x)=\tan\!\left(\pi\left(x-\tfrac12\right)\right)
+\]
+is bijective, with $t^{-1}(y)=\tfrac12+\frac{\arctan y}{\pi}$.\footnote{Student notes p.~7 appear to use $1/\pi$ rather than $\pi$ as the scaling factor; the graph supports the corrected formula.} 
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.43cm,>=stealth,every node/.style={font=\small}]
+\draw[->] (-1.9,0)--(1.9,0) node[right] {$x$};
+\draw[->] (0,-3.3)--(0,3.8) node[above] {$y$};
+\draw[dashed] (-1.5708,-3.3)--(-1.5708,3.3);
+\draw[dashed] (1.5708,-3.3)--(1.5708,3.3);
+\draw[thick,domain=-1.263:1.263,samples=85] plot (\x,{tan(\x r)});
+\node[below right] at (-1.5708,0) {$-\frac\pi2$};
+\node[below left] at (1.5708,0) {$\frac\pi2$};
+\node[anchor=west] at (.1,2.85) {$\tan x$};
+\end{tikzpicture}
+\hspace{9mm}
+\begin{tikzpicture}[x=3.45cm,y=.43cm,>=stealth,every node/.style={font=\small}]
+\draw[->] (-.12,0)--(1.17,0) node[right] {$x$};
+\draw[->] (0,3.3)--(0,3.8) node[above] {$y$};
+\draw[dashed] (0,-3.3)--(0,3.3);
+\draw[dashed] (1,-3.3)--(1,3.3);
+\draw[thick,domain=.098:0.902,samples=85] plot (\x,{tan(180*(\x-.5))});
+\fill (.5,0) circle (1.3pt);
+\node[below right] at (0,0) {$0$};
+\node[below] at (.5,0) {$\frac12$};
+\node[below left] at (1,0) {$1$};
+\node[anchor=east] at (.74,2.65) {$t(x)$};
+\end{tikzpicture}
+
+{\footnotesize Reconstructed from student notes p.~7: compress $(-\pi/2,\pi/2)$ to $(0,1)$, retaining the full range $\R$.}
+\end{center}
+\begin{center}
+\begin{tikzpicture}[scale=.84,>=stealth,every node/.style={font=\small}]
+\draw[->] (-1.22,0)--(1.42,0) node[right] {$x$};
+\draw[->] (0,-1.15)--(0,1.22) node[above] {$y$};
+\draw (0,0) circle (1);
+\coordinate (P) at (53:1);
+\draw[thick] (0,0)--(P);
+\draw[dashed] (P)--({cos(53)},0) node[below] {$s$};
+\draw[dashed] (P)--(0,{sin(53)}) node[left] {$t$};
+\draw (.28,0) arc(0:53:.28);
+\node at (.44,.19) {$\theta$};
+\node[above right] at (P) {$(s,t)$};
+\node[anchor=west] at (2,0.5) {$s^2+t^2=1$};
+\node[anchor=west] at (2,-0.05) {$\tan\theta=t/s$ \quad ($s\ne0$)};
+\end{tikzpicture}
+
+{\footnotesize Unit-circle reminder from the same sketch.}
+\end{center}
+Combining (c) and (d), the three intervals $(0,1]$, $[0,1)$ and $[0,1]$ also have cardinality $\mathfrak c$.\hfill $\square$
+\end{enumerate}
+
+\item Let $T$ be an infinite subset of a countably infinite set $X$. Choose a bijection $b:X\to\N$. Then $b[T]\subseteq\N$ is infinite and $b|_T$ is a bijection onto $b[T]$. It suffices to treat the case $T\subseteq\N$.
+
+Recall the well-ordering principle: every \emph{nonempty} subset of $\N$ has a least element. Put
+\[
+t_1=\min T,\qquad t_{j+1}=\min\bigl(T\setminus\{t_1,\ldots,t_j\}\bigr).
+\]
+Each minimum exists since deleting finitely many elements from an infinite set leaves a nonempty set. This produces $t_1<t_2<t_3<\cdots$.
+
+Define $f:\N\to T$ by $f(n)=t_{n+1}$. Strict increase gives injectivity. If some $t\in T$ were never selected, then $t_j<t$ for every $j$ by the choice of the least remaining element. This would give infinitely many distinct natural numbers below $t$, an impossibility. Hence $f$ is surjective, and $T$ is countably infinite.\hfill $\square$
+
+\item The set $S$ is contained in $\N$, since sums of integer squares are nonnegative. It contains $\{1+b^2:b\in\N\}$ (take $a=1$), which is infinite because $b\mapsto1+b^2$ is strictly increasing on $\N$. Thus $S$ is an infinite subset of $\N$ and is countably infinite by Exercise 3.\hfill $\square$
+
+\item \textbf{($\Rightarrow$)} If $A$ is countably infinite, it admits a bijection to $\N$, hence an injection. If $A$ is finite, a bijection to a finite initial segment of $\N$ gives an injection into $\N$ (also for $A=\E$).
+
+\textbf{($\Leftarrow$)} Suppose $f:A\to\N$ is injective. The map
+\[
+\bar f:A\to\operatorname{ran}(f),\qquad \bar f(x)=f(x)
+\]
+is a bijection, since it is injective and onto its range. As $\operatorname{ran}(f)\subseteq\N$, the range is either finite or, by Exercise 3, countably infinite. Hence the same is true of $A$.\hfill $\square$
+
+\item Split $\N$ into $\N_{\mathrm{even}}=\{0,2,4,\ldots\}$ and $\N_{\mathrm{odd}}=\{1,3,5,\ldots\}$. The nonnegative integers correspond to the even naturals, and the negative integers to the odd naturals. Define
+\[
+f:\Z\to\N,\qquad f(x)=\begin{cases}2x,&x\geq0,\\-2x-1,&x<0.\end{cases}
+\]
+Its inverse sends even $n$ to $n/2$ and odd $n$ to $-(n+1)/2$. Therefore $f$ is bijective and $\Z$ is countably infinite.\hfill $\square$
+
+\item \textit{Recall.} The union of finitely many finite sets is finite (Tutorial 10; also R1).
+
+For each $i\geq1$, fix an injection $f_i:A_i\to\N$ using Exercise 5. First consider the disjoint union $D=\bigsqcup_{i\geq1} A_i=\{(i,x):i\geq1,\ x\in A_i\}$. Define
+\[
+F:D\to\N,\qquad F(i,x)=2^i 3^{f_i(x)}.
+\]
+If $F(i,x)=F(j,y)$, unique prime factorization implies $i=j$ and $f_i(x)=f_i(y)$. Since $f_i$ is injective, $x=y$. Hence $F$ is injective and $D$ is countable by Exercise 5.
+
+For the ordinary union $U=\bigcup_{i\geq1} A_i$, let $m(x)=\min\{i\geq1:x\in A_i\}$ for $x\in U$. This minimum exists by well-ordering. The map $x\mapsto(m(x),x)$ is an injection $U\to D$; composing with $F$ gives an injection $U\to\N$. Thus $U$ is countable.\footnote{The student notes call the ordinary union a subset of the disjoint union. The least-index map makes this identification precise, including for overlapping sets. As usual, choosing the family of injections uses countable choice if needed.}\hfill $\square$
+\end{enumerate}
+
+\medskip\textbf{Classroom application and illustration}
+\begin{enumerate}[label=\textbf{A\arabic*.}]
+\item \textit{Consecutive sums (labelled Erd\H{o}s in student notes).} Solution following the instructor's hint. For $0\leq j\leq n$, put $s_j=\sum_{i=1}^{j}a_i$, with $s_0=0$. Define $r:\{0,\ldots,n\}\to\{0,\ldots,n-1\}$ by taking the remainder of $s_j$ modulo $n$. By the pigeonhole principle there are $0\leq k<\ell\leq n$ with $r(k)=r(\ell)$. Hence $n\mid(s_\ell-s_k)=\sum_{i=k+1}^{\ell}a_i$. Since $k<\ell$, the block is nonempty.\hfill $\square$
+\item Number the rooms by positive integers.
+\begin{enumerate}
+\item Move the guest in room $j$ to $j+1$; room $1$ becomes available. This is the shift used on $1,1/2,1/3,\ldots$ in Exercise 2(c).
+\[
+\begin{array}{c|cccccc}
+\text{Room}&1&2&3&4&5&\cdots\\ \hline
+\text{Initially}& O_1&O_2&O_3&O_4&O_5&\cdots\\
+\text{After shift}& \text{new}&O_1&O_2&O_3&O_4&\cdots
+\end{array}
+\]
+{\small Here $O_j$ denotes the original guest in room $j$.}
+\item Move each original guest in room $j$ to room $2j$, and put the $j$th new guest in room $2j-1$. The even and odd rooms form disjoint sets and exhaust the rooms, so every guest has a distinct room.
+\[
+\begin{array}{c|ccccccc}
+\text{Room}&1&2&3&4&5&6&\cdots\\ \hline
+\text{Initially}&O_1&O_2&O_3&O_4&O_5&O_6&\cdots\\
+\text{After doubling}&-&O_1&-&O_2&-&O_3&\cdots\\
+\text{After arrivals}&G_1&O_1&G_2&O_2&G_3&O_3&\cdots
+\end{array}
+\]
+{\small $G_j$ denotes the $j$th new guest. The middle row illustrates the empty odd-numbered rooms in student notes p.~13.}
+\end{enumerate}
+\end{enumerate}
+\newpage
+
+\textbf{Recall and further material from the instructor's notes}
+
+\textit{The following are reconstructed solutions, not a transcription of confirmed December 18 classroom proofs.}
+\begin{enumerate}[label=\textbf{R\arabic*.}]
+\item
+\begin{enumerate}
+\item If $A\cap B=\E$, enumerate $A$ in $m=|A|$ positions and $B$ in $n=|B|$ positions. Concatenating the two enumerations yields a bijection of a finite initial segment of $\N$ of size $m+n$ onto $A\cup B$. Hence $|A\cup B|=m+n$.
+\item Partition $A\cup B$ into $A\setminus B$, $A\cap B$, and $B\setminus A$. These sets are finite as subsets of finite sets, and pairwise disjoint. Using (a) on the partitions of $A$, $B$ and their union gives
+\[
+|A\cup B|=|A|+|B|-|A\cap B|.
+\]
+\item Induct on the number of sets. For $n=1$, the result is immediate. If $\bigcup_{i=1}^kA_i$ is finite, then by (b) its union with the finite set $A_{k+1}$ is finite. Thus every finite union of finite sets is finite. The empty union is also finite.\hfill $\square$
+\end{enumerate}
+\item These problems are already in Tutorial 10, Exercises 3--5 and 7. Briefly, their cardinality answers are $3,4,5,10$; the finiteness answers are finite, finite, infinite, finite. For open intervals use the affine bijection
+\[
+x\mapsto c+\frac{d-c}{b-a}(x-a).
+\]
+Infinity is preserved by a bijection because otherwise composing with an enumeration of a finite image would make the original set finite.
+\item The map $f:\N\to D^+$ defined by $f(n)=2n+1$ is a bijection, with inverse $f^{-1}(m)=(m-1)/2$ for positive odd $m$. Thus $D^+$ is countably infinite.\hfill $\square$
+\item Every $q\in\Q$ has a unique reduced representation $q=a/b$ with $a\in\Z$, $b\geq1$, $\gcd(|a|,b)=1$. Let $\phi:\Z\to\N$ be the bijection in Exercise 6. Define
+\[
+F:\Q\to\N,\qquad F(a/b)=2^{\phi(a)}3^b.
+\]
+Unique prime factorization recovers $\phi(a)$ and $b$, and thus $a$ and $b$. So $F$ is injective and $\Q$ is countable by Exercise 5. It is infinite since it contains $\Z$.\hfill $\square$
+\item Let $p_0=2,p_1=3,p_2=5,\ldots$ denote the primes in increasing order. For each finitely supported $f:\N\to\N$ define
+\[
+E(f)=\prod_{i\in\operatorname{supp}(f)}p_i^{f(i)}.
+\]
+This is a finite product; the empty product equals $1$. Unique factorization determines all exponents of $E(f)$, including zeros for absent primes. Thus $E(f)=E(g)$ implies $f=g$. This is an injection into $\N$, and the result follows from Exercise 5.\hfill $\square$
+\item Put $\mathcal F_n=\{S:S\subseteq\{0,\ldots,n\}\}$. Each $\mathcal F_n$ is finite with cardinality $2^{n+1}$. Every finite subset of $\N$ is contained in some $\{0,\ldots,n\}$ (the empty set is contained in all of them). Therefore the family of all finite subsets is $\bigcup_{n\geq0}\mathcal F_n$, which is countable by Exercise 7.\hfill $\square$
+\end{enumerate}
+\newpage
+\textbf{Further challenges (instructor notes only)}
+
+\textit{These solutions are supplied independently; the instructor's sheet gives the questions and background rather than their proofs.}
+\begin{enumerate}[label=\textbf{C\arabic*.}]
+\item Suppose $\mu$ is a nonnegative, translation-invariant, countably additive measure on every subset of $\R$, with $\mu([0,1])=1$. Applying additivity to $[0,1]$ and a sequence of empty sets gives $\mu(\E)=0$. Additivity and nonnegativity then imply monotonicity and finite subadditivity. In particular,
+\[
+\mu([-1,2])\leq\mu([-1,0])+\mu([0,1])+\mu([1,2])=3.
+\]
+On $[0,1]$ define an equivalence relation by
+\[
+x\sim y\quad\Longleftrightarrow\quad x-y\in\Q.
+\]
+Using the axiom of choice, select exactly one representative from each equivalence class, forming a set $V\subseteq[0,1]$.
+
+Let $D=\Q\cap[-1,1]$; it contains $1/n$ for every $n\geq1$, so is countably infinite by R4 and Exercise 3. For each $q\in D$, put $V_q=V+q$.
+
+\textit{Disjointness.} If $v+q=w+r$ with $v,w\in V$ and $q,r\in D$, then $v-w=r-q\in\Q$. Since $V$ contains exactly one representative per equivalence class, $v=w$, giving $q=r$. Thus the $V_q$ are pairwise disjoint.
+
+\textit{Covering and boundedness.} Every $x\in[0,1]$ has a representative $v\in V$ with $x-v\in D$, so $x\in V_{x-v}$. Conversely $V+q\subseteq[-1,2]$ for all $q\in D$. Hence
+\[
+[0,1]\subseteq\bigcup_{q\in D} V_q\subseteq[-1,2].
+\]
+By countable additivity and translation invariance,
+\[
+1\leq \mu\left(\bigcup_{q\in D}V_q\right)=
+\sum_{q\in D}\mu(V)\leq 3.
+\]
+If $\mu(V)=0$, this sum is zero. If $\mu(V)>0$, the sum is infinite. Both alternatives are impossible. Thus no such measure exists. This is the Vitali-set argument; the choice of representatives is essential to this construction.\hfill $\square$
+
+\item Each algorithm can be written as a finite string over a finite alphabet. There are finitely many strings of each fixed length and countably many possible lengths. By Exercise 7, there are only countably many finite strings, hence at most countably many algorithms.
+
+A valid digit algorithm specifies at most one real number. Therefore the set of computable reals is at most countable. Since $\R$ is uncountable, there must exist uncomputable real numbers. In fact their set is uncountable (otherwise $\R$ would be a union of two countable sets).\hfill $\square$
+
+\textit{Background in instructor notes.} Chaitin's $\Omega$ is discussed as an example of a halting probability that is uncomputable (for a fixed universal prefix-free machine and fair random input). The notes relate this to the undecidability of the halting problem. They also mention a Berry-like observation: for a fixed countable formal language, only countably many reals can be uniquely defined by finite descriptions in that language, whereas the real numbers are uncountable. These are contextual remarks rather than confirmed classroom exercises beyond C2.
+\end{enumerate}
+
+\end{document}

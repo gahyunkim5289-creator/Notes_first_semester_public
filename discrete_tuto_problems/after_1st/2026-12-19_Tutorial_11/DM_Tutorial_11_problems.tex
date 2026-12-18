@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\set}[1]{\{#1\}}\newcommand{\E}{\varnothing}\newcommand{\Q}{\mathbb Q}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT \hfill December 18, 2026\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student and instructor notes}
+
+\begin{center}\Large\bfseries Tutorial 11\\[4pt]\normalsize Pigeonhole Principle and Countable Sets\end{center}
+
+
+\smallskip
+Throughout, $\N=\{0,1,2,\ldots\}$, $\N_+=\{1,2,\ldots\}$, countable means finite or countably infinite, and $\mathfrak c=|\R|$.
+
+\textit{Notation for Exercise 1.} Here $N_n=\{0,\ldots,n\}$ has $n+1$ elements; the theory notes use $\ulcorner n\urcorner=\{0,\ldots,n-1\}$ (and $\ulcorner0\urcorner=\E$). Thus $N_n=\ulcorner n+1\urcorner$.
+
+\medskip\textbf{Classroom exercises (numbering from student notes)}
+\begin{enumerate}
+\item \textbf{Pigeonhole principle.} Let $n,r\in\N$, $N_n=\{0,1,\ldots,n\}$, and $f:N_n\to N_r$. Prove by induction on $r$ that if $n>r$, then $f$ is not injective. Deduce uniqueness of finite cardinality.
+\item Construct bijections to show that:
+\begin{enumerate}
+\item $|(1,\infty)|=|\R|$.
+\item $|(a,\infty)|=|\R|$ for every $a\in\R$.
+\item $|(0,1]|=|(0,1)|$ using the shifting trick. Hence show that $|[0,1)|=|(0,1)|$ and $|[0,1]|=|(0,1)|$.\footnote{The instructor's statement reads $[0,1)$, with a construction on $(0,1]$. Student notes p.~6 write $[0,1]$; the fully closed interval requires handling both endpoints.}
+\item $|(0,1)|=|\R|$.
+\end{enumerate}
+\item Prove that every infinite subset of a countably infinite set is countably infinite. (Use the well-ordering principle.)
+\item Consider the set
+\[
+S=\{x\in\Z\mid x=a^2+b^2\text{ for some }a,b\in\Z\}.
+\]
+Show that $S$ is countably infinite.
+\item Prove that a set $A$ is countable if and only if there exists an injective function $f:A\to\N$.
+\item Prove that $\Z$ is countable.
+\item Show that if $A_i$ is countable for every $i\geq1$, then $\bigcup_{i=1}^{\infty} A_i$ is countable. First consider the disjoint union. (Use Exercise 5 and unique prime factorization.)
+\end{enumerate}
+
+\medskip\textbf{Classroom application and illustration}
+\begin{enumerate}[label=\textbf{A\arabic*.}]
+\item Given $n\geq1$ integers $a_1,\ldots,a_n$, not necessarily distinct, prove that there exist $0\leq k<\ell\leq n$ such that $n\mid\sum_{i=k+1}^{\ell}a_i$. (Labelled Erd\H{o}s in student notes; instructor supplies a remainder-map hint.)
+\item \textbf{Hilbert's hotel.} Rooms $1,2,\ldots$ are all occupied. Explain how to accommodate (a) one new guest and (b) countably infinitely many new guests without evicting any existing guest.
+\end{enumerate}
+
+\newpage
+\textbf{Recall and further material from the instructor's notes}
+
+\textit{These items are in the instructor's preparation notes; their full treatment on December 18 is not confirmed by the student notes. R1--R2 connect to Tutorial 10.}
+\begin{enumerate}[label=\textbf{R\arabic*.}]
+\item For finite sets $A,B$, show that:
+\begin{enumerate}
+\item If $A\cap B=\E$, then $|A\cup B|=|A|+|B|$.
+\item $|A\cup B|=|A|+|B|-|A\cap B|$.
+\item If $A_1,\ldots,A_n$ are finite, then $\bigcup_{i=1}^{n}A_i$ is finite.
+\end{enumerate}
+\item Review Tutorial 10, Exercises 3--5 and 7: basic cardinalities, finiteness, equinumerosity of open intervals, and preservation of infinity under a bijection.
+\item Show that the set $D^+=\{1,3,5,\ldots\}$ of positive odd integers is denumerable.
+\item Prove that $\Q$ is countable. (Use Exercise 5.)
+\item For $f:\N\to\N$, let $\operatorname{supp}(f)=\{n\in\N:f(n)\neq0\}$. Show that
+\[
+\{f:\N\to\N\mid\operatorname{supp}(f)\text{ is finite}\}
+\]
+is countable. (Hint: encode the function using powers of distinct primes.)
+\item Show that the set of all finite subsets of $\N$ is countable. (Hint: use Exercise 7.)
+\end{enumerate}
+
+\medskip\textbf{Further challenges (instructor notes only)}
+\begin{enumerate}[label=\textbf{C\arabic*.}]
+\item We would like to assign a length $\mu(S)\in[0,\infty]$ to every subset $S\subseteq\R$ with the following properties:
+\begin{enumerate}
+\item $\mu(S)\geq0$, with $\mu([0,1])=1$.
+\item $\mu(S+t)=\mu(S)$ for every $t\in\R$.
+\item For pairwise disjoint $S_i$, 
+\[
+\mu\left(\bigcup_{i=1}^{\infty}S_i\right)=\sum_{i=1}^{\infty}\mu(S_i).
+\]
+\end{enumerate}
+Show that such a length cannot be assigned to every subset of $\R$. Use the countability of $\Q$.\footnote{Normalization is recorded as an example in the instructor notes and is necessary; otherwise the zero measure satisfies the three conditions.}
+\item A real number is computable if an algorithm can calculate its digits to arbitrary precision. For example, $\pi$ and $\sqrt2$ are computable. Show that there are uncomputable real numbers. (Hint: $\R$ is uncountable.) The instructor also mentions Chaitin's constant and a Berry-like observation about definability.
+\end{enumerate}
+\end{document}

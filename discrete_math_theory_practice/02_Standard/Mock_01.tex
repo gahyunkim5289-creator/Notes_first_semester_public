@@ -1,0 +1,147 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{report}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=21mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{1}\setcounter{tocdepth}{0} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdftitle={Discrete Mathematics I: Theory Practice Set 01},
+  pdfcreator={LaTeX}}
+
+\author{}
+\date{}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\newtheoremstyle{notesresult}{4pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{notesresult}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{strategy}{Strategy}
+\newtheorem*{example}{Example}
+\newtheorem*{exercise}{Exercise}
+
+\titleformat{\chapter}[hang]{\normalfont\Large\bfseries}{\thechapter.}{0.7em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt}{3pt}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{5pt plus 1pt}{2pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\setlist{nosep,topsep=3pt,leftmargin=*}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ran}{\operatorname{Ran}}
+
+\usepackage{needspace}
+\pagestyle{plain}
+\newcommand{\setheading}[2]{\noindent{\Large\bfseries Practice Set #1}\hfill{\small #2}\par\vspace{2pt}\noindent\rule{\linewidth}{0.4pt}\par}
+\newcommand{\problemheading}[1]{\par\addvspace{8pt}\needspace{3\baselineskip}\noindent\textbf{Exercise #1.}\par}
+\newenvironment{problemitems}{\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,labelsep=.5em,topsep=2pt,itemsep=4pt,parsep=0pt,partopsep=0pt]}{\end{enumerate}}
+\newcommand{\points}[1]{\hspace{.3em}\mbox{\footnotesize\textbf{(#1 points)}}}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\begin{document}
+\setheading{01}{Core theory}
+{\small Unofficial practice. Based on lectures through 18 December 2026 and related theory; countable includes finite and countably infinite sets. Assume Choice where needed.\par Throughout, $\mathbb N=\{0,1,2,\ldots\}$ and $\ulcorner n\urcorner=\{i\in\mathbb N:i<n\}$. Complements are relative to the given universe.\par}\vspace{2pt}
+Theoretical part.
+\textbf{Total: 40 points.}\par
+\problemheading{1}
+\begin{problemitems}
+\item What is an open variable in a formula? Give an example in which quantification turns an open formula into a statement. \points{2}
+\item Let $P(x)$ be a formula on $U$ and $A\subseteq U$. When does the assertion that $P$ holds for every element of $A$ imply that it holds for some element of $A$? Express the two assertions using sets and identify a hypothesis on $A$ that makes the implication valid for every $P$. \points{3}
+\item Let $A,B\subseteq U$. Prove $(A\cap B)^c=A^c\cup B^c$ by interpreting membership as a logical statement. Which logical equivalence is involved? Explain how the set identity for arbitrary sets can also establish that equivalence. \points{4}
+\end{problemitems}
+\problemheading{2}
+\begin{problemitems}
+\item Let $x,y\in\mathbb Z$. If $xy$ is even, then at least one of $x,y$ is even. Prove the statement using a method of your choice. Express the negation of the original universal statement and explain why your proof rules it out. \points{3}
+\item Explain the pigeon-hole principle and give an example. How is it related to the existence of injections between finite sets? \points{3}
+\item Provide an example of a totally ordered set having a first element but not being well-ordered. Which property of the natural numbers distinguishes them from your example, and where does that property enter the proof of theoretical induction? \points{3}
+\end{problemitems}
+\problemheading{3}
+\begin{problemitems}
+\item The induction principle is both a statement about subsets of $\mathbb N$ and a statement about formulas on $\mathbb N$. Formulate both versions and derive the latter from the former. Explain the correspondence of their hypotheses and conclusions. \points{4}
+\item In an inductive proof, the next case may depend on earlier cases other than the immediately preceding one. Formulate the principle that accommodates this situation. Does it require a new assumption about the natural numbers? Justify your answer. \points{3}
+\item Consider the existence and uniqueness assertions in the Fundamental Theorem of Arithmetic. Reconstruct the inductive argument for existence. Explain why the same argument alone does not establish uniqueness, identifying the additional arithmetic fact needed. \points{4}
+\end{problemitems}
+\problemheading{4}
+\begin{problemitems}
+\item What does it mean for two sets to be equinumerous? Which are the equivalence classes of this relation on a family of sets? \points{3}
+\item Let $X,Y$ be finite equinumerous sets and $f:X\to Y$ an injection. Prove that $f$ is bijective using a result about proper subsets. Construct an infinite counterexample and identify the step of your proof which fails. \points{4}
+\item Prove that the integers are countably infinite by expressing $\mathbb Z$ as a union indexed by $\mathbb N$, each member of which has at most two elements. Explain why the conclusion of the union theorem gives only one of the two cardinal inequalities needed. \points{4}
+\end{problemitems}
+\end{document}

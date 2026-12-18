@@ -1,0 +1,147 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{report}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=21mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{1}\setcounter{tocdepth}{0} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdftitle={Discrete Mathematics I: Theory Practice Set 06},
+  pdfcreator={LaTeX}}
+
+\author{}
+\date{}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\newtheoremstyle{notesresult}{4pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{notesresult}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{strategy}{Strategy}
+\newtheorem*{example}{Example}
+\newtheorem*{exercise}{Exercise}
+
+\titleformat{\chapter}[hang]{\normalfont\Large\bfseries}{\thechapter.}{0.7em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt}{3pt}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{5pt plus 1pt}{2pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\setlist{nosep,topsep=3pt,leftmargin=*}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ran}{\operatorname{Ran}}
+
+\usepackage{needspace}
+\pagestyle{plain}
+\newcommand{\setheading}[2]{\noindent{\Large\bfseries Practice Set #1}\hfill{\small #2}\par\vspace{2pt}\noindent\rule{\linewidth}{0.4pt}\par}
+\newcommand{\problemheading}[1]{\par\addvspace{8pt}\needspace{3\baselineskip}\noindent\textbf{Exercise #1.}\par}
+\newenvironment{problemitems}{\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,labelsep=.5em,topsep=2pt,itemsep=4pt,parsep=0pt,partopsep=0pt]}{\end{enumerate}}
+\newcommand{\points}[1]{\hspace{.3em}\mbox{\footnotesize\textbf{(#1 points)}}}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\begin{document}
+\setheading{06}{Core theory}
+{\small Unofficial practice. Based on lectures through 18 December 2026 and related theory; countable includes finite and countably infinite sets. Assume Choice where needed.\par Throughout, $\mathbb N=\{0,1,2,\ldots\}$ and $\ulcorner n\urcorner=\{i\in\mathbb N:i<n\}$. Complements are relative to the given universe.\par}\vspace{2pt}
+Theoretical part.
+\textbf{Total: 40 points.}\par
+\problemheading{1}
+\begin{problemitems}
+\item What is an open formula? When does a formula become a statement after substitution? Give an example. \points{2}
+\item For a formula $P(x,y)$ with variables in $X,Y$, decide when the order of quantification can always be reversed: two universal quantifiers, two existential quantifiers, or one of each. Justify the distinction, using a counterexample for the mixed case. \points{3}
+\item Let $P,Q$ be formulas on a common universe. Establish the equality of characteristic sets associated with $\neg(P\lor Q)$. Can equality of characteristic sets be used in the reverse direction to establish equivalence of formulas on that universe? Explain. \points{4}
+\end{problemitems}
+\problemheading{2}
+\begin{problemitems}
+\item Let $H(x),P(x)$ be formulas on $U$. Express the precise condition for a counterexample to $(\forall x\in U)(H(x)\Rightarrow P(x))$. Compare what a proof by contradiction and a proof by contraposition must establish. \points{3}
+\item Let $|A|=n+1$ and $|B|=n$ with $n\geq1$. Determine which of injectivity and surjectivity are possible for functions in each direction. Explain how the pigeon-hole principle constrains the impossible cases. \points{3}
+\item Prove that no function from a canonical finite set $\ulcorner n\urcorner$ to $\mathbb N$ can be surjective. Construct an element outside its range and explain how the conclusion proves that $\mathbb N$ is infinite. \points{3}
+\end{problemitems}
+\problemheading{3}
+\begin{problemitems}
+\item Assume the logical formulation of induction and derive the theoretical formulation. Formulate each precisely. Explain why the conclusion of the logical formulation, applied to your chosen formula, is an equality of sets. \points{4}
+\item Construct a formula on $\mathbb Z$ true at $0$ and satisfying $P(n)\Rightarrow P(n+1)$ for every integer $n$, but not true everywhere on $\mathbb Z$. Identify the largest domain guaranteed by ordinary induction and explain how a different starting point changes that guarantee. \points{3}
+\item Let $A$ be a countably infinite set. Assuming the two-factor countability theorem, prove by induction that for each positive integer $n$ the set of sequences of length $n$ with entries in $A$ is countably infinite. Make the inductive statement precise and justify the lower bound. \points{4}
+\end{problemitems}
+\problemheading{4}
+\begin{problemitems}
+\item For $n\in\mathbb N$, recall the definition of $\ulcorner n\urcorner$. When do $\ulcorner m\urcorner$ and $\ulcorner n\urcorner$ represent the same cardinal? \points{3}
+\item Let $f:\ulcorner m+1\urcorner\to\ulcorner n\urcorner$ be a bijection. Construct a bijection $\ulcorner m\urcorner\to\ulcorner n-1\urcorner$ without assuming $f(m)=n-1$. Identify the theorem whose inductive step this construction completes. \points{4}
+\item Let $A\sim A'$ and $B\sim B'$. Prove $A\preceq B$ if and only if $A'\preceq B'$, where $\preceq$ denotes comparison by injections. Explain why the equivalence is required in order to define a relation on cardinals. \points{4}
+\end{problemitems}
+\end{document}

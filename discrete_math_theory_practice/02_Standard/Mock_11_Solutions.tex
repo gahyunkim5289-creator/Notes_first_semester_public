@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 11 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 11 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 11: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What is an open formula? Give an example of a bound variable and explain the role of the quantifier.}
+An open formula is an expression with free variables in specified universes, becoming a statement after substitution for all free variables. For example, $(\exists x\in\R)(x^2=y)$ has bound $x$ and free $y$; the quantifier binds occurrences of $x$ within its scope.
+
+\question{b}{3}{Let $P(x,y)$ be a formula on $X\times Y$. Decide whether $(\forall x\in X)(\exists y\in Y)P(x,y)$ and $(\exists y\in Y)(\forall x\in X)P(x,y)$ express the same assertion. Prove the valid implication and construct a counterexample showing the difference in the dependence of witnesses.}
+A common witness in $(\exists y\in Y)(\forall x\in X)P(x,y)$ gives a witness for each $x$, so this implies $(\forall x\in X)(\exists y\in Y)P(x,y)$. The reverse fails with $X=Y=\R$, $P(x,y):(y=x^2)$: every $x$ has $y=x^2$, while $x=0,1$ would require two different values from a single common witness. The statements are not generally equivalent.
+
+\question{c}{4}{Prove one of De Morgan's laws for logical statements. Explain how the result yields a set identity for arbitrary subsets of a universe, not merely for a particular choice of formulas.}
+For $p=T(P)$, $q=T(Q)$, $T(\neg(P\lor Q))=1-p-q+pq=(1-p)(1-q)=T(\neg P\land\neg Q)$. Thus De Morgan's law holds for every assignment. For arbitrary $A,B\subseteq U$, set $P(x):(x\in A)$ and $Q(x):(x\in B)$; the equivalence applied at every $x$ gives $(A\cup B)^c=A^c\cap B^c$. No assumption about the particular memberships is required.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $x,y\in\mathbb Z$. If both are odd, then $xy$ is odd. Which kind of statement is this? Prove it by contradiction.}
+This is a universal implication over $\Z\times\Z$. Suppose both $x,y$ are odd but $xy$ is even. Write $x=2a+1,y=2b+1$. Then $xy=2(2ab+a+b)+1$, odd, contradicting evenness. Hence the universal assertion holds.
+
+\question{b}{3}{Explain how the pigeon-hole principle rules out a bijection between a finite set and a proper subset. Why does the corresponding assertion about arbitrary sets fail? Justify with an explicit function.}
+If $S\subsetneq X$ with $X$ finite, then $|S|<|X|$ by the finite proper-subset theorem; an injection $X\to S$ is forbidden by the pigeonhole principle, so no bijection exists. For infinite $X=\N$, the map $n\mapsto n+1$ is a bijection onto the proper subset $\N\setminus\{0\}$. Thus the assertion for arbitrary sets is false.
+
+\question{c}{3}{Identify the properties of $\mathbb N$ needed to prove theoretical induction by contradiction. Explain with an example why the same successor step cannot establish a formula throughout $[0,\infty)$.}
+The proof relies on well-ordering and the predecessor property for nonzero natural numbers, as well as $0$ being the least element. If an inductive subset of $\N$ omitted a natural number, choose the least and use its predecessor as in theoretical induction. On $[0,\infty)$, let $P(x):(x\in\N)$: $P(0)$ and $P(x)\Rightarrow P(x+1)$ hold, yet $P(1/2)$ fails. The non-natural points are not reached by finitely many successor steps from $0$.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{Formulate theoretical induction and derive its practical form. Explain what the logical conclusion means as a statement about sets and which previously studied concept makes this identification possible.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+\textbf{Practical formulation.} Let $P(n)$ be a formula with universe $\N$. If $P(0)$ holds and $(\forall n\in\N)(P(n)\Rightarrow P(n+1))$ holds, then $(\forall n\in\N)P(n)$ holds.
+Take the characteristic set $X_P=\{n\in\N:T(P(n))=1\}$. It contains $0$, is a subset of $\N$, and is closed under successor by the practical hypotheses. Theoretical induction yields $X_P=\N$. By the definition of characteristic set, this equality is exactly $(\forall n\in\N)P(n)$.
+
+\question{b}{3}{State strong induction and explain why its inductive hypothesis contains more information than the ordinary one. Is this a difference in the set of conclusions that can be proved? Motivate your answer.}
+\textbf{Strong induction.} Let $P(n)$ be a formula on $\N$. If $P(0)$ holds and, for every $k\in\N$, $[P(0)\land\cdots\land P(k)]\Rightarrow P(k+1)$ holds, then $(\forall n\in\N)P(n)$ holds.
+The hypothesis includes $P(0),\ldots,P(n)$ rather than just $P(n)$; this allows using earlier cases. Nevertheless use ordinary induction on $Q(n)=\bigwedge_{k=0}^nP(k)$: the base is $P(0)$, and $Q(n)$ gives $P(n+1)$ and hence $Q(n+1)$. All $Q(n)$ imply all $P(n)$. An ordinary step can also be used as a strong step by ignoring the extra assumptions. Thus the formulations have the same deductive strength.
+
+\question{c}{4}{Assuming the countability theorem for two factors, prove that a product of finitely many countable sets is countable. If one factor is countably infinite, under what precise condition on the other factors is the product countably infinite? Justify your answer.}
+Let $P(n)$ assert that the product of \emph{any} $n$ countable sets is countable. The case $n=1$ is immediate. Suppose $P(n)$ holds for an arbitrary positive $n$. Given countable $A_1,\ldots,A_{n+1}$, the set $Y=A_1\times\cdots\times A_n$ is countable by the hypothesis. By the two-factor theorem $Y\times A_{n+1}$ is countable; concatenating tuples gives a bijection with $A_1\times\cdots\times A_{n+1}$. This proves $P(n+1)$. Induction starting at $1$ yields the result.
+If at least one factor $A_j$ has cardinality $\aleph_0$, the product is countably infinite exactly when every other factor is nonempty. If any factor is empty, the product is empty. Otherwise fix one element in each other factor and insert the variable $a\in A_j$ in coordinate $j$; this gives an injection $A_j\to\prod_iA_i$. Together with countability just proved, the two inequalities give cardinal $\aleph_0$.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4; provisional cardinal arithmetic}
+\question{a}{3}{Define countable sets and identify the possible cardinals. Explain why a subset of a countable set remains countable, whereas the collection of all subsets of a countably infinite set does not.}
+Countable means finite or equinumerous with $\N$, so possible cardinals are $0,1,\ldots,\aleph_0$. If $B\subseteq A$ and $A$ is countable, $|B|\le|A|\le\aleph_0$, hence $B$ countable. If $A$ is countably infinite, Cantor's theorem gives $|\mathcal P(A)|>|A|=\aleph_0$, so its power set is uncountable. Being a subset of $A$ differs from being a set of subsets of $A$.
+
+\question{b}{4}{Compare inclusion of sets, comparison by injections on sets, and comparison of cardinals. Which are partial orders in general, and which of these orders is total for arbitrary objects under Choice? Identify the relevant theorems and justify the distinctions.}
+Inclusion on sets is a partial order (antisymmetry by double inclusion) but is not generally total, e.g. $\{0\},\{1\}$. Comparison by injections on sets is reflexive and transitive but fails antisymmetry for these same distinct singleton sets, so is a preorder; Choice still gives comparability for arbitrary sets. Passing to equinumerosity classes makes comparison well-defined; mutual injections imply equal cardinals by Schr\"oder--Bernstein. Identity and composition give reflexivity and transitivity; this is a partial order, total by Choice.
+
+\question{c}{4}{\provisional Explain the definitions of cardinal addition and multiplication. Justify $\aleph_0+8=\aleph_0\cdot5$ and distinguish the common cardinal from the cardinal represented by all subsets of $\mathbb N$.}
+For representatives $A,B$, addition is the cardinal of their disjoint union (use tags if needed); multiplication is $|A\times B|$. The disjoint union of $\N$ and $\fin8$ is bijective with $\N$ by sending the finite set to $0,\ldots,7$ and natural numbers to $n+8$. For $\N\times\fin5$, the finite-product theorem gives countability, and $n\mapsto(n,0)$ gives $\aleph_0$ as a lower bound (or use $(n,j)\mapsto5n+j$). Thus both equal $\aleph_0$. Cantor's theorem gives $|\mathcal P(\N)|>\aleph_0$.
+
+\end{document}

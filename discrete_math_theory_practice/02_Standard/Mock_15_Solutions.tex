@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 15 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 15 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 15: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What does it mean for two statements to be propositionally equivalent? Is propositional equivalence the same connective as a biconditional? Explain the relation between them.}
+$P,Q$ are propositionally equivalent if they have the same truth value under every truth assignment. A biconditional $P\Leftrightarrow Q$ is a statement formed by a connective; propositional equivalence is a relation between statements. They are equivalent precisely when their biconditional is a tautology.
+
+\question{b}{3}{Let $P(x)$ be a formula on $U$ and $A\subseteq U$. Express universal, existential and unique existential quantification over $A$ in terms of sets. Construct an example where both the first two assertions hold but the third fails.}
+The conditions are respectively $A\subseteq X_P$, $A\cap X_P\ne\varnothing$, and $|A\cap X_P|=1$. Take $U=A=\{0,1\}$ and $P(x):(x\ge0)$. Both elements satisfy $P$, so the first two conditions hold and unique existence fails.
+
+\question{c}{4}{Prove De Morgan's law for the negation of a disjunction. Explain its meaning as an equality between characteristic sets and as a statement about membership in a propositional equivalence class.}
+For truth values $p,q$, $T(\neg(P\lor Q))=1-p-q+pq=(1-p)(1-q)=T(\neg P\land\neg Q)$. The formulas belong to the same propositional equivalence class because this is true for every assignment. Evaluating at each $x\in U$ gives $X_{\neg(P\lor Q)}=X_{\neg P\land\neg Q}=X_P^c\cap X_Q^c$.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Prove the assertion that an even product of two integers has at least one even factor. Compare the role of the same parity calculation in a contrapositive proof and in a proof by contradiction.}
+If both factors are odd, $(2a+1)(2b+1)=2(2ab+a+b)+1$ is odd. This proves the contrapositive of even product $\Rightarrow$ at least one even factor. For contradiction assume the product is even and neither factor is even; the same calculation makes the product odd, contradicting the assumption. The calculation is identical, but the logical organization differs.
+
+\question{b}{3}{State the pigeon-hole principle for functions between finite sets. Explain what it implies about injections from a finite set into a proper subset of itself. Construct an infinite example for which this particular implication about proper subsets fails.}
+For finite sets $A,B$ with $|A|>|B|$, no $f:A\to B$ is injective. If $B$ is a proper subset of finite $A$, then $|B|<|A|$, so no injection $A\to B$ exists. For $\N$, the proper subset $\N\setminus\{0\}$ is the image of the injection $n\mapsto n+1$ (indeed a bijection).
+
+\question{c}{3}{Explain why $\mathbb N$ is distinguished among the inductive subsets of $\mathbb R$. Give two different inductive supersets of $\mathbb N$ and identify what prevents their equality with $\mathbb N$.}
+$\N$ is the smallest inductive subset of $\R$: every inductive $S$ contains $\N$, by theoretical induction applied to $S\cap\N$. Both $\Z$ and $[0,\infty)$ contain $0$ and are successor-closed, but contain respectively $-1$ and $1/2$, which are not natural numbers.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{Formulate theoretical induction and use it to obtain the practical formulation. Explain why the argument requires a condition at the starting point in addition to the implication between successive cases.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+For $X_P=\{n\in\N:P(n)\}$, the base hypothesis gives $0\in X_P$, while the step gives successor closure. Together with $X_P\subseteq\N$ these imply $X_P=\N$; hence every $P(n)$ holds. The step alone does not force any true instance: the everywhere false predicate satisfies every implication $P(n)\Rightarrow P(n+1)$.
+
+\question{b}{3}{Prove strong induction from ordinary induction. Explain why applying ordinary induction directly to $P(n)$ is not in general the appropriate reduction when the inductive step requires knowledge of several earlier cases.}
+\textbf{Strong induction.} Let $P(n)$ be a formula on $\N$. If $P(0)$ holds and, for every $k\in\N$, $[P(0)\land\cdots\land P(k)]\Rightarrow P(k+1)$ holds, then $(\forall n\in\N)P(n)$ holds.
+
+Define $Q(n)=\bigwedge_{j=0}^nP(j)$. $Q(0)=P(0)$ holds. If $Q(n)$ holds, the strong hypothesis gives $P(n+1)$, so $Q(n+1)$ holds. Ordinary induction yields $Q(n)$, hence $P(n)$, for every $n$. An ordinary step on $P(n)$ alone has only that case available, not the entire list needed by the strong step.
+
+\question{c}{4}{Assume $|\mathcal P(\ulcorner n\urcorner)|=2^n$. Identify the general theorem that implies $n<2^n$. Reconstruct the argument excluding a surjection from a set onto its power set, and explain the connection with the finite inequality.}
+For every set $X$, Cantor's theorem asserts $|X|<|\mathcal P(X)|$. The singleton map $x\mapsto\{x\}$ is an injection $X\to\mathcal P(X)$. For an arbitrary $f:X\to\mathcal P(X)$ define $D=\{x\in X:x\notin f(x)\}$. If $f(a)=D$ for some $a\in X$, then $a\in D$ iff $a\notin f(a)=D$, a contradiction. Thus $D$ is omitted and no such function is surjective, hence no bijection exists. Together with the injection, this gives the strict inequality, also for $X=\varnothing$.
+
+Apply Cantor's theorem to $X=\fin n$. The known cardinalities give $n<2^n$, including $n=0$.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4; provisional cardinal arithmetic}
+\question{a}{3}{What does equinumerosity mean? Show that $\mathbb N$ and the even natural numbers are equinumerous and state the cardinal they represent.}
+$A\sim B$ means there is a bijection $A\to B$. The map $n\mapsto2n$ maps $\N$ bijectively to the even naturals: injectivity follows from cancellation and surjectivity from their definition. Both represent $\aleph_0$.
+
+\question{b}{4}{Explain why cardinal comparison is antisymmetric on cardinals and total in ZFC. Identify the different theorems used for the two assertions and explain why antisymmetry fails for the corresponding relation on sets.}
+If $\alpha\le\beta$ and $\beta\le\alpha$, the representing sets admit mutual injections. Schr\"oder--Bernstein gives a bijection, so $\alpha=\beta$. Totality is the additional comparability theorem in ZFC: for any two sets at least one injects into the other. On sets mutual injections need not imply equality of the sets, e.g. distinct singletons.
+
+\question{c}{4}{\provisional Using $2^{|A|}=|\mathcal P(A)|$, prove $|A|+1\le2^{|A|}$ for every set $A$ by constructing an injection. Can equality occur? Give an example, and prove that the inequality is strict if $A$ is infinite. You may use the fact that adding one to an infinite cardinal does not change it.}
+Use a tagged disjoint union of $A$ and a singleton. Send each tagged $a$ to $\{a\}$ and the new point to $\varnothing$. Distinct singleton images are distinct and none is empty, giving an injection into $\mathcal P(A)$. For $A=\varnothing$, both sides are $1$ (also equality for a singleton). If $A$ is infinite, $|A|+1=|A|<|\mathcal P(A)|=2^{|A|}$ by the stated absorption fact and Cantor's theorem.
+
+\end{document}

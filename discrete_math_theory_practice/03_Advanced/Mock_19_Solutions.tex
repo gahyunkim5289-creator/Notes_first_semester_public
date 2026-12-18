@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 19 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 19 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 19: Model solutions}\hfill{\small\bfseries Advanced}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{Let $P(x)$ be a predicate on $U$. Formulate the negation of $(\exists!x\in U)P(x)$ in terms of ordinary quantifiers, and give the corresponding condition on $X_P$.}
+The negation is
+\[
+(\forall x\in U)\neg P(x)\ \lor\
+(\exists x,y\in U)(x\ne y\land P(x)\land P(y)).
+\]
+Equivalently $X_P$ is empty or contains at least two distinct elements.
+
+\question{b}{3}{Let $P,Q$ be predicates on $U$. Find the largest subset $A$ of $U$ on which the universal implication from $P$ to $Q$ holds. On that subset, under what additional condition does the converse also hold? Give your answer in terms of characteristic sets.}
+$A=U\setminus(X_P\setminus X_Q)=X_P^c\cup X_Q$. Exactly its elements satisfy $P\Rightarrow Q$, so no larger subset has the property. The converse also holds on $A$ iff $A\cap X_Q\subseteq A\cap X_P$. Since $X_Q\subseteq A$, this is equivalent to $X_Q\subseteq X_P$.
+
+\question{c}{4}{Let $(A_i)_{i\in I}$ be a family of subsets of $U$. Generalize both De Morgan identities to this family and prove them by using logical statements about membership. Explain the role of quantifier negation, including the case $I=\varnothing$.}
+For complements relative to $U$,
+\[
+\left(\bigcup_{i\in I}A_i\right)^c=\bigcap_{i\in I}A_i^c,\qquad
+\left(\bigcap_{i\in I}A_i\right)^c=\bigcup_{i\in I}A_i^c.
+\]
+For $x\in U$, negating $\exists i\in I\,(x\in A_i)$ yields $\forall i\in I\,(x\notin A_i)$, proving the first identity. Negating the universal gives existence of a failed membership, proving the second. For $I=\varnothing$, the union is empty and the intersection relative to $U$ is $U$; these conventions agree with false existential and vacuously true universal quantification.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $n\in\mathbb Z$. Prove that $n^2$ is divisible by $4$ if and only if $n$ is even. Explain which implication is particularly natural to prove by contraposition and why.}
+If $n=2k$, then $n^2=4k^2$ is divisible by $4$. For the converse use the contrapositive: if $n=2k+1$, then $n^2=4(k^2+k)+1$, not divisible by $4$. This is natural because oddness gives an explicit representation with remainder $1$.
+
+\question{b}{3}{Let $X,Y$ be finite sets with $Y$ nonempty, and let $k$ be a positive integer. Determine the sharp condition on $|X|,|Y|$ guaranteeing that every function $f:X\to Y$ has a fiber containing more than $k$ elements. Motivate both directions.}
+Writing $m=|X|,\ell=|Y|$, the sharp condition is $m>k\ell$. If all $\ell$ fibers had at most $k$ members, disjointness and union of the fibers would imply $m\le k\ell$. Conversely if $m\le k\ell$, enumerate $X,Y$ by $\fin m,\fin\ell$. Map the member indexed $i$ to the member indexed $\lfloor i/k\rfloor$, which lies in $\fin\ell$; each fiber has at most $k$ members. This also covers $m=0$.
+
+\question{c}{3}{Let $f:\mathbb N\to Y$ be surjective. Explain how the well-ordering of $\mathbb N$ can be used to construct an injection $Y\to\mathbb N$ without arbitrarily choosing an element from each fiber. What does this tell us about $Y$?}
+Every fiber is nonempty by surjectivity. Define $h(y)=\min\{n\in\N:f(n)=y\}$, uniquely determined by well-ordering. If $h(y)=h(y')$ then applying $f$ gives $y=y'$. Hence $h$ is an injection into $\N$, so $Y$ is countable. No arbitrary simultaneous choice of representatives is needed.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{Provide the theoretical and the practical formulations of the induction principle. Derive the theoretical formulation from the practical one. Does the resulting set-theoretic statement remain valid if $\mathbb N$ is replaced by $\mathbb Z$? Justify your answer.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+
+\textbf{Practical formulation.} Let $P(n)$ be a formula with universe $\N$. If $P(0)$ holds and $(\forall n\in\N)(P(n)\Rightarrow P(n+1))$ holds, then $(\forall n\in\N)P(n)$ holds.
+
+For $X$ satisfying the set hypotheses define $P(n):(n\in X)$. The two logical hypotheses follow, hence every natural belongs to $X$. Since $X\subseteq\N$, equality holds. Replacing $\N$ by $\Z$ fails: $\N$ is a proper subset containing $0$ and closed under successor, but it omits negative integers.
+
+\question{b}{3}{In a strong-induction argument beginning at $a\in\mathbb Z$, identify the precise hypothesis required at each integer $k\ge a$ if one wants to infer $P(k+1)$. Obtain the resulting principle from ordinary induction and explain the role of the auxiliary formula.}
+Require $P(a)$ and, for each integer $k\ge a$,
+\[
+\bigl[(\forall j\in\Z)(a\le j\le k\Rightarrow P(j))\bigr]\Rightarrow P(k+1).
+\]
+Define $Q(k)$ as the assertion that $P$ holds at every integer from $a$ to $k$. Then $Q(a)$ is $P(a)$, and $Q(k)$ gives $P(k+1)$ by the strong step, so $Q(k+1)$ holds. Shifted ordinary induction on $Q$ gives every $Q(k)$, hence every $P(k)$ for $k\ge a$. The auxiliary predicate stores all earlier cases, exactly what the strong step needs.
+
+\question{c}{4}{Let $A_1,\ldots,A_n$ be arbitrary sets, with $n\ge1$. Characterize precisely when their Cartesian product is countably infinite, distinguishing empty factors from finite nonempty factors. Prove necessity and sufficiency using injections and the finite-product theorem.}
+The product is countably infinite iff every factor is nonempty and countable and at least one factor is countably infinite. Necessity: the product is nonempty, so fix one tuple; varying just coordinate $i$ gives an injection of $A_i$ into the product, proving countability of each factor. If all were finite, the finite product would be finite (iterate ordinary finite multiplication), contradiction. Sufficiency: the finite-product theorem gives countability, and varying a countably infinite coordinate while fixing the others gives an injection of a countably infinite set into the product. Thus both bounds hold. An empty factor makes the product empty, not infinite.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4; provisional cardinal arithmetic}
+\question{a}{3}{Let $S\subseteq\mathbb N$. Show that if $S$ is infinite it is equinumerous with $\mathbb N$, using an explicit construction. Explain which feature of $\mathbb N$ makes your construction possible.}
+Define $s_0=\min S$ and recursively $s_{n+1}=\min(S\setminus\{s_0,\ldots,s_n\})$. The remaining set is nonempty since $S$ is infinite, and well-ordering supplies a unique least element. The outputs are distinct. If $a\in S$ were never chosen, every selected $s_n$ would be smaller than $a$ because $a$ remains available. There are only $a$ naturals smaller than $a$, contradicting infinitely many distinct outputs. Thus $n\mapsto s_n$ is bijective. Both well-ordering and finite initial segments of $\N$ are used.
+
+\question{b}{4}{On any family of sets consider the relation defined by the existence of an injection. Identify which partial-order properties follow directly from the definition. Explain what happens to antisymmetry when passing to cardinals, and which further theorem is needed for totality.}
+Identity injections give reflexivity; composition gives transitivity. Antisymmetry on sets fails, as distinct singletons inject into each other. On cardinals, Schr\"oder--Bernstein proves antisymmetry by converting mutual injections into a bijection. Comparability of arbitrary cardinals is an additional theorem under the Axiom of Choice.
+
+\question{c}{4}{\provisional Recall cardinal addition. Characterize the cardinals $\gamma$ for which $\alpha+\gamma=\beta+\gamma$ implies $\alpha=\beta$ for all cardinals $\alpha,\beta$. You may use the fact that adding a finite cardinal to an infinite one does not change it. Motivate your answer.}
+Exactly the finite cardinals $\gamma$. For finite $\gamma$, if both $\alpha,\beta$ are finite, ordinary integer cancellation applies. If precisely one is infinite, its sum with $\gamma$ is infinite while the other sum is finite. If both are infinite, the given absorption fact makes the equality simply $\alpha=\beta$. If $\gamma$ is infinite, $0+\gamma=\gamma=1+\gamma$ (commutativity of addition follows by swapping disjoint-union tags), but $0\ne1$, disproving cancellation.
+
+\end{document}

@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 23 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 23 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 23: Model solutions}\hfill{\small\bfseries Easy}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{Define an atomic statement and a well-formed statement using the basic connectives introduced in the lectures.}
+An atomic statement is a statement not built from simpler statements using the logical connectives. Every atomic statement is well formed; if $P,Q$ are well formed, then so are $\neg P$, $(P\land Q)$, $(P\lor Q)$, $(P\Rightarrow Q)$ with grouping as needed. Only statements obtained by finitely many such formation steps are well formed. The biconditional is defined using the basic connectives: $(P\Rightarrow Q)\land(Q\Rightarrow P)$.
+
+\question{b}{3}{Give the truth-value formulas for negation, conjunction, disjunction and implication in terms of $p=T(P)$ and $q=T(Q)$.}
+\[
+T(\neg P)=1-p,\quad T(P\land Q)=pq,\quad
+T(P\lor Q)=p+q-pq,\quad T(P\Rightarrow Q)=1-p+pq.
+\]
+
+\question{c}{4}{State the negation rules for universal and existential quantification. What does the unique existential quantifier mean? Express it in terms of the characteristic set.}
+$\neg(\forall x\in U)P(x)\equiv(\exists x\in U)\neg P(x)$ and $\neg(\exists x\in U)P(x)\equiv(\forall x\in U)\neg P(x)$. The notation $(\exists!x\in U)P(x)$ asserts exactly one satisfying element, i.e. $|X_P|=1$.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Define a hypothesis and a thesis in a universal implication. Write a universal implication in symbolic form.}
+In $\forall x\in U\,(H(x)\Rightarrow P(x))$, $H$ is the hypothesis (condition assumed for a given $x$), and $P$ is the thesis (conclusion to establish from it).
+
+\question{b}{3}{State the pigeonhole principle in terms of a function between finite sets.}
+If $X,Y$ are finite and $|X|>|Y|$, then for every function $f:X\to Y$ there exist $x,x'\in X$ with $x\ne x'$ and $f(x)=f(x')$.
+
+\question{c}{3}{Define a partial order and a total order. What is the difference between a least element and a minimal element?}
+A partial order is reflexive, antisymmetric and transitive; a total order also satisfies comparability of every pair. In an ordered set, a least element $a$ satisfies $a\le x$ for every $x$; a minimal element $a$ has no element strictly below it. A least element is unique if it exists, but distinct incomparable minimal elements may exist.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{Provide both the theoretical formulation and the practical formulation of ordinary induction.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+
+\textbf{Practical formulation.} Let $P(n)$ be a formula with universe $\N$. If $P(0)$ holds and $(\forall n\in\N)(P(n)\Rightarrow P(n+1))$ holds, then $(\forall n\in\N)P(n)$ holds.
+
+\question{b}{3}{State the predecessor property of the natural numbers used in the proof of theoretical induction. State the well-ordering principle.}
+Every nonzero $n\in\N$ has a predecessor $n-1\in\N$ with $(n-1)+1=n$ and $n-1<n$. The well-ordering principle states that every nonempty subset of $\N$ has a least element.
+
+\question{c}{4}{State strong induction and the fundamental theorem of arithmetic. No proofs are required.}
+\textbf{Strong induction.} Let $P(n)$ be a formula on $\N$. If $P(0)$ holds and, for every $k\in\N$, $[P(0)\land\cdots\land P(k)]\Rightarrow P(k+1)$ holds, then $(\forall n\in\N)P(n)$ holds.
+
+The fundamental theorem of arithmetic: every integer $n\ge2$ is a product of primes, uniquely up to the order of the prime factors.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4; provisional cardinal arithmetic}
+\question{a}{3}{Define countable, countably infinite and uncountable sets. What does $\aleph_0$ denote?}
+A set is countable if finite or countably infinite; countably infinite means equinumerous with $\N$. A set is uncountable if it is not countable. $\aleph_0=|\N|$.
+
+\question{b}{4}{State the Schröder--Bernstein theorem, the comparability theorem for cardinals (in ZFC), and Cantor's theorem.}
+Schr\"oder--Bernstein: if $|A|\le|B|$ and $|B|\le|A|$, then $|A|=|B|$. Comparability in ZFC: for any sets $A,B$, $|A|\le|B|$ or $|B|\le|A|$. Cantor's theorem: for every set $A$, $|A|<|\mathcal P(A)|$.
+
+\question{c}{4}{\provisional Define cardinal addition, multiplication and exponentiation using sets. What set represents $2^{|A|}$ for an arbitrary set $A$?}
+Let $\alpha=|A|,\beta=|B|$. Define $\alpha+\beta=|(A\times\{0\})\cup(B\times\{1\})|$, $\alpha\beta=|A\times B|$, and $\alpha^\beta=|A^B|$, where $A^B$ is the set of all functions $B\to A$. In particular $2^{|A|}=|\{0,1\}^A|=|\mathcal P(A)|$ via characteristic functions.
+
+\end{document}

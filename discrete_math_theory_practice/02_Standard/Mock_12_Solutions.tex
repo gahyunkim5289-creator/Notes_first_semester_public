@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 12 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 12 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 12: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What does it mean for two statements to be propositionally equivalent? Give another representative of the equivalence class of $\neg P\Rightarrow Q$.}
+Two statements are propositionally equivalent if they give the same truth value under every truth assignment. Since $\neg P\Rightarrow Q\equiv\neg\neg P\lor Q\equiv P\lor Q$, the latter represents the same equivalence class.
+
+\question{b}{3}{For a formula $P(x)$ on $U$ and $A\subseteq U$, determine the condition on $A$ under which $(\forall x\in A)P(x)$ implies $(\exists x\in A)P(x)$ for every $P$. Translate your reasoning into a statement about sets and give an example showing that the reverse implication is not valid for arbitrary $A$.}
+The universal and existential statements respectively mean $A\subseteq X_P$ and $A\cap X_P\ne\varnothing$. The implication between them holds for all $P$ exactly if $A\ne\varnothing$: take a member of $A$; if $A$ is empty the universal is true and the existential false. Reverse implication fails for $A=U=\{0,1\}$, $P(x):(x=0)$: a witness exists, but $1$ is a counterexample.
+
+\question{c}{4}{Use truth-value equations to prove the logical law corresponding to $(A\cup B)^c=A^c\cap B^c$. Explain why using truth values is sufficient to prove equality of arbitrary sets in a common universe.}
+For $p=T(P)$, $q=T(Q)$,
+\[
+T(\neg(P\lor Q))=1-p-q+pq=(1-p)(1-q)=T(\neg P\land\neg Q).
+\]
+Since the assignment is arbitrary this proves the logical law. Take $P(x):(x\in A)$, $Q(x):(x\in B)$ with $A,B\subseteq U$. For every $x\in U$ the two membership statements $x\in(A\cup B)^c$ and $x\in A^c\cap B^c$ have equal truth values. Thus exactly the same elements belong to both sets, so they are equal.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Prove that if $x^2$ is even then $x$ is even for integers $x$. Explain how to express the counterexample condition to the universal statement and why the same arithmetic reasoning rules out that condition.}
+A counterexample has $x\in\Z$ with $x^2$ even and $x$ odd. Write $x=2k+1$. Then $x^2=2(2k^2+2k)+1$ is odd, contradicting the counterexample. Equivalently this calculation proves the contrapositive $x$ odd $\Rightarrow x^2$ odd.
+
+\question{b}{3}{Choose an existential result from the course established by counting or contradiction. State the result precisely, explain the argument and distinguish proving existence from explicitly specifying a witness.}
+For example, the pigeonhole principle states: if finite $A,B$ have $|A|>|B|$, then every function $f:A\to B$ has distinct $a,a'\in A$ with $f(a)=f(a')$. Otherwise the function is injective, which is impossible since it would identify $A$ with a subset of the smaller set $B$. The existence of a pair follows even though the argument does not name which pair.
+
+\question{c}{3}{What is a well-ordered set? Give an example of a totally ordered set that is not well-ordered. Explain why the distinction is relevant to the least-counterexample method.}
+A well-ordered set is a totally ordered set in which every nonempty subset has a least element. The integers, with usual order, are totally ordered but $\Z$ itself has no least element because $z-1<z$ for each $z$. In the least-counterexample method a nonempty set of failures must have a least member; total ordering alone does not ensure this.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{Prove the characterization of $\mathbb N$ as the intersection of all inductive subsets of $\mathbb R$, using theoretical induction. Explain why this characterization is stronger than merely verifying the two conditions defining an inductive set.}
+Let $\mathcal I=\{S\subseteq\R:S\text{ inductive}\}$. Since $\N\in\mathcal I$, $\bigcap\mathcal I\subseteq\N$. For each $S\in\mathcal I$, $S\cap\N$ is an inductive subset of $\N$; theoretical induction implies $S\cap\N=\N$, so $\N\subseteq S$. Thus $\N\subseteq\bigcap\mathcal I$. Equality follows. The two inductiveness conditions also hold for larger sets such as $[0,\infty)$; being the smallest distinguishes $\N$.
+
+\question{b}{3}{Formulate induction for formulas on the integers $n\geq a$ and explain how the principle is reduced to induction on $\mathbb N$. What would fail if no lower starting point were specified?}
+For $a\in\Z$, verify $P(a)$ and $P(n)\Rightarrow P(n+1)$ for every $n\ge a$. Define $Q(k)=P(a+k)$ on $\N$. Then $Q(0)$ holds and $Q(k)\Rightarrow Q(k+1)$, so ordinary induction gives all $P(n)$ for $n\ge a$. Without a true starting case, the step alone allows e.g. an everywhere false predicate. If the intended universe is all $\Z$, there is no least integer from which forward induction can reach all of it.
+
+\question{c}{4}{Use induction to prove $n<2^n$ for every $n\in\mathbb N$. Identify the theorem about arbitrary sets which generalizes the conclusion, and explain which two sets represent the finite cardinals in the inequality.}
+Base: $0<2^0=1$. Assume $n<2^n$. Since both are integers, $n+1\le2^n<2^{n+1}$, proving the step. The result follows for every $n\in\N$. The cardinals here are $|\fin n|=n$ and $|\mathcal P(\fin n)|=2^n$ (each of $n$ elements is independently included or omitted). Cantor's theorem generalizes this inequality to $|X|<|\mathcal P(X)|$ for arbitrary sets.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4; provisional cardinal arithmetic}
+\question{a}{3}{Prove that $\mathbb Z\times\mathbb Z$ is countably infinite by partitioning it into a family of finite subsets indexed by $\mathbb N$, without using the Cartesian-product countability theorem. Explain how the construction adapts the decomposition of the integers into countably many finite sets.}
+For $n\in\N$ define $S_n=\{(a,b)\in\Z^2:|a|+|b|=n\}$. Each pair belongs to exactly one $S_n$, and each $S_n$ is finite because it lies in the product of two finite integer intervals $[-n,n]\cap\Z$, with at most $(2n+1)^2$ pairs. Thus $\Z^2=\bigcup_{n\in\N}S_n$, a countable union of finite sets, giving $|\Z^2|\le\aleph_0$. The injection $n\mapsto(n,0)$ gives the opposite inequality. As with $\Z=\bigcup_n\{n,-n\}$, an integer-valued magnitude partitions the set into finite levels.
+
+\question{b}{4}{Let $A,B$ be arbitrary sets. Show that equinumerosity implies cardinal comparison in both directions. State the theorem establishing the converse, and explain why the two comparisons do not give equality of the original sets.}
+If $A\sim B$, take bijective $f:A\to B$. Both $f$ and $f^{-1}:B\to A$ are injective, so $|A|\le|B|$ and $|B|\le|A|$. The converse follows by Schr\"oder--Bernstein: mutual injections imply existence of a bijection. This gives cardinal equality, not $A=B$; distinct singletons are a counterexample.
+
+\question{c}{4}{\provisional Prove commutativity of cardinal multiplication by constructing a suitable bijection. Explain how the corresponding argument for addition differs, in particular why the representatives for addition must be chosen appropriately.}
+For $|A|=\alpha,|B|=\beta$, $\alpha\beta=|A\times B|$. The map $(a,b)\mapsto(b,a)$ is a bijection from $A\times B$ to $B\times A$ with its own inverse, so $\alpha\beta=\beta\alpha$. Addition is the cardinal of a disjoint union: use $A\times\{0\}$ and $B\times\{1\}$, and exchange tags to identify the two orders. Disjoint representatives prevent double-counting an element in both $A$ and $B$; ordinary union of overlapping sets would not define addition of their cardinals.
+
+\end{document}

@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 21 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 21 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 21: Model solutions}\hfill{\small\bfseries Easy}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What is a mathematical statement? What is an open formula?}
+A mathematical statement is a declarative sentence with a definite truth value (true or false). An open formula contains free variables; its truth value depends on the values assigned to them in their universe.
+
+\question{b}{3}{Define propositional equivalence. Write the converse and the contrapositive of $P\Rightarrow Q$.}
+$P,Q$ are propositionally equivalent iff they have equal truth values for every truth assignment. Converse: $Q\Rightarrow P$. Contrapositive: $\neg Q\Rightarrow\neg P$.
+
+\question{c}{4}{Define the characteristic set of a formula $P(x)$ on $U$. State both De Morgan laws for logical statements.}
+$X_P=\{x\in U:P(x)\text{ is true}\}$. De Morgan's laws:
+\[
+\neg(P\land Q)\equiv\neg P\lor\neg Q,\qquad
+\neg(P\lor Q)\equiv\neg P\land\neg Q.
+\]
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{What is a universal statement? What is an existential statement? Give their symbolic forms.}
+A universal statement claims that every element in the given universe satisfies the formula: $(\forall x\in U)P(x)$. An existential statement asserts that at least one such element satisfies it: $(\exists x\in U)P(x)$.
+
+\question{b}{3}{What is a direct proof of a universal implication? What is a contrapositive proof?}
+To prove $\forall x\in U\,(H(x)\Rightarrow P(x))$ directly, take arbitrary $x\in U$, assume $H(x)$ and derive $P(x)$. By contraposition, instead assume $\neg P(x)$ and derive $\neg H(x)$; the implication is logically equivalent to its contrapositive.
+
+\question{c}{3}{State the pigeonhole principle. Give one simple example of its application.}
+If $X,Y$ are finite and $|X|>|Y|$, then every function $f:X\to Y$ has distinct $x,x'$ with $f(x)=f(x')$. For instance among eight people at least two were born on the same day of the week.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{State the theoretical formulation of the induction principle, including all hypotheses and the conclusion.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+\question{b}{3}{State the practical formulation of ordinary induction. What are the base case and the inductive step?}
+\textbf{Practical formulation.} Let $P(n)$ be a formula with universe $\N$. If $P(0)$ holds and $(\forall n\in\N)(P(n)\Rightarrow P(n+1))$ holds, then $(\forall n\in\N)P(n)$ holds.
+The assertion $P(0)$ is the base case. The universal implication $P(n)\Rightarrow P(n+1)$ for arbitrary $n\in\N$ is the inductive step.
+
+\question{c}{4}{Define a well-ordered set and state the well-ordering principle of the natural numbers.}
+A well-ordered set is a totally ordered set in which every nonempty subset has a least element. The natural numbers with the usual order are well-ordered: every nonempty subset of $\N$ has a least element.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4}
+\question{a}{3}{Define finite, countably infinite and countable sets. What does $\aleph_0$ represent?}
+$X$ is finite if it is equinumerous with $\fin n$ for some $n\in\N$ (including $n=0$). It is countably infinite if $X\sim\N$, and countable if finite or countably infinite. $\aleph_0=|\N|$.
+
+\question{b}{4}{State the theorem on the union of a countably indexed family of countable sets and the theorem on a finite Cartesian product of countable sets. Include the hypotheses of each.}
+If $I$ is countable and each $X_i$ ($i\in I$) is countable, then $\bigcup_{i\in I}X_i$ is countable (in the course's setting with Choice). If $n$ is a positive integer and $X_1,\ldots,X_n$ are countable, their Cartesian product is countable; the factors need not be infinite or nonempty.
+
+\question{c}{4}{State the cardinalities of $\mathbb Z$ and $\mathbb Q$, and state Cantor's theorem on power sets. Which of the sets $\mathbb N$, $\mathcal P(\mathbb N)$ is uncountable?}
+$|\Z|=|\Q|=\aleph_0$. Cantor's theorem: for every set $X$, $|X|<|\mathcal P(X)|$. Therefore $\N$ is countably infinite whereas $\mathcal P(\N)$ is uncountable.
+
+\end{document}

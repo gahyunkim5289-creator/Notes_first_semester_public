@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 16 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 16 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 16: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What is the difference between an open formula and a statement? Provide an example illustrating the effect of binding all open variables.}
+A statement has a definite truth value; an open formula depends on the values of its free variables. For example $x^2\ge0$ on $\R$ has a free variable $x$; $(\forall x\in\R)(x^2\ge0)$ has no free variable and is a true statement.
+
+\question{b}{3}{Let $P(x,y)$ have variables in $X,Y$. Negate $(\exists x\in X)(\forall y\in Y)P(x,y)$, then compare your result with the negation of $(\forall y\in Y)(\exists x\in X)P(x,y)$. Which implication between the negated statements holds? Justify your answer.}
+The negations are respectively
+\[
+(\forall x\in X)(\exists y\in Y)\neg P(x,y),\qquad
+(\exists y\in Y)(\forall x\in X)\neg P(x,y).
+\]
+The second implies the first: one witness $y$ works for every $x$. Equivalently, this is the contrapositive of the valid original implication.
+
+\question{c}{4}{For formulas on a common universe, explain the connection between pointwise truth-value equality, equality of characteristic sets and truth of the biconditional throughout the universe. Use a De Morgan law to illustrate the three descriptions of the same fact.}
+$X_P=X_Q$ iff every $x\in U$ belongs to both sets or neither, iff $P(x)$ and $Q(x)$ have equal truth values for every $x$, iff $\forall x\in U\,(P(x)\Leftrightarrow Q(x))$. For example $\neg(P\land Q)$ and $\neg P\lor\neg Q$ have equal truth values at every $x$ by De Morgan's law, hence equal characteristic sets and a universally true biconditional.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $x\in\mathbb Z$. If $x^2$ is odd, then $x$ is odd. Prove the statement by a method of your choice and formulate its converse and negation. Decide whether the converse holds, justifying your answer.}
+If $x$ is even, $x=2k$ and $x^2=4k^2$ is even, proving the given statement by contraposition. Its converse is $\forall x\in\Z\,(x\text{ odd}\Rightarrow x^2\text{ odd})$. Its negation is $\exists x\in\Z\,(x^2\text{ odd}\land x\text{ even})$. The converse is true since $(2k+1)^2=2(2k^2+2k)+1$.
+
+\question{b}{3}{Construct a formula on a finite universe for which existence holds but unique existence fails. Explain the additional condition that would make uniqueness hold, both in logical and set-theoretic language.}
+On $U=\{0,1\}$ take $P(x):(x\ge0)$. Both elements satisfy it. In addition to existence, uniqueness requires $\forall x,y\in U\,((P(x)\land P(y))\Rightarrow x=y)$. Equivalently $X_P$ has at most one element, and together with $X_P\ne\varnothing$ this gives $|X_P|=1$.
+
+\question{c}{3}{State the well-ordering property. Show that it is inherited by subsets with the induced order. Explain how this result guarantees the existence of the particular element used in the usual proof of theoretical induction.}
+A totally ordered set $D$ is well-ordered if every nonempty subset has a least element. Any $S\subseteq D$ inherits a total order; every nonempty $T\subseteq S$ is also a nonempty subset of $D$, so has a least member in the induced order. Since $\N$ is well-ordered, the nonempty set $\N\setminus X$ of omitted naturals has a least element in the proof of theoretical induction.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{The induction principle can be formulated in the languages of sets and logic. State and justify the equivalence of these formulations without assuming the equivalence itself as a theorem.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+
+\textbf{Practical formulation.} Let $P(n)$ be a formula with universe $\N$. If $P(0)$ holds and $(\forall n\in\N)(P(n)\Rightarrow P(n+1))$ holds, then $(\forall n\in\N)P(n)$ holds.
+
+To derive the practical version, set $X_P=\{n\in\N:P(n)\}$: the base case and step turn into membership of $0$ and closure under successor. The set hypothesis yields $X_P=\N$. In the reverse direction, let $P(n)$ mean $n\in X$. The theoretical hypotheses give the practical base and step, so every natural belongs to $X$; using the original inclusion proves equality.
+
+\question{b}{3}{Formulate the version of induction that starts at an arbitrary integer. Derive it from standard induction and explain how the domain of the conclusion is determined by the starting point.}
+For $a\in\Z$, if $P(a)$ and $\forall n\ge a\,(P(n)\Rightarrow P(n+1))$ hold, then $P(n)$ holds for every integer $n\ge a$. Define $Q(k)=P(a+k)$ for $k\in\N$. The hypotheses give $Q(0)$ and every ordinary successor step, so $Q(k)$ for all $k$. The image of $\N$ under $k\mapsto a+k$ is exactly the integer tail $n\ge a$.
+
+\question{c}{4}{Let $A$ and $B$ be countably infinite sets. Prove that $A\times B$ is countably infinite by decomposing it into a countable union of slices. Describe how to extend the argument by induction to any positive finite number of factors, without presupposing countability of their product.}
+Write $A\times B=\bigcup_{a\in A}(\{a\}\times B)$. Each slice is in bijection with $B$ via $b\mapsto(a,b)$, hence countable. The countable-union theorem gives countability. Fix $b_0\in B$; the injection $a\mapsto(a,b_0)$ supplies the opposite bound $\aleph_0$, hence equality. For $n=1$ the result holds by hypothesis. If a product of $n$ countably infinite sets is countably infinite, apply the two-factor result to that product and the next factor; concatenation of tuples identifies the result with the product of $n+1$ factors.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4; provisional cardinal arithmetic}
+\question{a}{3}{Define countable sets. Show that the image of a countable set under a function is countable, explaining how repeated values are handled. Is the corresponding assertion about inverse images of countable sets always true?}
+A set is countable if finite or countably infinite. If $A$ is empty, its image is empty. Otherwise enumerate $A$ by a surjection $e:\N\to A$. The map $f\circ e$ is onto $f(A)$ (not necessarily onto the original codomain). Repeated entries do not matter; a surjective enumeration suffices for countability, or take the least index of each value. The inverse-image claim fails: a constant map $\mathcal P(\N)\to\{0\}$ has uncountable preimage of a countable singleton.
+
+\question{b}{4}{Compare $A\subseteq B$ with $|A|\leq|B|$. Prove the implication which always holds and give a counterexample to the converse. What stronger conclusion about cardinalities follows if comparisons in both directions hold?}
+$A\subseteq B$ implies $|A|\le|B|$ via the inclusion injection. The converse fails for $A=\{0\},B=\{1\}$, since they are equinumerous but $A\not\subseteq B$. If both cardinal inequalities hold then Schr\"oder--Bernstein gives $|A|=|B|$.
+
+\question{c}{4}{\provisional Let $A,B,C$ be arbitrary sets. Prove that $|A|\leq|B|$ implies $|A\times C|\leq|B\times C|$. Identify the corresponding property of cardinal multiplication and construct a counterexample showing that strict inequality need not be preserved even when $C$ is nonempty.}
+Choose an injection $f:A\to B$. Then $(a,c)\mapsto(f(a),c)$ injects $A\times C$ into $B\times C$: equal images force equal second coordinates and, by injectivity, equal first coordinates. Thus cardinal multiplication is monotone. Strictness fails for $A=\{0\}, B=\{0,1\}, C=\N$. Their products both have cardinal $\aleph_0$: identify the first with $\N$ and the second via $(i,n)\mapsto2n+i$.
+
+\end{document}

@@ -1,0 +1,147 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{report}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=21mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{1}\setcounter{tocdepth}{0} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdftitle={Discrete Mathematics I: Theory Practice Set 17},
+  pdfcreator={LaTeX}}
+
+\author{}
+\date{}
+
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\newtheoremstyle{notesresult}{4pt}{4pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{notesresult}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{strategy}{Strategy}
+\newtheorem*{example}{Example}
+\newtheorem*{exercise}{Exercise}
+
+\titleformat{\chapter}[hang]{\normalfont\Large\bfseries}{\thechapter.}{0.7em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt}{4pt}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt}{3pt}
+\titleformat{\subsubsection}{\normalfont\normalsize\itshape}{}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{5pt plus 1pt}{2pt}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{3pt plus 1pt}
+\setlist{nosep,topsep=3pt,leftmargin=*}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\ran}{\operatorname{Ran}}
+
+\usepackage{needspace}
+\pagestyle{plain}
+\newcommand{\setheading}[2]{\noindent{\Large\bfseries Practice Set #1}\hfill{\small #2}\par\vspace{2pt}\noindent\rule{\linewidth}{0.4pt}\par}
+\newcommand{\problemheading}[1]{\par\addvspace{8pt}\needspace{3\baselineskip}\noindent\textbf{Exercise #1.}\par}
+\newenvironment{problemitems}{\begin{enumerate}[label=\textbf{(\alph*)},leftmargin=2em,labelsep=.5em,topsep=2pt,itemsep=4pt,parsep=0pt,partopsep=0pt]}{\end{enumerate}}
+\newcommand{\points}[1]{\hspace{.3em}\mbox{\footnotesize\textbf{(#1 points)}}}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\begin{document}
+\setheading{17}{Advanced theory}
+{\small Unofficial practice. Based on lectures through 18 December 2026 and related theory; countable includes finite and countably infinite sets. Assume Choice where needed.\par Throughout, $\mathbb N=\{0,1,2,\ldots\}$ and $\ulcorner n\urcorner=\{i\in\mathbb N:i<n\}$. Complements are relative to the given universe.\par}\vspace{2pt}
+Theoretical part.
+\textbf{Total: 40 points.}\par
+\problemheading{1}
+\begin{problemitems}
+\item Let $A\subseteq U$. For which sets $A$ are $(\forall x\in A)P(x)$ and $(\exists x\in A)P(x)$ equivalent for every predicate $P$ on $U$? Justify your answer. \points{2}
+\item Let $P,Q$ be formulas on the same universe $U$. Find three equivalent set-theoretic descriptions of the assertion that $P$ is a sufficient condition for $Q$ throughout $U$. Prove that your descriptions are equivalent. \points{3}
+\item State and prove both De Morgan laws for logical statements. Explain why these equivalences imply the corresponding identities of sets. Can the set identities, in turn, establish the logical equivalences? Motivate your answer. \points{4}
+\end{problemitems}
+\problemheading{2}
+\begin{problemitems}
+\item Let $x,y\in\mathbb Z$. Consider the statement that if $x+y$ is even, then $x$ and $y$ have the same parity. Formulate its contrapositive and its converse. Decide which of the three statements hold and justify your answers. \points{3}
+\item Let $X,Y$ be finite nonempty sets. Determine when every function $f:X\to Y$ must take the same value at two distinct elements of $X$. Explain how your result is related to the pigeon-hole principle. \points{3}
+\item A nonempty subset of $\mathbb Z$ is bounded below. Must it have a least element? Prove your answer and explain whether the same argument works for subsets of $\mathbb R$. \points{3}
+\end{problemitems}
+\problemheading{3}
+\begin{problemitems}
+\item Provide the theoretical formulation of the induction principle and prove it from the well-ordering of $\mathbb N$. Obtain the logical formulation from the result. Explain how the hypotheses and conclusion of the logical formulation are translated into conditions on a set. \points{4}
+\item Let $\mathcal I$ be the family of inductive subsets of $\mathbb R$. Decide which of binary union, binary intersection and set difference preserve membership in $\mathcal I$. Explain what your answer tells us about the construction of the smallest inductive set. \points{3}
+\item Fix a positive integer $d$. For $B\subseteq\{0,\ldots,d-1\}$, let $S\subseteq\mathbb N$ contain $B$ and satisfy $n\in S\Rightarrow n+d\in S$. Characterize those $B$ for which these conditions force $S=\mathbb N$. Prove your characterization. \points{4}
+\end{problemitems}
+\problemheading{4}
+\begin{problemitems}
+\item Let $X$ be nonempty and $f:X\to Y$ a function. Which properties of $f$ are characterized by the relation $x\mathcal R y\iff f(x)=f(y)$ being the equality relation or the relation $X\times X$? Describe the respective partitions of $X$. \points{3}
+\item Suppose $f:A\to B$ is a bijection of nonempty sets, and choose arbitrary $a\in A$, $b\in B$. Must the restriction of $f$ give a bijection $A\setminus\{a\}\to B\setminus\{b\}$? If not, construct a bijection between the smaller sets. Identify a result from the lectures which uses this idea. \points{4}
+\item Let $A$ be a finite nonempty set. Prove that the set of all finite sequences with entries in $A$ is countably infinite. Characterize exactly when the set of all functions $\mathbb N\to A$ is countable, and justify the different cases using results from the lectures. \points{4}
+\end{problemitems}
+\end{document}

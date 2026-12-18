@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 08 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 08 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 08: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What is the meaning of the symbol $\Leftrightarrow$? How can a biconditional be expressed using implications?}
+$P\Leftrightarrow Q$ is true iff $P$ and $Q$ have equal truth values. As a compound statement it is equivalent to $(P\Rightarrow Q)\land(Q\Rightarrow P)$. Propositional equivalence asserts that this biconditional holds under every truth assignment.
+
+\question{b}{3}{Let $P,Q$ have common universe $U$. Express $X_P=X_Q$ as a logical statement, and explain how a proof by double inclusion corresponds to proving two implications. Does equality of the characteristic sets say that both formulas are true everywhere?}
+$X_P=X_Q\iff(\forall x\in U)(P(x)\Leftrightarrow Q(x))$. The inclusion $X_P\subseteq X_Q$ means $P(x)\Rightarrow Q(x)$ for every $x$, and the reverse means $Q(x)\Rightarrow P(x)$. Equality means the formulas have the same truth value at every point, not that both are true everywhere (both characteristic sets may even be empty).
+
+\question{c}{4}{Let $R(x)=(\forall y\in Y)P(x,y)$, where $x\in X$. Express the negation of $(\exists x\in X)R(x)$ without using $R$. Compare the result with the formula obtained by interchanging its quantifiers, and give a counterexample to any invalid implication.}
+\[
+\neg(\exists x\in X)(\forall y\in Y)P(x,y)
+\equiv(\forall x\in X)(\exists y\in Y)\neg P(x,y).
+\]
+After interchanging quantifiers the statement is $(\exists y\in Y)(\forall x\in X)\neg P(x,y)$. It implies the displayed result because its witness works for all $x$. The reverse fails for $X=Y=\{0,1\}$, $P(x,y):(x\ne y)$: choose $y=x$ in the displayed statement, but no common $y$ works.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Prove by contraposition that if an integer has an even square then it is even. Explain the logical equivalence that justifies this proof and determine whether the converse holds.}
+The contrapositive of $x^2$ even $\Rightarrow x$ even is $x$ odd $\Rightarrow x^2$ odd. If $x=2k+1$, then $x^2=2(2k^2+2k)+1$, which is odd. The equivalence $(P\Rightarrow Q)\equiv(\neg Q\Rightarrow\neg P)$ proves the original. Its converse also holds: if $x=2k$, then $x^2=4k^2$ is even.
+
+\question{b}{3}{Why must two of any $13$ distinct integers be congruent modulo $12$? Explain how the equivalence relation modulo $12$ gives rise to a counting argument, and decide whether $12$ integers would suffice.}
+Congruence modulo $12$ partitions $\Z$ into the $12$ residue classes $0,1,\ldots,11$ modulo $12$. Map the $13$ distinct integers to their remainders. Pigeonhole forces two to share a remainder and hence be congruent. Twelve integers do not suffice in general: $0,1,\ldots,11$ have pairwise distinct remainders.
+
+\question{c}{3}{Is every subset of a well-ordered set well-ordered under the induced order? Prove your answer. Explain why the analogous assertion about subsets of a totally ordered set having a first element can fail.}
+Yes. If $S$ is a subset of a well-ordered set $X$, the induced order is total. Every nonempty $B\subseteq S$ is also a nonempty subset of $X$, so its least element in $X$ belongs to $B$ and is least in the induced order. The empty subset satisfies the definition vacuously. A total order merely having a first element does not give this: $[0,\infty)$ has first element $0$, but $(0,1)$ has none.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{Provide the theoretical and practical formulations of induction. Derive the practical one and explain precisely how membership, successor closure and equality of sets translate into the logical formulation.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+
+\textbf{Practical formulation.} Let $P(n)$ be a formula with universe $\N$. If $P(0)$ holds and $(\forall n\in\N)(P(n)\Rightarrow P(n+1))$ holds, then $(\forall n\in\N)P(n)$ holds.
+The characteristic set $X_P=\{n\in\N:P(n)\}$ contains $0$ by $P(0)$ and is a subset of $\N$. The implication $P(n)\Rightarrow P(n+1)$ is precisely $n\in X_P\Rightarrow n+1\in X_P$. Theoretical induction gives $X_P=\N$, equivalent to universal truth of $P$ on $\N$.
+
+\question{b}{3}{An inductive step relies on all earlier cases. State the relevant induction principle and explain why proving its conclusion does not require assuming the entire universal statement as an inductive hypothesis.}
+\textbf{Strong induction.} Let $P(n)$ be a formula on $\N$. If $P(0)$ holds and, for every $k\in\N$, $[P(0)\land\cdots\land P(k)]\Rightarrow P(k+1)$ holds, then $(\forall n\in\N)P(n)$ holds.
+At each fixed $k$, the strong inductive hypothesis concerns only $P(0),\ldots,P(k)$, used to prove $P(k+1)$; it is not the assertion that $P$ holds for all natural numbers. With $Q(k)=\bigwedge_{i=0}^kP(i)$, this is an ordinary inductive implication $Q(k)\Rightarrow Q(k+1)$.
+
+\question{c}{4}{Let $F_i=2^{2^i}+1$. Assuming the tutorial identity $\prod_{i=0}^n F_i=F_{n+1}-2$, prove that $F_i$ and $F_j$ are relatively prime whenever $i<j$. Explain the role of the identity and the parity of the Fermat numbers.}
+For $i<j$, the given identity at $n=j-1$ yields $\prod_{k=0}^{j-1}F_k=F_j-2$. In particular $F_i\mid F_j-2$. Any common positive divisor $d$ of $F_i,F_j$ divides both $F_j-2$ and $F_j$, hence divides $2$. Every $F_i$ is odd, so $d$ is odd; thus $d=1$. Therefore $F_i,F_j$ are relatively prime.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4}
+\question{a}{3}{What does it mean for a set to have cardinality $n\in\mathbb N$? Which set represents cardinality zero? Can a nonempty set represent zero?}
+$|X|=n$ means $X\sim\fin n$ via a bijection, with $n$ unique by the canonical finite-set theorem. The empty set represents zero; no nonempty set is equinumerous with it because a function from the nonempty set to $\varnothing$ does not exist.
+
+\question{b}{4}{Assume the theorem for a family of countable sets indexed by $\mathbb N$. Deduce the corresponding theorem for a family $(X_a)_{a\in A}$ indexed by an arbitrary countable set $A$. Explain the reindexing equality and deal with an empty index set.}
+If $A=\varnothing$, the union is empty. Otherwise choose a surjection $f:\N\to A$ using countability and the nonempty codomain. Then
+\[
+\bigcup_{a\in A}X_a=\bigcup_{n\in\N}X_{f(n)}.
+\]
+For the first inclusion, $x\in X_a$ for some $a$ and there is $n$ with $f(n)=a$. For the reverse inclusion, $f(n)\in A$. Each reindexed set is countable, so the assumed theorem proves the union countable. Repeated indices do not affect it.
+
+\question{c}{4}{Does comparison by injections necessarily define a partial order on an arbitrary family of sets? Prove the properties it always satisfies and give a counterexample to any property that can fail. Explain why inclusion of sets has a different outcome.}
+On sets let $X\preceq Y$ mean an injection $X\to Y$ exists. It is reflexive (identity) and transitive (composition of injections), but generally not antisymmetric: the distinct sets $\{0\},\{1\}$ admit injections both ways. Thus it is a preorder, not necessarily a partial order. Inclusion is reflexive and transitive and also antisymmetric by extensionality, since $X\subseteq Y$ and $Y\subseteq X$ imply $X=Y$. The injections only compare cardinalities, not literal inclusion.
+
+\end{document}

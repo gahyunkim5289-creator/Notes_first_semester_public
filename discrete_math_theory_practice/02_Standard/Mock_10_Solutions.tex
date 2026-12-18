@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage{xcolor,needspace,fancyhdr,microtype}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{233349}
+\definecolor{muted}{HTML}{505963}
+\definecolor{rulecolor}{HTML}{DCE0E5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\abovedisplayskip}{5pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 2pt minus 1pt}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\fin}[1]{\ulcorner #1\urcorner}
+\newcommand{\provisional}{\textsuperscript{\ensuremath{\dagger}}\,}
+\newcommand{\key}[1]{\par{\small\itshape\color{muted}Check: #1}\par}
+\newcommand{\exercisehead}[3]{\needspace{8\baselineskip}\par\addvspace{8pt}{\large\bfseries\color{ink}Exercise #1}\hfill{\small\bfseries #2 points}\par{\footnotesize\color{muted}Review: #3}\par{\color{rulecolor}\hrule}\vspace{4pt}}
+\newcommand{\question}[3]{\needspace{6\baselineskip}\par\addvspace{6pt}{\small\color{muted}\textbf{(#1) [#2 points]}\enspace #3\par}\nobreak\vspace{2pt}\noindent\textbf{Model answer.}\enspace}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Discrete Mathematics I}
+\rhead{\small Practice Set 10 \textbullet{} Model solutions}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\hypersetup{pdftitle={Discrete Mathematics I -- Practice Set 10 -- Model Solutions}}
+\begin{document}
+{\Large\bfseries\color{ink}Practice Set 10: Model solutions}\hfill{\small\bfseries Standard}\par
+{\small\color{muted}Unofficial theory practice \textbullet{} 40 points \textbullet{} Lecture scope through 18 December 2026}\par
+{\small Based on the integrated lecture notes and the Logic, Induction and Countability supplement. Throughout, $\N=\{0,1,\ldots\}$, $\fin n=\{i\in\N:i<n\}$, countable includes finite sets, and complements are relative to the given universe. Choice is assumed where needed. \provisional{} marks provisional material. Points reproduce the question sheet, not an official marking scheme.}\par
+\exercisehead{1}{9}{Lecture Chs.~1--2; Supplement \S1 (logic and characteristic sets)}
+\question{a}{2}{What is the truth-value function of a statement? How is the truth value of an implication expressed in terms of its two components?}
+The truth-value function sends a statement $P$ to $T(P)=1$ if true, $0$ if false, under a given assignment. For $p=T(P)$, $q=T(Q)$, $T(P\Rightarrow Q)=1-p+pq$.
+
+\question{b}{3}{Let $P,Q$ have the same universe $U$. Determine when $X_{P\land Q}=X_P$ and when $X_{P\lor Q}=X_Q$. Are these conditions equivalent? Prove your answer and interpret the common condition in terms of logic.}
+$X_{P\land Q}=X_P\cap X_Q=X_P$ iff $X_P\subseteq X_Q$: if equality holds each member of $X_P$ is in $X_Q$, and if inclusion holds intersection is $X_P$. Similarly $X_{P\lor Q}=X_P\cup X_Q=X_Q$ iff $X_P\subseteq X_Q$. Thus both conditions are equivalent to $(\forall x\in U)(P(x)\Rightarrow Q(x))$.
+
+\question{c}{4}{Let $P(x)=(\forall y\in Y)Q(x,y)$, where $x\in X$. Negate $(\exists x\in X)P(x)$ using only $Q$ and logical operations. Repeat for $P(x)=(\exists y\in Y)Q(x,y)$ and explain the common logical rule.}
+For $P(x)=(\forall y\in Y)Q(x,y)$ we get
+\[
+\neg(\exists x\in X)(\forall y\in Y)Q(x,y)
+\equiv(\forall x\in X)(\exists y\in Y)\neg Q(x,y).
+\]
+If $P(x)=(\exists y\in Y)Q(x,y)$, the negation is $(\forall x\in X)(\forall y\in Y)\neg Q(x,y)$. Each negation passing through a quantifier switches $\exists$ and $\forall$; the positions of variables are preserved.
+
+\exercisehead{2}{9}{Lecture Ch.~3 and \S4.1; \S\S6.3--6.5 (finite sets)}
+\question{a}{3}{Let $x\in\mathbb Z$. If $4$ divides $x$, then $x$ is even. Prove the implication and decide whether divisibility by $4$ is necessary or sufficient for evenness. Explain how a counterexample settles the remaining question.}
+If $4\mid x$, then $x=4k=2(2k)$, so $x$ is even. Thus divisibility by $4$ is sufficient. It is not necessary, since $x=2$ is even but not divisible by $4$. This counterexample disproves the converse.
+
+\question{b}{3}{Express the infinitude of primes as an assertion that for every finite list of primes there exists a prime not in that list. Explain how Euclid's construction proves this assertion, including why the constructed integer need not itself be prime.}
+The assertion is: for every finite list of primes $p_1,\ldots,p_k$, there is a prime $q$ with $q\ne p_i$ for all $i$. For a nonempty list set $M=p_1\cdots p_k+1$. Since $M>1$, it has a prime divisor $q$. Each $p_i$ divides $M-1$ and therefore cannot divide $M$ (else divides $1$). Thus $q$ is absent from the list; $M$ itself need not be prime. For an empty list take $q=2$. No finite list exhausts all primes.
+
+\question{c}{3}{Can a proper subset of an inductive subset of $\mathbb R$ also be inductive? Give an example. Explain why the answer changes if the original set is $\mathbb N$.}
+Yes: $\N\subsetneq[0,\infty)$ and both are inductive. But if $S\subseteq\N$ is inductive, the hypotheses of theoretical induction hold and $S=\N$. No proper inductive subset of $\N$ exists.
+
+\exercisehead{3}{11}{Lecture Chs.~4--5, \S6.16; Supplement \S\S2, 4}
+\question{a}{4}{Reconstruct the proof of theoretical induction from well-ordering. Explain why closure under successor and membership of $0$ address distinct possibilities in the argument. State the theorem precisely.}
+\textbf{Theoretical formulation.} Let $X$ be a set satisfying $X\subseteq\N$, $0\in X$, and $(\forall n\in\N)(n\in X\Rightarrow n+1\in X)$. Then $X=\N$.
+Suppose $X\ne\N$. By $X\subseteq\N$, the set $Y=\N\setminus X$ is nonempty. By well-ordering let $a=\min Y$. Since $0\in X$, $a\ne0$, so $a=b+1$ for some $b\in\N$. Since $b<a$ and $a=\min Y$, $b\notin Y$, hence $b\in X$. Successor closure gives $a=b+1\in X$, contradicting $a\in Y$. Therefore $X=\N$.
+The base assumption rules out the least omission being $0$. The closure assumption rules out a nonzero least omission using its predecessor. Without one of these assumptions the corresponding part of the argument fails.
+
+\question{b}{3}{State ordinary and strong induction. Describe an inductive step in which the latter permits the use of an earlier case not explicitly supplied by the former. Explain why the two principles nevertheless have the same logical strength.}
+\textbf{Practical formulation.} Let $P(n)$ be a formula with universe $\N$. If $P(0)$ holds and $(\forall n\in\N)(P(n)\Rightarrow P(n+1))$ holds, then $(\forall n\in\N)P(n)$ holds.
+
+\textbf{Strong induction.} Let $P(n)$ be a formula on $\N$. If $P(0)$ holds and, for every $k\in\N$, $[P(0)\land\cdots\land P(k)]\Rightarrow P(k+1)$ holds, then $(\forall n\in\N)P(n)$ holds.
+For example, in the existence proof of prime factorization, composite $n=ab$ with $1<a,b<n$ requires the results for $a,b$, which need not equal $n-1$. Define $Q(n)=\bigwedge_{k=0}^nP(k)$ on $\N$. Under strong induction hypotheses, $Q(0)$ holds and $Q(n)\Rightarrow Q(n+1)$ because $Q(n)$ gives $P(n+1)$. Ordinary induction on $Q$ proves every $P(n)$. Conversely a strong hypothesis contains the ordinary one, so ordinary induction follows from strong induction.
+
+\question{c}{4}{Let $(X_i)_{i\in\mathbb N}$ be a family of countable sets. Using only the two-set union theorem and induction, prove that $U_n=\bigcup_{i=0}^n X_i$ is countable for every $n$. Explain why these finite-stage conclusions alone do not prove that the full union is countable, and name the additional theorem that does.}
+Put $P(n):U_n$ is countable. $U_0=X_0$ is countable. Suppose $U_n$ is countable for arbitrary $n$. Then $U_{n+1}=U_n\cup X_{n+1}$ is countable by the two-set union theorem. Induction proves every $U_n$ is countable. This is a statement about each finite stage, not directly about their infinite union. Since $\bigcup_i X_i=\bigcup_n U_n$, the countable-union theorem is the additional result giving countability of the full union.
+
+\exercisehead{4}{11}{Lecture Ch.~6; Supplement \S\S3--4; provisional cardinal arithmetic}
+\question{a}{3}{Define finite sets. State the proposition on equinumerosity of canonical finite sets. Why is that proposition necessary for the definition of finite cardinality?}
+$X$ is finite iff there is $n\in\N$ with $X\sim\fin n$. The canonical finite-set theorem is $\fin m\sim\fin n\iff m=n$. It ensures uniqueness of the number: two bijections from $X$ to canonical sets compose with an inverse to give a bijection between those canonical sets, hence the numbers agree.
+
+\question{b}{4}{Let $f:X\to Y$ be injective. Prove that $X$ and its image under $f$ are equinumerous. Explain why this result permits one to reformulate comparison of cardinalities as the existence of a suitably chosen subset.}
+The corestriction $\widetilde f:X\to f[X]$ is injective because $f$ is and surjective by the definition of image. Thus $X\sim f[X]\subseteq Y$. Conversely if $X\sim S$ for some $S\subseteq Y$, compose a bijection $X\to S$ with inclusion $S\hookrightarrow Y$. Hence $|X|\le|Y|$ iff some subset of $Y$ is equinumerous with $X$.
+
+\question{c}{4}{\provisional Define cardinal multiplication. If $A\sim A'$ and $B\sim B'$, prove that $A\times B\sim A'\times B'$, explaining why this makes multiplication well-defined. Justify the identities $\alpha\cdot0=0$ and $\alpha\cdot1=\alpha$ directly using sets.}
+Define $\alpha\cdot\beta=|A\times B|$ for $|A|=\alpha$, $|B|=\beta$. If $f:A\to A'$ and $g:B\to B'$ are bijective, $(a,b)\mapsto(f(a),g(b))$ is a bijection with inverse $(a',b')\mapsto(f^{-1}(a'),g^{-1}(b'))$. The value thus does not depend on representatives. Also $A\times\varnothing=\varnothing$, so $\alpha\cdot0=0$; for any singleton $\{b\}$, projection $A\times\{b\}\to A$ is bijective, giving $\alpha\cdot1=\alpha$.
+
+\end{document}
