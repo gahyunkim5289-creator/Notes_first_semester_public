@@ -114,7 +114,7 @@
 \vspace{4pt}
 {\normalsize November--December 2026\par}
 \vspace{12pt}
-Nine lectures, 12 November--17 December 2026. Definitions, results, proofs and examples, arranged by topic from the lecture notes. Selected clarifications and supplementary arguments are identified where appropriate. Throughout these notes, $\N=\{0,1,2,\ldots\}$.\par
+Ten lectures, 12 November--18 December 2026. Definitions, results, proofs and examples, arranged by topic from the lecture notes. Selected clarifications and supplementary arguments are identified where appropriate. Throughout these notes, $\N=\{0,1,2,\ldots\}$.\par
 \vspace{8pt}
 {\large\bfseries Contents\par}
 \makeatletter\@starttoc{toc}\makeatother
@@ -766,7 +766,7 @@ Only uniqueness uses Euclid's lemma. Strong induction is useful since $a,b,N/p_1
 \end{remark}
 
 \chapter{Cardinality}\label{ch:card}
-\emph{10--17 December 2026}
+\emph{10--18 December 2026}
 
 \section{Equinumerosity}
 \begin{definition}[Equinumerosity]
@@ -1085,7 +1085,7 @@ In preparation for operations on cardinalities, the lecture asks how the cardina
 
 For arbitrary sets $A,B$, the inclusions $A\cap B\subseteq A$ and $A\cap B\subseteq B$ give
 \[|A\cap B|\le |A|,\qquad |A\cap B|\le |B|.\]
-In particular, the intersection is countable if either set is countable (supplementary consequence). The following result concerns unions; no separate theorem about Cartesian products is developed in this lecture.
+In particular, the intersection is countable if either set is countable (supplementary consequence). The following result concerns unions; no separate theorem about Cartesian products is developed in the lecture of 17 December.
 
 \section{Cantor's theorem for countable unions}\label{sec:countable-union}
 \begin{theorem}[Countable union of countable sets]\label{thm:countable-union}
@@ -1141,5 +1141,168 @@ The triangular numbers $T_s$ increase strictly and are unbounded. For each $k\in
 \begin{remark}
 Repetitions within a column or between columns are allowed. A surjection from $\N$ suffices for the desired upper bound on cardinality. This is different from the construction of Theorem~\ref{thm:infinite-lower-bound}, where distinct images are essential but surjectivity is not required. The diagonal traversal itself is explicit; Choice enters through the selection of enumerations.
 \end{remark}
+
+\newpage
+\emph{Continuation: 18 December 2026}
+
+\section{Unions indexed by a countable set}
+Theorem~\ref{thm:countable-union} extends to an arbitrary countable index set.
+\begin{corollary}[Countable index set]\label{cor:countable-index}
+Assuming the Axiom of Choice, let $A$ be a countable set and let $(X_\alpha)_{\alpha\in A}$ be a family of countable sets. Then
+\[\left|\bigcup_{\alpha\in A}X_\alpha\right|\le\aleph_0.\]
+\end{corollary}
+\begin{proof}
+If $A=\varnothing$, the union is empty and hence countable (supplement). Otherwise, since $|A|\le\aleph_0$, Proposition~\ref{prop:surjection-cardinality} supplies a surjection $f:\N\to A$. Thus every $\alpha\in A$ equals $f(m)$ for some $m\in\N$, and
+\[\bigcup_{\alpha\in A}X_\alpha=\bigcup_{m\in\N}X_{f(m)}.\]
+Indeed, if $x\in X_\alpha$ for some $\alpha\in A$, take a preimage $m$ of $\alpha$; then $x\in X_{f(m)}$. Conversely, if $x\in X_{f(m)}$ for some $m\in\N$, then $f(m)\in A$ and $x$ belongs to the left-hand union. Each $X_{f(m)}$ is countable by hypothesis. By Theorem~\ref{thm:countable-union},
+\[\left|\bigcup_{\alpha\in A}X_\alpha\right|=\left|\bigcup_{m\in\N}X_{f(m)}\right|\le\aleph_0.\]
+\end{proof}
+\begin{remark}
+Countability of $A$ permits reindexing; countability of each $X_\alpha$ permits application of the union theorem. Repeating an index does not change the union. In particular, a finite union of countable sets is countable.
+\end{remark}
+
+\section{Countability of the integers}
+\begin{corollary}\label{cor:integers-countable}
+The set $\Z$ is countably infinite, i.e. $|\Z|=\aleph_0$.
+\end{corollary}
+\begin{proof}
+Since $\N\subsetneq\Z$, inclusion gives $\aleph_0\le|\Z|$. For the reverse inequality define
+\[f:\N\to\Z,\qquad f(n)=-n.\]
+\textbf{Injectivity.} For $n,m\in\N$,
+\[f(n)=f(m)\iff -n=-m\iff n=m.\]
+\textbf{Surjectivity.} For a fixed $z\in\Z$,
+\[(\exists n\in\N)(f(n)=z)\iff -z\in\N\iff z\le0.\]
+In particular, $1$ has no preimage. Thus $f$ is not surjective onto $\Z$. However, the corestriction
+\[\widetilde f:\N\to f(\N),\qquad \widetilde f(n)=f(n)\]
+is injective and, by definition of the range, surjective. Consequently,
+\[f(\N)=\{z\in\Z:z\le0\},\qquad |f(\N)|=|\N|=\aleph_0.\]
+The nonnegative and nonpositive integers together exhaust $\Z$:
+\[\Z=\N\cup f(\N).\]
+Both sets in the union are countable, so Corollary~\ref{cor:countable-index} gives $|\Z|\le\aleph_0$. Combining the inequalities, $|\Z|=\aleph_0$.
+\end{proof}
+\begin{remark}
+The proof does not claim that $f:\N\to\Z$ is a bijection. Rather, its image is equinumerous with $\N$. The sign in the preimage condition is corrected from $z\ge0$ in the lecture sources to $z\le0$.
+\end{remark}
+
+\section{Finite Cartesian products of countable sets}
+The lecture now considers the operation of taking a finite Cartesian product, as opposed to a countable union.
+\begin{theorem}[Finite product of countable sets]\label{thm:countable-product}
+Assuming the Axiom of Choice, if $n\ge1$ and $X_1,\ldots,X_n$ are countable sets, then
+\[\left|\prod_{i=1}^{n}X_i\right|=|X_1\times\cdots\times X_n|\le\aleph_0.\]
+\end{theorem}
+\begin{strategy}
+Use induction on the number of factors. Express the product of two sets as a union indexed by the second factor and prove that each member of this family is equinumerous with the first factor.
+\end{strategy}
+\begin{proof}
+The case $n=1$ is immediate. The lecture starts the main induction at $n=2$.
+
+\textbf{Base case ($n=2$).} Write
+\[X_1\times X_2=\bigcup_{x\in X_2}(X_1\times\{x\}).\]
+Indeed, $(a,b)\in X_1\times X_2$ if and only if $a\in X_1$ and $b\in X_2$, i.e. $(a,b)$ belongs to one of the sets $X_1\times\{x\}$ with $x\in X_2$.
+
+For a fixed $x\in X_2$, define
+\[p_x:X_1\times\{x\}\to X_1,\qquad (a,x)\mapsto a.\]
+If $p_x(a,x)=p_x(b,x)$, then $a=b$ and $(a,x)=(b,x)$. Thus $p_x$ is injective. For every $a\in X_1$, the element $(a,x)\in X_1\times\{x\}$ maps to $a$; hence $p_x$ is surjective. Therefore
+\[|X_1\times\{x\}|=|X_1|\le\aleph_0.\]
+Both the index set $X_2$ and every member $X_1\times\{x\}$ are countable. Applying Corollary~\ref{cor:countable-index},
+\[|X_1\times X_2|=\left|\bigcup_{x\in X_2}(X_1\times\{x\})\right|\le\aleph_0.\]
+This also includes the case of an empty factor.
+
+\textbf{Inductive hypothesis.} Fix $n\ge2$ and suppose that the product of any $n$ countable sets is countable.
+
+\textbf{Inductive step.} Let $X_1,\ldots,X_{n+1}$ be countable sets, and put
+\[Y:=\prod_{i=1}^{n}X_i=X_1\times\cdots\times X_n.\]
+By the inductive hypothesis, $|Y|\le\aleph_0$. Grouping the first $n$ coordinates gives
+\[\left|\prod_{i=1}^{n+1}X_i\right|=|\underbrace{Y}_{\text{countable by I.H.}}\times\underbrace{X_{n+1}}_{\text{countable by hypothesis}}|\le\aleph_0,\]
+where the inequality follows from the case $n=2$. This proves the inductive step and hence the theorem.
+\end{proof}
+\begin{remark}[Supplement]
+Grouping the factors means using the natural bijection $(x_1,\ldots,x_{n+1})\mapsto((x_1,\ldots,x_n),x_{n+1})$, rather than asserting literal equality of differently formed tuples. Under the usual empty-product convention $\prod_{i=1}^{0}X_i=\{()\}$, the theorem also holds for $n=0$. The lecture treats finite products; no claim is made here about arbitrary countable products.
+\end{remark}
+
+\section{Countability of the rational numbers}
+\begin{corollary}\label{cor:rationals-countable}
+The set $\mathbb Q$ is countably infinite, i.e. $|\mathbb Q|=\aleph_0$.
+\end{corollary}
+\begin{proof}
+Since $\Z$ is countable by Corollary~\ref{cor:integers-countable}, Theorem~\ref{thm:countable-product} gives $|\Z\times\Z|\le\aleph_0$. Define
+\[f:\Z\times\Z\to\mathbb Q,\qquad f(a,b)=\begin{cases}
+\dfrac{a}{b},&b\ne0,\\[3pt]
+0,&b=0.
+\end{cases}\]
+The second case makes $f$ a well-defined function on the whole Cartesian product. This map is not injective: $(0,0)\ne(1,0)$ but $f(0,0)=f(1,0)=0$.
+
+To prove surjectivity, take an arbitrary $q\in\mathbb Q$. By definition of a rational number there are $a,b\in\Z$ with $b\ne0$ and $q=a/b$. Then $(a,b)\in\Z\times\Z$ and $f(a,b)=q$. Hence $f$ is surjective. Proposition~\ref{prop:surjection-cardinality} yields
+\[|\mathbb Q|\le|\Z\times\Z|\le\aleph_0.\]
+Since $\N\subseteq\mathbb Q$, we also have $\aleph_0\le|\mathbb Q|$. Therefore $|\mathbb Q|=\aleph_0$.
+\end{proof}
+\begin{remark}
+Injectivity of the quotient map is not required: the purpose of the map is to show that $\mathbb Q$ has cardinality at most that of its domain. Distinct representations of the same rational number are allowed.
+\end{remark}
+
+\subsection{Alternative proof of Corollary~\ref{cor:integers-countable}}
+The lecture returns to $\Z$ and writes it as a countable union of finite sets:
+\[\Z=\bigcup_{n\in\N}\{n,-n\}.\]
+For each $n\in\N$, the set $\{n,-n\}$ has at most two elements (one when $n=0$), so is countable. Every integer is either $n$ or $-n$ for some $n\in\N$, and every element of the union is an integer. Theorem~\ref{thm:countable-union} gives $|\Z|\le\aleph_0$. Inclusion of $\N$ again gives the lower bound, and therefore $|\Z|=\aleph_0$.
+
+\section{From countable to uncountable sets}
+The familiar number systems give the chain
+\[\N\subsetneq\Z\subsetneq\mathbb Q\subsetneq\R\subsetneq\mathbb C.\]
+Although these inclusions are proper, the preceding results show that
+\[\N\sim\Z\sim\mathbb Q,\qquad |\N|=|\Z|=|\mathbb Q|=\aleph_0.\]
+The lecture raises the question of the cardinalities of $\R$ and $\mathbb C$, without establishing them at this point.
+
+For finite sets, $A\subsetneq B$ implies $|A|<|B|$ (Proposition~\ref{prop:subset}). For infinite sets, proper inclusion need not imply a strict cardinal inequality, as $\N\subsetneq\Z$ illustrates. In either case inclusion still gives $|A|\le|B|$.
+
+\begin{definition}[Uncountable set]\label{def:uncountable}
+A set $X$ is uncountable if it is not countable. In the Choice framework of the lecture, equivalently,
+\[|X|>\aleph_0.\]
+\end{definition}
+Do sets of cardinality strictly greater than $\aleph_0$ exist? Moreover, is there always a cardinality larger than a given one?
+
+Recall that the power set of a set $X$ is $\mathcal P(X)=\{Y:Y\subseteq X\}$. Iterating the operation gives $\mathcal P(\N)$, $\mathcal P^2(\N):=\mathcal P(\mathcal P(\N))$, and so on. The lecture anticipates the strict inequalities
+\[\aleph_0=|\N|<|\mathcal P(\N)|<|\mathcal P(\mathcal P(\N))|<\cdots.\]
+(The equality at $\aleph_0$ corrects the strict inequality in the lecture's handwritten chain.) The next theorem explains why each step produces a strictly larger cardinality.
+
+\section{Cantor's theorem on power sets}\label{sec:cantor-power}
+\begin{theorem}[Cantor's theorem]\label{thm:cantor-power}
+For every set $X$,
+\[|X|<|\mathcal P(X)|.\]
+\end{theorem}
+\begin{strategy}
+First construct an injection from $X$ to $\mathcal P(X)$. Then show that any function from $X$ to $\mathcal P(X)$ misses at least one subset of $X$. Together these facts give a strict cardinal inequality.
+\end{strategy}
+\begin{proof}
+\textbf{Part 1: the non-strict inequality.} Define the singleton map
+\[i:X\to\mathcal P(X),\qquad x\mapsto\{x\}.\]
+It is well-defined because $\{x\}\subseteq X$ for each $x\in X$. For $x,y\in X$,
+\[i(x)=i(y)\iff\{x\}=\{y\}\iff x=y.\]
+Thus $i$ is injective, so $|X|\le|\mathcal P(X)|$.
+
+\textbf{Part 2: no surjection.} Let $f:X\to\mathcal P(X)$ be arbitrary. In particular, $f(x)\subseteq X$ for every $x\in X$. Consider the set
+\[Y:=\{x\in X:x\notin f(x)\}\subseteq X.\]
+Since $Y\subseteq X$, we have $Y\in\mathcal P(X)$. The question is whether $Y$ belongs to $\ran(f)$.
+
+Suppose that $Y\in\ran(f)$. Then there exists an $x_0\in X$ such that $f(x_0)=Y$. By definition of $Y$,
+\[x_0\in Y\iff x_0\notin f(x_0)\iff x_0\notin Y.\]
+There are two possibilities:
+\begin{itemize}
+\item If $x_0\in Y$, the defining condition gives $x_0\notin f(x_0)=Y$.
+\item If $x_0\notin Y$, then $x_0\notin f(x_0)$ and $x_0\in X$, so the defining condition gives $x_0\in Y$.
+\end{itemize}
+Either possibility leads to a contradiction. Therefore
+\[Y\in\mathcal P(X)\setminus\ran(f).\]
+So $f$ is not surjective. Since $f$ was arbitrary, there is no surjection $X\to\mathcal P(X)$ and in particular no bijection.
+
+\textbf{Conclusion.} We have proved $|X|\le|\mathcal P(X)|$ and $|X|\ne|\mathcal P(X)|$. By the definition of strict cardinal comparison,
+\[|X|<|\mathcal P(X)|.\]
+\end{proof}
+\begin{remark}
+The lecture relates the contradiction $x_0\in Y\iff x_0\notin Y$ to Russell's paradox. Here the subset $Y$ is well-defined: the contradiction concerns the assumption that it is a value of $f$, not the existence of $Y$ or the consistency of set theory. This is Cantor's diagonal argument on power sets.
+\end{remark}
+\begin{remark}[Supplement: two diagonal arguments]
+In Theorem~\ref{thm:countable-union}, diagonal traversal gives a surjective enumeration of a union. In Theorem~\ref{thm:cantor-power}, the diagonal membership condition constructs an element outside the range of any proposed surjection. The objectives are opposite. Unlike the preceding applications of countable unions, Cantor's power-set theorem does not require the Axiom of Choice.
+\end{remark}
+Taking $X=\N$ proves that $\mathcal P(\N)$ is uncountable. Iterating the theorem gives the strictly increasing chain of power-set cardinalities above. In particular, there is no largest cardinal.
 
 \end{document}
