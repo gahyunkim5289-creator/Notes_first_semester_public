@@ -1,0 +1,266 @@
+% Discrete Mathematics I, Fall 2026. Compile twice with pdfLaTeX.
+% Based on the six numbered sheets in "Supp 2026 before 1st mid".
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=23mm,headheight=15pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{tikz,fancyhdr}
+\usepackage[hidelinks,pdftitle={Discrete Mathematics I - Lexicographic Order and Bounds in Posets}]{hyperref}
+\definecolor{ink}{HTML}{174C61}
+\definecolor{tint}{HTML}{E4EFF2}
+\newcommand{\lex}{\preceq_{\mathrm{lex}}}
+\newcommand{\slex}{\prec_{\mathrm{lex}}}
+\newcommand{\UB}{\operatorname{UB}}
+\newcommand{\LB}{\operatorname{LB}}
+\newcommand{\topic}[1]{\par\medskip{\large\bfseries #1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1.}\enspace}
+\newtheoremstyle{notes}{5pt}{5pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{notes}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}[definition]{Proposition}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textsc{Discrete Mathematics I}}
+\fancyhead[R]{\small First midterm supplement}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\tikzset{order/.style={line width=.65pt,draw=ink,every node/.style={text=black,
+  inner sep=2pt,font=\normalsize}},member/.style={fill=tint,draw=ink,circle,
+  minimum size=6.8mm,inner sep=.5pt}}
+\begin{document}
+\thispagestyle{plain}
+{\small\textsc{Discrete Mathematics I}\hfill UP -- FAMNIT \quad Fall 2026\par}
+\vspace{4pt}
+{\color{ink}\hrule height .7pt}
+\vspace{7pt}
+{\LARGE\bfseries Lexicographic Order and Bounds in Posets\par}
+{\large First midterm supplement\par}
+\medskip
+\section{Lexicographic order}
+A \emph{partial order} on $X$ is a reflexive, antisymmetric and transitive relation
+$\leq$. The pair $(X,\leq)$ is a \emph{partially ordered set} (poset).
+The order is \emph{total} if every pair is comparable. Write $x<y$ when
+$x\leq y$ and $x\ne y$.
+
+\begin{definition}[Dictionary order]
+Let $(X,\leq)$ be totally ordered and fix an integer $m\geq 1$.
+A word in $X^m$ is a tuple $a=(a_1,\ldots,a_m)$ with $a_i\in X$.
+For distinct words $a,b$, let
+\[
+  k=\min\{i\in\{1,\ldots,m\}:a_i\ne b_i\}.
+\]
+Write $a\slex b$ if $a_k<b_k$. For arbitrary words define
+\[
+  a\lex b \quad\Longleftrightarrow\quad a=b\ \text{ or }\ a\slex b.
+\]
+\end{definition}
+\begin{proposition}\label{prop:lex}
+The lexicographic order on $X^m$ is a total order.
+\end{proposition}
+\begin{proof}
+\textit{Reflexivity.} The equality clause gives $a\lex a$ for every word $a$.
+
+\textit{Antisymmetry.} Suppose $a\lex b$ and $b\lex a$. If $a\ne b$, the first
+differing index $k$ is the same in both comparisons. We would have both $a_k<b_k$
+and $b_k<a_k$, a contradiction. Hence $a=b$.
+
+\textit{Transitivity.} Suppose $a\lex b$ and $b\lex c$. If $a=b$ or $b=c$, the
+conclusion follows by substitution. Otherwise let $i$ and $j$ be the first
+differing indices for $(a,b)$ and $(b,c)$, respectively. All three words agree
+before $r=\min\{i,j\}$. At $r$ the possibilities are
+\[
+\begin{array}{lll}
+ i<j: & a_i<b_i=c_i, & r=i,\\
+ j<i: & a_j=b_j<c_j, & r=j,\\
+ i=j: & a_i<b_i<c_i, & r=i=j.
+\end{array}
+\]
+In each case $a_r<c_r$, so $r$ is the first difference and $a\slex c$.
+
+\textit{Comparability.} For distinct words the set of differing indices is finite
+and nonempty. At its least index $k$, totality on $X$ gives $a_k<b_k$ or
+$b_k<a_k$. This orders the two words. Equal words are comparable by reflexivity.
+\end{proof}
+
+\topic{Four words in alphabetical order}
+\begin{minipage}[c]{.81\linewidth}
+Use the usual order on letters and consider the set
+$W=\{ab,bx,ac,bc\}$. Write $ab$ for the word $(a,b)$. Comparing first letters
+separates the two words starting with $a$ from the two starting with $b$.
+Within each group, compare second letters. This gives
+\[
+ ab\slex ac\slex bc\slex bx.
+\]
+The three comparisons use $b<c$, $a<b$ and $c<x$, respectively.
+The Hasse diagram of $W$ joins consecutive words, with the least word at the bottom. An edge from $x$ up to $y$ means $x\prec y$ with no element strictly between them.
+\end{minipage}\hfill
+\begin{minipage}[c]{.16\linewidth}
+\centering
+\begin{tikzpicture}[order,y=.94cm]
+\foreach \w [count=\i] in {ab,ac,bc,bx} \node (w\i) at (0,\i) {$\w$};
+\draw (w1)--(w2) (w2)--(w3) (w3)--(w4);
+\end{tikzpicture}
+\end{minipage}
+
+\newpage
+\topic{Lexicographic order on pairs}
+On $\{0,1,2\}^2$ with $0<1<2$, write $ij$ for $(i,j)$. For each fixed first coordinate, the
+second runs through $0,1,2$. Every pair in one group precedes every pair in
+the next because the first coordinate decides the comparison. Thus
+\[
+ 00\slex 01\slex 02\slex 10\slex 11\slex 12\slex 20\slex 21\slex 22.
+\]
+In particular, $02\slex 10$ and $12\slex 20$. These are all nine pairs,
+so the Hasse diagram is a single chain with eight edges.
+
+\section{Minimal, maximal, first and last elements}\label{divisibility}
+Let $(S,\preceq)$ be a poset. For a fixed $p\in S$, each condition below is
+required to hold for \emph{every} $x\in S$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Name for $p$ & Condition & Meaning\\
+\midrule
+Minimal & $x\preceq p\ \Rightarrow\ x=p$ & Nothing lies strictly below $p$.\\
+Maximal & $p\preceq x\ \Rightarrow\ x=p$ & Nothing lies strictly above $p$.\\
+First (least) & $p\preceq x$ & $p$ lies below or equals every element.\\
+Last (greatest) & $x\preceq p$ & $p$ lies above or equals every element.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proposition}
+A first element, if it exists, is unique and is the only minimal element.
+A last element, if it exists, is unique and is the only maximal element.
+\end{proposition}
+\begin{proof}
+Suppose $p$ is first. If $x\preceq p$, then also $p\preceq x$, so antisymmetry
+gives $x=p$. Thus $p$ is minimal. Any minimal element $q$ satisfies $p\preceq q$,
+forcing $p=q$ by minimality of $q$. In particular, any other first element
+equals $p$. Reversing the order proves the assertion for a last element.
+\end{proof}
+
+\topic{Divisibility on a finite set}
+\[
+ S=\{1,2,3,4,6,8,9,12,18,24\},\qquad x\preceq y\iff x\mid y.
+\]
+Thus $x\preceq y$ means $y=kx$ for some integer $k$. Divisibility is reflexive
+and transitive. For positive integers, mutual divisibility forces equality.
+
+\medskip
+\begin{minipage}[c]{.43\linewidth}
+\centering
+\begin{tikzpicture}[order,x=1.27cm,y=1.12cm]
+\node (a) at (0,0) {$1$};
+\node[member] (b) at (-1,1) {$2$};
+\node[member] (c) at (1,1) {$3$};
+\node[member] (d) at (-1.6,2) {$4$};
+\node[member] (e) at (0,2) {$6$};
+\node (f) at (1.6,2) {$9$};
+\node (g) at (-2.15,3) {$8$};
+\node[member] (h) at (-.7,3) {$12$};
+\node (i) at (1.1,3) {$18$};
+\node (j) at (-1.43,4) {$24$};
+\draw (a)--(b) (a)--(c) (b)--(d) (b)--(e) (c)--(e) (c)--(f)
+ (d)--(g) (d)--(h) (e)--(h) (e)--(i) (f)--(i) (g)--(j) (h)--(j);
+\end{tikzpicture}\par
+\small Circled subset $A$ (page~\pageref{bounds})
+\end{minipage}\hfill
+\begin{minipage}[c]{.53\linewidth}
+\lead{First element}Since $1\mid x$ for every $x\in S$, the first and only
+minimal element is $1$.
+
+\medskip
+\lead{Maximal elements}Every element other than $18$ and $24$ has a proper
+multiple in $S$. Neither $18$ nor $24$ has one, so both are maximal.
+
+\medskip
+\lead{Last element}There is none. A last element would have to be a multiple
+of both $18$ and $24$. In particular, $24$ is the largest integer in the
+usual order, but $18\nmid24$.
+\end{minipage}
+
+\newpage
+\section{Upper and lower bounds}\label{bounds}
+Let $A\subseteq S$ in a poset $(S,\preceq)$. A bound may lie anywhere in $S$.
+An upper bound must lie above or equal every member of $A$, and a lower bound
+must lie below or equal every member. Collect all candidates in the sets
+\[
+\begin{aligned}
+ \UB_S(A)&=\{u\in S:\ \forall x\in A,\ x\preceq u\},\\
+ \LB_S(A)&=\{\ell\in S:\ \forall x\in A,\ \ell\preceq x\}.
+\end{aligned}
+\]
+\begin{definition}
+The \emph{least upper bound} (supremum) $\sup_S A$ is the first element of
+$\UB_S(A)$. The \emph{greatest lower bound} (infimum) $\inf_S A$ is the last
+element of $\LB_S(A)$, whenever these elements exist.
+\end{definition}
+
+\lead{Proof test}To prove $s=\sup_S A$, show that $s$ is an upper bound and
+that $s\preceq u$ for \emph{every} upper bound $u$. For $t=\inf_S A$, show
+that $t$ is a lower bound and that $\ell\preceq t$ for every lower bound $\ell$.
+Antisymmetry gives uniqueness in either case.
+
+\topic{Two minimal upper bounds and no supremum}
+\begin{minipage}[c]{.28\linewidth}
+\centering
+\begin{tikzpicture}[order,x=1.03cm,y=1.13cm]
+\node (a) at (0,0) {$a$};
+\node (b) at (0,1) {$b$};
+\node[member] (c) at (-1,2) {$c$};
+\node[member] (d) at (1,2) {$d$};
+\node (e) at (-1,3) {$e$};
+\node (f) at (1,3) {$f$};
+\draw (a)--(b) (b)--(c) (b)--(d) (c)--(e) (d)--(f) (c)--(f) (d)--(e);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.69\linewidth}
+Let $P=\{a,b,c,d,e,f\}$ have the order shown. Start with the circled pair
+$B=\{c,d\}$. The crossing of the two edges is not a vertex. Tracing paths
+from both $c$ and $d$ gives
+\[
+ \UB_P(B)=\{e,f\},\qquad \LB_P(B)=\{a,b\}.
+\]
+Both $e$ and $f$ are minimal among the upper bounds. They are incomparable,
+so neither lies below every upper bound. Thus $\sup_P B$ does not exist.
+Since $a\prec b$, the greatest lower bound is $b$.
+\end{minipage}
+
+\medskip
+Adding $b$ to $B$ leaves both bound sets unchanged. Adding $a$ as well
+leaves only $a$ as a lower bound.
+
+\topic{Common divisors and common multiples}
+Return to the divisibility diagram on page~\pageref{divisibility}.
+For the circled subset $A=\{2,3,4,6,12\}$,
+upper bounds are common multiples in $S$ and lower bounds are common divisors in $S$.
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item Every member of $A$ divides $12$, and $12\in A$. Hence an upper bound
+must be a multiple of $12$, and every such multiple in $S$ works.
+\item A lower bound must divide both $2$ and $3$. Their only common positive
+divisor is $1$, which divides every member of $A$.
+\end{itemize}
+Consequently,
+\[
+\begin{array}{ll}
+ \UB_S(A)=\{12,24\}, & \sup_S A=12,\\
+ \LB_S(A)=\{1\}, & \inf_S A=1.
+\end{array}
+\]
+Here $12$ is also the greatest element of $A$. The infimum $1$ lies outside
+$A$, so $A$ has no least element. Its two minimal elements are $2$ and $3$.
+
+\topic{What changes if we adjoin zero?}
+Every $x\in S$ divides $0$ because $0=x\cdot 0$. Also $0\mid y$ forces
+$y=0$. Hence $0$ is the last element of $S\cup\{0\}$ and its only maximal
+element. In the diagram, place $0$ above $18$ and $24$ and join it directly
+to those two vertices. Every other vertex already reaches one of them.
+
+\end{document}

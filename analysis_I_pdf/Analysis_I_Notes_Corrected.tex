@@ -108,7 +108,7 @@
 \vspace{4pt}
 {\normalsize October--December 2026\par}
 \vspace{12pt}
-Nineteen lectures, 7 October--16 December 2026. Definitions, results, proofs and examples, with selected explanatory remarks. Supplementary arguments and exercises are marked where appropriate. Numbered results share a chapter-based counter; extended lecture proofs retain their original subheadings.\par
+Twenty-one lectures, 7 October--23 December 2026. Definitions, results, proofs and examples, with selected explanatory remarks. Supplementary arguments and exercises are marked where appropriate. Numbered results share a chapter-based counter; extended lecture proofs retain their original subheadings.\par
 \vspace{8pt}
 {\large\bfseries Contents\par}
 \makeatletter\@starttoc{toc}\makeatother
@@ -10517,5 +10517,604 @@ supremum and identifies it with a function value. Both use a
 convergent subsequence of inputs, closedness, and continuity.
 \end{remark}
 
+
+\chapter{Intermediate Values and Zeros of Polynomials}
+\label{ch-intermediate-values-dec22}
+
+\emph{22 December 2026}
+
+\section{Continuity and Strict Inequalities}
+\label{sec-continuity-review-dec22}
+
+Recall that \(f:D\to\mathbb R\) is continuous at \(a\in D\) if for every
+\(\varepsilon>0\) there is a \(\delta>0\) such that
+\[
+ x\in D\cap(a-\delta,a+\delta)
+ \quad\Longrightarrow\quad |f(x)-f(a)|<\varepsilon.
+\]
+At an accumulation point of \(D\) this is equivalent to
+\(\lim_{x\to a} f(x)=f(a)\). At an isolated point one can choose the
+intersection to be \(\{a\}\), so continuity is automatic.
+
+Sums and products preserve continuity, as does composition whenever
+the domains match. Polynomials are continuous on \(\mathbb R\), rational
+functions on their domains, absolute value on \(\mathbb R\) and the
+square root on \([0,+\infty)\).
+
+\begin{example}
+The function \(x\mapsto x/(x-1)\) is continuous on
+\(\mathbb R\setminus\{1\}\). If \(p\) is a polynomial, the function
+\(x\mapsto |p(x)|\) is continuous on \(\mathbb R\), including at every
+zero of \(p\). Indeed, it is the composition
+\[
+ \mathbb R\xrightarrow{\ p\ }\mathbb R
+ \xrightarrow{\ t\mapsto |t|\ }\mathbb R.
+\]
+\end{example}
+
+\begin{proposition}[Preservation of strict inequalities]
+\label{prop-midpoint-dec22}
+Suppose \(f,g:D\to\mathbb R\) are continuous at \(a\in D\) and
+\(f(a)<g(a)\). There is a \(\delta>0\) such that \(f(x)<g(x)\) for
+all \(x\in D\cap(a-\delta,a+\delta)\).
+\end{proposition}
+
+\begin{proof}[Midpoint proof]
+In Proposition~\ref{prop-strict-inequalities-continuity-dec16} we
+considered the difference \(g-f\). Here choose
+\[
+ \varepsilon=\frac{g(a)-f(a)}2>0,\qquad
+ h=\frac{f(a)+g(a)}2.
+\]
+By continuity there are \(\delta_0,\delta_1>0\) such that, for \(x\in D\),
+\[
+\begin{aligned}
+ |x-a|<\delta_0&\ \Longrightarrow\ |f(x)-f(a)|<\varepsilon
+                      \ \Longrightarrow\ f(x)<f(a)+\varepsilon=h,\\
+ |x-a|<\delta_1&\ \Longrightarrow\ |g(x)-g(a)|<\varepsilon
+                      \ \Longrightarrow\ g(x)>g(a)-\varepsilon=h.
+\end{aligned}
+\]
+Taking \(\delta=\min\{\delta_0,\delta_1\}\) gives \(f(x)<h<g(x)\)
+throughout the same relative neighborhood.
+\end{proof}
+
+\begin{remark}
+Comparison with the constant function of value \(y\) shows that each
+strict inequality \(f(a)<y\) or \(f(a)>y\) persists near \(a\).
+This holds also at an endpoint, relative to the domain.
+\end{remark}
+
+\section{The Intermediate Value Theorem}
+\label{sec-intermediate-value-dec22}
+
+For a continuous function \(f:[a,b]\to\mathbb R\), boundedness and
+the Extreme Value Theorem give points \(x_m,x_M\in[a,b]\) with
+\[
+ f(x_m)\le f(x)\le f(x_M)\qquad(x\in[a,b]).
+\]
+The two points can occur in either order. The next theorem determines
+which values must occur between any two given function values.
+
+\begin{theorem}[Intermediate Value Theorem]
+\label{thm-intermediate-value-dec22}
+Let \(a<b\) and let \(f:[a,b]\to\mathbb R\) be continuous.
+\begin{enumerate}
+\item If \(f(a)<y<f(b)\), there exists \(c\in(a,b)\) with \(f(c)=y\).
+\item If \(f(a)>y>f(b)\), there exists \(c\in(a,b)\) with \(f(c)=y\).
+\end{enumerate}
+\end{theorem}
+
+\begin{strategy}
+In the first case, take the supremum of all inputs whose outputs lie
+below \(y\). A value below \(y\) at the supremum would allow us to move
+farther right. A value above \(y\) would give a smaller upper bound.
+\end{strategy}
+
+\begin{proof}
+Assume \(f(a)<y<f(b)\). Set
+\[
+ S=\{x\in[a,b]:f(x)<y\}.
+\]
+Since \(a\in S\) and \(b\) is an upper bound, the Supremum Property
+(Theorem~\ref{thm-supremum}) gives \(c=\sup S\in[a,b]\).
+
+\textbf{The supremum is interior.}
+By Proposition~\ref{prop-midpoint-dec22} at \(a\), there is a
+\(\delta_a>0\) such that \(f(x)<y\) for \(x\in[a,b]\) with
+\(|x-a|<\delta_a\). Thus
+\[
+ u=a+\tfrac12\min\{\delta_a,b-a\}\in S,\qquad a<u\le c.
+\]
+At \(b\), since \(f(b)>y\), there is some \(0<\eta<b-a\) such that
+\(f(x)>y\) on \([b-\eta,b]\). Consequently \(b-\eta\) is an upper
+bound of \(S\), and \(c\le b-\eta<b\). This proves \(a<c<b\).
+
+\textbf{Exclude \(f(c)<y\).}
+If \(f(c)<y\), continuity gives \(\delta>0\) such that \(f(x)<y\)
+for \(x\in[a,b]\cap(c-\delta,c+\delta)\). Choose
+\[
+ c<x<\min\{c+\delta,b\}.
+\]
+Then \(x\in S\) and \(x>c\), contradicting that \(c\) is an upper bound.
+
+\textbf{Exclude \(f(c)>y\).}
+If \(f(c)>y\), there is a \(\delta>0\) such that \(f(x)>y\) for
+\(x\in[a,b]\cap(c-\delta,c+\delta)\). Since \(c-\delta<c=\sup S\),
+there exists \(x\in S\) with
+\[
+ c-\delta<x\le c.
+\]
+Now \(f(x)>y\) by the choice of \(\delta\), while \(f(x)<y\) by the
+definition of \(S\). This contradiction leaves \(f(c)=y\).
+
+\textbf{Reverse order (supplement).}
+If \(f(a)>y>f(b)\), apply the first case to \(-f\) at the level
+\(-y\). The resulting point \(c\) satisfies \(-f(c)=-y\).
+\end{proof}
+
+\begin{remark}
+The proof uses both properties of a supremum. The upper-bound property
+excludes \(f(c)<y\), and the least-upper-bound property excludes
+\(f(c)>y\). In particular, \(c\notin S\) once \(f(c)=y\) is established.
+If the desired level is an endpoint value, that endpoint already gives
+a preimage in \([a,b]\).
+\end{remark}
+
+\begin{example}[Several preimages, supplement]
+For \(f(x)=x^3-x\) on \([-2,2]\) and \(y=0\) we have
+\(f(-2)=-6<0<6=f(2)\). The factorization \(x(x-1)(x+1)\) gives three
+zeros. Here \(S=[-2,-1)\cup(0,1)\), so the construction selects \(c=1\).
+\end{example}
+
+\section{Bolzano's Theorem}
+\label{sec-bolzano-dec22}
+
+\begin{corollary}[Bolzano's Theorem]
+\label{cor-bolzano-dec22}
+Let \(a<b\) and \(f:[a,b]\to\mathbb R\) be continuous. If
+\(f(a)f(b)<0\), there exists \(c\in(a,b)\) such that \(f(c)=0\).
+\end{corollary}
+
+\begin{proof}
+Either \(f(a)<0<f(b)\) or \(f(b)<0<f(a)\). In both cases apply
+Theorem~\ref{thm-intermediate-value-dec22} with \(y=0\).
+\end{proof}
+
+\begin{remark}[Supplement]
+A sign change suffices for existence. The function \(x^2\) has a zero
+on \((-1,1)\) although its endpoint values are both positive. Conversely,
+continuity matters even with opposite signs. On \([-1,1]\) let \(s(x)=-1\)
+for \(x<0\) and \(s(x)=1\) for \(x\ge0\). Then \(s(-1)s(1)<0\), but
+\(s\) misses the value zero. At \(c=\sup[-1,0)=0\), the strict
+inequality \(s(c)>0\) fails to persist in any neighborhood of \(c\).
+\end{remark}
+
+\newpage
+\section{Real Zeros of Odd-Degree Polynomials}
+\label{sec-odd-degree-dec22}
+
+\begin{theorem}
+\label{thm-odd-degree-dec22}
+Every real polynomial \(p:\mathbb R\to\mathbb R\) of odd degree has
+at least one real zero.
+\end{theorem}
+
+\begin{example}
+For \(p(x)=x^3+2x+1\), one can check directly that
+\(p(-1)=-2<0<1=p(0)\). Bolzano's Theorem gives a zero in \((-1,0)\).
+The conclusion can fail for even degree, since \(x^2+1\ge1\) for every
+real \(x\).
+\end{example}
+
+\begin{strategy}
+Divide by the highest power to determine the sign of the polynomial
+at each end of the real line. Use the resulting limits to choose two
+finite endpoints and restrict the polynomial to the interval they bound.
+\end{strategy}
+
+\begin{remark}[Limits of even functions]
+If \(h\) is even and \(\lim_{x\to+\infty}h(x)=L\), then
+\(\lim_{x\to-\infty}h(x)=L\). Indeed, \(h(x)=h(-x)\) and
+\(-x\to+\infty\) as \(x\to-\infty\). The argument also applies to
+infinite limits.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm-odd-degree-dec22}]
+Write
+\[
+ p(x)=a_mx^m+a_{m-1}x^{m-1}+\cdots+a_1x+a_0,\qquad
+ a_m\ne0,\qquad m=2k+1,\quad k\in\mathbb N_0.
+\]
+For \(x\ne0\) the rational function \(q(x)=p(x)/x^m\) satisfies
+\[
+ q(x)=a_m+\sum_{j=0}^{m-1}\frac{a_j}{x^{m-j}}.
+\]
+Its domain is unbounded above and below. Since \(m-j>0\) in each term,
+\[
+ \lim_{x\to+\infty}q(x)=\lim_{x\to-\infty}q(x)=a_m.
+\]
+
+For \(x>1\), \(x^m\ge x\), so comparison gives \(x^m\to+\infty\) as
+\(x\to+\infty\). If \(k\ge1\), the even function \(x^{2k}\) tends to
+\(+\infty\) at both ends. Consequently \(x^m=x\cdot x^{2k}\to-\infty\)
+as \(x\to-\infty\). For \(k=0\) the last conclusion follows from
+\(x^m=x\).
+
+Suppose first that \(a_m>0\). Since \(q(x)\to a_m\) at both ends,
+there is an \(R>0\) such that \(q(x)>a_m/2\) whenever \(|x|>R\).
+Multiplying by the odd power \(x^m\) gives
+\[
+ p(x)>\tfrac12 a_m x^m\quad(x>R),\qquad
+ p(x)<\tfrac12 a_m x^m\quad(x<-R).
+\]
+Thus
+\[
+ \lim_{x\to+\infty}p(x)=+\infty,\qquad
+ \lim_{x\to-\infty}p(x)=-\infty.
+\]
+Choose \(b\in\mathbb R\) with \(p(b)>0\) and then \(a<b\) with \(p(a)<0\).
+The polynomial is continuous on \(\mathbb R\), so its restriction to
+\([a,b]\) is continuous and satisfies
+\[
+ p|_{[a,b]}(a)\,p|_{[a,b]}(b)=p(a)p(b)<0.
+\]
+By Corollary~\ref{cor-bolzano-dec22} there exists \(c\in(a,b)\)
+with \(p(c)=p|_{[a,b]}(c)=0\).
+
+If \(a_m<0\), apply the positive-coefficient case to \(-p\), which has
+the same odd degree and exactly the same zeros.
+\end{proof}
+
+\chapter{Continuous Inverses and the Bisection Method}
+\label{ch-continuous-inverses-bisection-dec23}
+
+\emph{23 December 2026}
+
+\section{Fixed Points and Images of Intervals}
+\label{sec-fixed-point-dec23}
+
+The Intermediate Value Theorem gives a preimage of every level between
+two function values. Choosing the level zero gives Bolzano's Theorem.
+Subtracting the identity turns a fixed-point problem into a zero problem.
+
+\begin{corollary}[Fixed Point Theorem]
+\label{cor-fixed-point-dec23}
+Let \(a<b\). Every continuous function \(f:[a,b]\to[a,b]\) has a fixed
+point, that is, an \(x\in[a,b]\) such that \(f(x)=x\).
+\end{corollary}
+
+\begin{proof}
+The difference \(g(x)=f(x)-x\) is continuous on \([a,b]\).
+If \(g(a)=0\) or \(g(b)=0\), that endpoint is a fixed point. Otherwise,
+since \(f([a,b])\subseteq[a,b]\),
+\[
+ g(a)=f(a)-a\ge a-a=0,\qquad
+ g(b)=f(b)-b\le b-b=0.
+\]
+Both inequalities are strict in the remaining case. Hence
+\(g(a)g(b)<0\) and Corollary~\ref{cor-bolzano-dec22} gives
+\(x\in(a,b)\) with \(g(x)=0\). Thus \(f(x)=x\).
+\end{proof}
+
+\begin{remark}[Supplement]
+The constant map \(f(x)=a\) has only the endpoint \(a\) as a fixed
+point, whereas the identity fixes every point of the interval.
+\end{remark}
+
+\begin{corollary}[Image of a closed bounded interval]
+\label{cor-image-closed-dec23}
+Let \(a<b\) and let \(f:[a,b]\to\mathbb R\) be continuous. Then
+\[
+ f([a,b])=[m,M],\qquad
+ m=\min_{x\in[a,b]}f(x),\quad M=\max_{x\in[a,b]}f(x).
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm-extreme-value-dec16} the extrema are finite and
+attained. We have \(f([a,b])\subseteq[m,M]\). If \(m=M\), the function
+is constant and the image is \(\{m\}=[m,m]\).
+
+Suppose \(m<M\). Choose \(x_m,x_M\in[a,b]\) with \(f(x_m)=m\) and
+\(f(x_M)=M\). If \(x_m<x_M\), every level strictly between \(m\) and
+\(M\) is attained on \((x_m,x_M)\) by
+Theorem~\ref{thm-intermediate-value-dec22}. Including the endpoint
+values gives
+\[
+ [m,M]\subseteq f([x_m,x_M])\subseteq f([a,b]).
+\]
+If \(x_M<x_m\), apply the other part of the same theorem on
+\([x_M,x_m]\). Both orders give the required reverse inclusion.
+\end{proof}
+
+\begin{remark}[Image of any interval]
+If \(I\subseteq\mathbb R\) is an interval and \(f:I\to\mathbb R\) is
+continuous, then \(f(I)\) is an interval. This also covers open,
+half-open and unbounded intervals.
+\end{remark}
+
+\textbf{Proof (supplement).}
+For \(u<v\) in \(f(I)\) choose \(s,t\in I\) with \(f(s)=u\) and
+\(f(t)=v\). The interval \(I\) contains the entire closed segment joining
+\(s\) and \(t\). Apply the Intermediate Value Theorem on that segment
+to obtain \([u,v]\subseteq f(I)\). \(\square\)
+
+\begin{example}
+The continuous function \(f(x)=x^2\) maps \((-1,1)\) onto \([0,1)\).
+Indeed, \(0\le x^2<1\) there, and for every \(0\le y<1\) one may take
+\(x=\sqrt y\). Thus the continuous image of an open interval need
+not be open.
+\end{example}
+
+\section{Continuous Injections on Intervals}
+\label{sec-monotone-dec23}
+
+\begin{proposition}
+\label{prop-injective-monotone-dec23}
+Let \(I\subseteq\mathbb R\) be an interval. If \(f:I\to\mathbb R\)
+is continuous and injective, then \(f\) is strictly monotone.
+\end{proposition}
+
+\begin{strategy}
+A peak or trough among three ordered inputs would force the same
+horizontal level to occur twice. Once the middle value always lies
+between the other two, one pair of inputs fixes the direction on \(I\).
+\end{strategy}
+
+\begin{proof}
+\textbf{Step 1. Three ordered inputs.}
+Let \(x<y<z\) in \(I\). We claim
+\[
+ f(x)<f(y)<f(z)\qquad\text{or}\qquad f(x)>f(y)>f(z).
+\]
+The three values are distinct by injectivity. If \(f(y)\) is larger
+than both outer values, choose
+\[
+ \max\{f(x),f(z)\}<\alpha<f(y).
+\]
+The Intermediate Value Theorem on \([x,y]\) and \([y,z]\) gives
+\[
+ c_1\in(x,y),\quad c_2\in(y,z),\qquad f(c_1)=\alpha=f(c_2).
+\]
+This contradicts injectivity, since \(c_1<y<c_2\).
+If \(f(y)\) is smaller than both outer values, take
+\(f(y)<\alpha<\min\{f(x),f(z)\}\) and repeat the argument.
+
+\textbf{Step 2. A single direction.}
+Choose \(a<b\) in \(I\). If no such pair exists the assertion is
+vacuous. Suppose \(f(a)<f(b)\). Step 1 yields
+\[
+\begin{array}{ccl}
+ t<a   &\Longrightarrow& f(t)<f(a)<f(b),\\
+ a<t<b &\Longrightarrow& f(a)<f(t)<f(b),\\
+ b<t   &\Longrightarrow& f(a)<f(b)<f(t).
+\end{array}
+\]
+To compare arbitrary \(u<v\) in \(I\), first suppose \(u<v<a\).
+Apply Step 1 to \(u,v,a\). Since \(f(v)<f(a)\), we get \(f(u)<f(v)\).
+For \(a<u<v\), use \(a,u,v\) and \(f(a)<f(u)\) to reach the same
+conclusion. For \(u\le a\le v\), the comparisons with \(a\) already give
+\(f(u)<f(v)\). Thus \(f\) is strictly increasing on \(I\).
+
+If \(f(a)>f(b)\), apply the preceding argument to \(-f\) to conclude
+that \(f\) is strictly decreasing.
+\end{proof}
+
+\begin{remark}
+Both closed segments in Step 1 must belong to the domain. For instance,
+on \([0,1]\cup[2,3]\) the function given by \(x\) on the first piece
+and \(x-4\) on the second is continuous and injective. It increases
+on each piece, yet \(f(1)>f(2)\) (supplement).
+\end{remark}
+
+\section{Continuity of the Inverse Function}
+\label{sec-continuous-inverse-dec23}
+
+\begin{theorem}[Continuity of the inverse]
+\label{thm-continuous-inverse-dec23}
+Let \(I\subseteq\mathbb R\) be an interval and let \(f:I\to\mathbb R\)
+be continuous and injective. Then \(g=f^{-1}:f(I)\to I\) is continuous
+and strictly monotone, with the same direction of monotonicity as \(f\).
+\end{theorem}
+
+\begin{strategy}
+Bound the preimages locally by restricting \(f\) to a closed interval.
+Continuity identifies the image of every subsequential limit of the
+preimages. Injectivity then determines that limit uniquely.
+\end{strategy}
+
+\begin{proof}
+By Proposition~\ref{prop-injective-monotone-dec23}, \(f\) is strictly
+monotone. Its inverse has the same direction of monotonicity by the
+order property of inverses from Chapter~16. Assume first that \(f\)
+is strictly increasing. Fix \(y\in f(I)\) and put \(x=g(y)\).
+
+\textbf{Local restriction.}
+Suppose \(a<x<b\) for some \(a,b\in I\). By monotonicity and
+Corollary~\ref{cor-image-closed-dec23},
+\[
+ f([a,b])=[f(a),f(b)],\qquad f(a)<y<f(b).
+\]
+The inverse of \(f|_{[a,b]}:[a,b]\to[f(a),f(b)]\) is the corresponding
+restriction of \(g\).
+
+Let \(y_n\to y\) with \(y_n\in f(I)\). Since
+\(r=\min\{y-f(a),f(b)-y\}>0\), eventually \(|y_n-y|<r\).
+Discarding finitely many terms, we may therefore assume that
+\(y_n\in[f(a),f(b)]\). Set \(x_n=g(y_n)\). Then
+\[
+ a\le x_n\le b,\qquad f(x_n)=y_n,\qquad f(x)=y.
+\]
+
+\newpage
+\textbf{Subsequential limits.}
+By Bolzano--Weierstrass, the bounded sequence \((x_n)\) admits a
+convergent subsequence. Let \(x_{n_k}\to c\) be any such subsequence.
+The inequalities \(a\le x_{n_k}\le b\) imply \(c\in[a,b]\).
+Continuity of \(f\) at \(c\) gives
+\[
+ f(c)=\lim_{k\to\infty}f(x_{n_k})=\lim_{k\to\infty}y_{n_k}=y=f(x).
+\]
+By injectivity, \(c=x\). Hence \((x_n)\) is bounded and has precisely
+one accumulation point. By
+Theorem~\ref{theorem-a-sequence-converges-iff-it-is-bounded-and-has-exactly-one-accumulation-point},
+\(x_n\to x\). Thus \(g(y_n)\to g(y)\), proving continuity at \(y\)
+by Proposition~\ref{prop-sequential-continuity-dec16}.
+
+\textbf{Included endpoints.}
+If \(x\) is the left endpoint of \(I\), choose \(b\in I\) with \(x<b\).
+Then \(y_n\ge y=f(x)\) and eventually \(y_n<f(b)\). Apply the same
+argument on \([x,b]\). At a right endpoint take \(a<x\) in \(I\)
+and use \(f(a)<y_n\le f(x)\) eventually on the image of \([a,x]\).
+A singleton interval is immediate.
+
+\textbf{Decreasing case (supplement).}
+For strictly decreasing \(f\), the function \(h=-f\) is strictly
+increasing and continuous. The identity \(g(y)=h^{-1}(-y)\) proves
+continuity by composition.
+\end{proof}
+
+\begin{remark}
+The argument identified the limit of \emph{every} convergent subsequence.
+If \(x_n\) failed to converge to \(x\), some subsequence would stay at
+distance at least \(\varepsilon_0>0\) from \(x\). Boundedness would
+give a convergent subsequence of that subsequence, contradicting the
+identification of its limit.
+\end{remark}
+
+\subsection{Application to roots}
+
+\begin{corollary}
+\label{cor-root-continuous-dec23}
+For each positive integer \(m\), the function
+\(y\mapsto\sqrt[m]{y}\) is continuous on \([0,+\infty)\).
+\end{corollary}
+
+\begin{proof}
+For \(0\le a<b\), the polynomial \(f(x)=x^m\) is continuous and strictly
+increasing on \([a,b]\). Indeed, for \(0\le u<v\),
+\[
+ v^m-u^m=(v-u)\sum_{j=0}^{m-1}v^{m-1-j}u^j>0.
+\]
+It has image \([a^m,b^m]\). By Theorem~\ref{thm-continuous-inverse-dec23}
+its inverse \(y\mapsto\sqrt[m]{y}\) is continuous on that interval.
+For any \(y_0\ge0\), take \(a=0\) and choose \(b\) so large that
+\(y_0<b^m\). Then \([0,b^m]\) contains a relative neighborhood of
+\(y_0\) in \([0,+\infty)\), proving the claim also at zero.
+\end{proof}
+
+\section{The Bisection Method}
+\label{sec-bisection-dec23}
+
+Let \(a<b\) and suppose that \(f:[a,b]\to\mathbb R\) is continuous
+with \(f(a)f(b)<0\). Bolzano's Theorem gives a zero in \((a,b)\).
+Bisection provides successive approximations to a zero and an error
+bound after each step.
+
+\subsection{Construction}
+
+Start with \(a_1=a\) and \(b_1=b\). Once \(a_n,b_n\) are given, put
+\[
+ c_n=\frac{a_n+b_n}{2}.
+\]
+There are three cases.
+\begin{enumerate}
+\item If \(f(c_n)=0\), stop. We have found an exact zero.
+\item If \(f(a_n)f(c_n)<0\), set \(a_{n+1}=a_n\) and \(b_{n+1}=c_n\).
+\item If \(f(a_n)f(c_n)>0\), then \(f(c_n)f(b_n)<0\), since the
+endpoint values have opposite signs. Set \(a_{n+1}=c_n\) and
+\(b_{n+1}=b_n\).
+\end{enumerate}
+
+At every nonterminal step we preserve the sign change and halve the
+length. If the procedure never stops, the resulting closed intervals
+satisfy
+\[
+ [a_1,b_1]\supseteq[a_2,b_2]\supseteq\cdots,\qquad
+ f(a_n)f(b_n)<0,\qquad b_n-a_n=\frac{b-a}{2^{n-1}}.
+\]
+
+\newpage
+\begin{proposition}[Convergence and error bound]
+\label{prop-bisection-dec23}
+If the procedure never stops, the midpoints \(c_n\) converge to a zero
+\(c\in(a,b)\) of \(f\), and
+\[
+ \boxed{|c_n-c|\le\frac{b-a}{2^n}}\qquad(n\ge1).
+\]
+\end{proposition}
+
+\begin{proof}
+The Nested Intervals Lemma (Lemma~\ref{lemma-4-nested-interval-property})
+gives a point \(c\in[a_n,b_n]\) for every \(n\). Since \(c_n\) is the
+midpoint of this interval,
+\[
+ |c_n-c|\le\frac{b_n-a_n}{2}=\frac{b-a}{2^n}.
+\]
+This proves the error bound and \(c_n\to c\).
+
+It remains to show that \(f(c)=0\). Since \(a_n\le c\le b_n\),
+\[
+ 0\le c-a_n\le\frac{b-a}{2^{n-1}},\qquad
+ 0\le b_n-c\le\frac{b-a}{2^{n-1}}.
+\]
+By the Sandwich Theorem \(a_n\to c\) and \(b_n\to c\). Continuity at
+\(c\) gives \(f(a_n)\to f(c)\) and \(f(b_n)\to f(c)\). The endpoint
+products are negative, so passing to the limit yields
+\[
+ 0\le f(c)^2=\lim_{n\to\infty} f(a_n)f(b_n)\le0.
+\]
+Hence \(f(c)=0\). Neither endpoint is a zero, so \(a<c<b\).
+\end{proof}
+
+\begin{remark}
+Two points in every retained interval would be at distance at most
+\((b-a)/2^{n-1}\) for all \(n\), hence equal. The intersection therefore
+contains a single point even if the original interval contains several
+zeros.
+\end{remark}
+
+\subsection{Prescribed precision}
+
+To guarantee an error strictly less than \(\varepsilon>0\), choose
+\(n\ge1\) such that \((b-a)/2^n<\varepsilon\), unless an exact zero
+is found earlier. For \([0,1]\) and \(\varepsilon=0.001\), ten steps
+suffice because
+\[
+ \frac{1}{2^{10}}=\frac1{1024}<\frac1{1000}.
+\]
+
+\begin{example}[A zero of a cubic]
+Approximate a zero of \(f(x)=x^3-x-1\) with error less than \(0.1\).
+We have \(f(1)=-1<0<5=f(2)\), so choose \([a_1,b_1]=[1,2]\).
+Here \(f(a_n)<0<f(b_n)\). If \(f(c_n)>0\), replace the right endpoint
+by \(c_n\). If \(f(c_n)<0\), replace the left endpoint by \(c_n\).
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+\(n\) & \(a_n\) & \(b_n\) & \(c_n\) & \(f(c_n)\) &
+Next interval & Error bound\\
+\midrule
+1 & \(1\) & \(2\) & \(1.5\) & \(0.875\) & \([1,1.5]\) & \(1/2\)\\
+2 & \(1\) & \(1.5\) & \(1.25\) & \(-0.296875\) & \([1.25,1.5]\) & \(1/4\)\\
+3 & \(1.25\) & \(1.5\) & \(1.375\) & \(0.224609375\) & \([1.25,1.375]\) & \(1/8\)\\
+4 & \(1.25\) & \(1.375\) & \(1.3125\) & \(-0.051513671875\) & \([1.3125,1.375]\) & \(1/16\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fourth midpoint gives the requested approximation
+\[
+ c\approx c_4=1.3125,\qquad
+ |c_4-c|\le\frac{2-1}{2^4}=\frac1{16}=0.0625<0.1.
+\]
+\end{example}
+
+\begin{remark}
+The sign of \(f(c_n)\) selects the next half. The distance bound
+comes from half the current interval width. Replacing \(f\) by \(100f\)
+multiplies each function value in the table by \(100\) while leaving
+the intervals and their error bounds unchanged.
+\end{remark}
 
 \end{document}

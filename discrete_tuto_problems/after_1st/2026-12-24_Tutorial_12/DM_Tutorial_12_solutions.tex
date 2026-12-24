@@ -1,0 +1,373 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol,booktabs,tikz}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\lex}{\leq_{\mathrm{lex}}}
+\newcommand{\xor}{\mathbin{\underline{\vee}}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT \hfill December 24, 2026\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student and instructor notes}
+
+\begin{center}\Large\bfseries Tutorial 12 -- Solutions\\[4pt]\normalsize Propositional Logic, Partial Orders and Proof Techniques\end{center}
+
+\textbf{Classroom exercises \enspace---\enspace Propositional logic}
+
+\begin{enumerate}
+\item \textbf{Statements.} A statement is a declarative sentence with a definite truth value.
+\begin{enumerate}
+\item \textit{Statement, true.} The inequality $3>2$ holds.
+\item \textit{Statement, false.} The claim about the sun is a factual assertion.
+\item \textit{Question.} This asks for information and makes no assertion.
+\item \textit{Command.} This requests an action and has no truth value.
+\end{enumerate}
+
+\item \textbf{Two implications.} Only a true hypothesis and a false conclusion make an implication false.
+\[
+\begin{array}{cc@{\qquad}cc@{\qquad}cc}
+\toprule
+ P&Q&P\land Q&(P\land Q)\Rightarrow P&P\lor Q&P\Rightarrow(P\lor Q)\\
+\midrule
+T & T & T & T & T & T \\
+T & F & F & T & T & T \\
+F & T & F & T & T & T \\
+F & F & F & T & F & T \\
+\bottomrule
+\end{array}
+\]
+Both formulas are tautologies. In (a), a true conjunction forces $P$ to be true. In (b), a true $P$ forces the inclusive disjunction to be true.
+
+\item \textbf{Logical equivalences.} Compare the two sides on every assignment.
+\[
+\begin{array}[t]{ccc}
+\multicolumn{3}{c}{\text{(a) Double negation}}\\[3pt]
+\toprule
+P&\neg P&\neg\neg P\\
+\midrule
+T & F & T \\
+F & T & F \\
+\bottomrule
+\end{array}
+\qquad\qquad
+\begin{array}[t]{cc@{\quad}cc@{\qquad}cc}
+\multicolumn{6}{c}{\text{(b) Contraposition}}\\[3pt]
+\toprule
+P&Q&\neg P&\neg Q&P\Rightarrow Q&\neg Q\Rightarrow\neg P\\
+\midrule
+T & T & F & F & T & T \\
+T & F & F & T & F & F \\
+F & T & T & F & T & T \\
+F & F & T & T & T & T \\
+\bottomrule
+\end{array}
+\]
+In (a), the first and last columns coincide. In (b), both implications fail exactly when $P$ is true and $Q$ is false.
+
+\smallskip\textit{(c) Distributivity.} Compute the three intermediate columns before comparing the two sides.
+\[
+\begin{array}{ccc@{\quad}ccc@{\quad}cc}
+\toprule
+P&Q&R& Q\lor R&P\land Q&P\land R&P\land(Q\lor R)&(P\land Q)\lor(P\land R)\\
+\midrule
+T & T & T & T & T & T & T & T \\
+T & T & F & T & T & F & T & T \\
+T & F & T & T & F & T & T & T \\
+T & F & F & F & F & F & F & F \\
+F & T & T & T & F & F & F & F \\
+F & T & F & T & F & F & F & F \\
+F & F & T & T & F & F & F & F \\
+F & F & F & F & F & F & F & F \\
+\bottomrule
+\end{array}
+\]
+The final two columns agree on all eight rows. In both, a true value requires $P$ and at least one of $Q,R$ to be true.\hfill $\square$
+\end{enumerate}
+
+\newpage
+\textbf{Partially ordered sets}
+
+\medskip
+\begin{minipage}[t]{.81\linewidth}
+\textbf{P1. Lexicographic order.} Write $x=x_1x_2$, $y=y_1y_2$ and $z=z_1z_2$, with all letters in $A$. Here $u<v$ means $u\leq v$ and $u\ne v$ in the alphabet. In particular $x\lex y$ always implies $x_1\leq y_1$.
+
+\medskip\textit{Reflexivity.} Since $x_1=x_1$ and $x_2\leq x_2$, the second clause gives $x\lex x$.
+
+\medskip\textit{Antisymmetry.} Suppose $x\lex y$ and $y\lex x$. Then $x_1\leq y_1$ and $y_1\leq x_1$, so $x_1=y_1$ by antisymmetry in $A$. The second clause now gives $x_2\leq y_2$ and $y_2\leq x_2$. Hence $x_2=y_2$ and $x=y$.
+
+\medskip\textit{Transitivity.} Suppose $x\lex y$ and $y\lex z$. Then
+\[
+ x_1\leq y_1\leq z_1.
+\]
+If either comparison is strict, $x_1<z_1$. Indeed, equality of the outer letters would force equality throughout by antisymmetry. Hence the first clause gives $x\lex z$.
+
+If $x_1=y_1=z_1$, both hypotheses use the second clause. Then $x_2\leq y_2\leq z_2$, so $x_2\leq z_2$ by transitivity in $A$. Again $x\lex z$.
+
+All three properties hold for an arbitrary partially ordered alphabet.\hfill $\square$
+\end{minipage}\hfill
+\begin{minipage}[t]{.16\linewidth}
+\centering
+\textit{Hasse diagram}\\[6pt]
+\begin{tikzpicture}[x=1cm,y=.94cm]
+\draw (0,0)--(0,8);
+\foreach \level/\word in {0/11,1/12,2/13,3/21,4/22,5/23,6/31,7/32,8/33}
+  \fill (0,\level) circle (1.7pt) node[right=3pt] {$\word$};
+\end{tikzpicture}
+\end{minipage}
+
+\medskip
+For the chain $1<2<3$, all nine words are comparable. Within each block the second letter increases. After $13$ the next word is $21$, and after $23$ it is $31$. The diagram shows only consecutive pairs, with the larger word above the smaller one.
+
+\medskip
+\textbf{P2. Inclusion on the power set.}
+
+\textbf{(a) Least upper bound.} Both $C\subseteq C\cup D$ and $D\subseteq C\cup D$, so the union is an upper bound. Let $E\subseteq A$ be any upper bound. Thus $C\subseteq E$ and $D\subseteq E$. For every $x$,
+\[
+ x\in C\cup D\ \Longrightarrow\ (x\in C\ \text{or}\ x\in D)
+ \ \Longrightarrow\ x\in E.
+\]
+Hence $C\cup D\subseteq E$ for every upper bound $E$. This proves leastness.
+
+\textbf{Greatest lower bound.} We have $C\cap D\subseteq C$ and $C\cap D\subseteq D$. If $F$ is any lower bound, then $F\subseteq C$ and $F\subseteq D$. Consequently
+\[
+ x\in F\ \Longrightarrow\ (x\in C\ \text{and}\ x\in D)
+ \ \Longrightarrow\ x\in C\cap D.
+\]
+Thus every lower bound is contained in $C\cap D$, proving greatestness.\hfill $\square$
+
+\medskip
+\begin{minipage}[c]{.46\linewidth}
+\textbf{(b) Hasse diagram.} The eight subsets form four levels. A set covers another exactly when it adds one element. The two middle crossings are not vertices.
+
+\medskip\textbf{(c) Least and greatest elements.} For every $S\in\Pow(A)$,
+\[
+ \varnothing\subseteq S\subseteq A.
+\]
+Thus $\varnothing$ is least and $A$ is greatest, also when $A=\varnothing$.
+\end{minipage}\hfill
+\begin{minipage}[c]{.52\linewidth}
+\centering
+\begin{tikzpicture}[x=2.2cm,y=1.30cm,every node/.style={inner sep=3pt}]
+\node (none) at (0,0) {$\varnothing$};
+\node (a) at (-1,1) {$\{1\}$};
+\node (b) at (0,1) {$\{2\}$};
+\node (c) at (1,1) {$\{3\}$};
+\node (ab) at (-1,2) {$\{1,2\}$};
+\node (ac) at (0,2) {$\{1,3\}$};
+\node (bc) at (1,2) {$\{2,3\}$};
+\node (all) at (0,3) {$\{1,2,3\}$};
+\draw (none)--(a) (none)--(b) (none)--(c);
+\draw (a)--(ab) (a)--(ac) (b)--(ab) (b)--(bc) (c)--(ac) (c)--(bc);
+\draw (ab)--(all) (ac)--(all) (bc)--(all);
+\end{tikzpicture}
+\end{minipage}
+
+\newpage
+\textbf{An equivalence without a truth table}
+
+\medskip
+\textbf{A1.} Let $L=[p\land(p\lor\neg r\lor q)]\lor[(q\land r)\lor(q\land\neg r)]$. We first factor $q$ from the second bracket, then apply absorption to the first.
+\[
+\begin{aligned}
+ L &\equiv [p\land(p\lor\neg r\lor q)]\lor[q\land(r\lor\neg r)]
+    &&\text{distributivity}\\
+   &\equiv [p\land(p\lor\neg r\lor q)]\lor(q\land\top)
+    &&\text{excluded middle}\\
+   &\equiv [p\land(p\lor\neg r\lor q)]\lor q
+    &&\text{identity}\\
+   &\equiv [p\land(p\lor(\neg r\lor q))]\lor q
+    &&\text{associativity}\\
+   &\equiv p\lor q &&\text{absorption}\\
+   &\equiv \neg(\neg p)\lor q &&\text{double negation}\\
+   &\equiv (\neg p\Rightarrow q) &&\text{implication law}.
+\end{aligned}
+\]
+The connective between $r$ and $\neg r$ after factoring is $\lor$. Indeed, the original terms are joined by $\lor$, so the factor left over is $r\lor\neg r\equiv\top$.\hfill $\square$
+
+\bigskip
+\textbf{Proofs by contraposition and contradiction}
+
+\begin{enumerate}[label=\textbf{B\arabic*.},itemsep=12pt]
+\item \textbf{Parity of a polynomial.} We prove the contrapositive. If $n$ is even, write $n=2k$ with $k\in\Z$. Then
+\[
+ n^2-6n+5=4k^2-12k+5=2(2k^2-6k+2)+1,
+\]
+which is odd. Hence an even value of $n^2-6n+5$ forces $n$ to be odd.\hfill $\square$
+
+\item \textbf{Parity of a product.} By De Morgan's law, negating the conclusion means that both factors are odd. Write $a=2s+1$ and $b=2t+1$ for integers $s,t$. Then
+\[
+ ab=(2s+1)(2t+1)=2(2st+s+t)+1
+\]
+is odd. This proves the contrapositive, and therefore an even product has at least one even factor.\hfill $\square$
+
+\item \textbf{An impossible integer equation.} Suppose $4a+6b=15$ for some $a,b\in\Z$. Then
+\[
+ 15=2(2a+3b).
+\]
+The right side is even and $15$ is odd, a contradiction.\hfill $\square$
+
+\item \textbf{Irrationality of $\log_2 3$.} Suppose $\log_2 3=p/q$ for integers $p,q$ with $q>0$. Since $\log_2 3>0$, we also have $p>0$. Exponentiation gives
+\[
+ 3=2^{p/q}\quad\Longrightarrow\quad 3^q=2^p.
+\]
+The left side is odd and the right side is even. This contradiction proves irrationality.\hfill $\square$
+
+\item \textbf{Infinitely many primes.} Suppose the complete list of primes is $p_1,\ldots,p_n$. Form
+\[
+ M=p_1p_2\cdots p_n+1>1.
+\]
+Division of $M$ by any $p_i$ leaves remainder $1$. By the Fundamental Theorem of Arithmetic, $M$ has a prime divisor $q$. Our list would have to contain $q$, contradicting $p_i\nmid M$ for every $i$. Hence there are infinitely many primes.\hfill $\square$
+
+\textit{Key point.} Only a prime divisor of $M$ is needed. The number itself can be composite, as in $2\cdot3\cdot5\cdot7\cdot11\cdot13+1=30031=59\cdot509$.
+\end{enumerate}
+
+\newpage
+\textbf{Further exercises from the instructor's notes}
+
+\smallskip
+\textbf{R1. Statements.} We use the course convention that a statement has a definite truth value.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item Once the text and counting convention are fixed, the word count is a definite assertion.
+\item A true statement, since $7=2\cdot3+1$.
+\item A false statement. Birds and mammals are distinct classes.
+\item A preference as written. A fixed criterion or a specified person's ranking would make the claim testable.
+\item An open formula. It is true at $x=3$ and false at $x=1$.
+\item An open formula. It is true at $x=-3$ and false at $x=0$.
+\end{enumerate}
+{\small\itshape The instructor's annotations count (d) and (e) as statements. That reading needs a fixed interpretation of \emph{best} and a fixed value of $x$, respectively.}
+
+\medskip
+\textbf{R2(c) and R3. Implication.} Use $1$ for true and $0$ for false. Write $I=(P\Rightarrow Q)$.
+\[
+\begin{array}{cc@{\qquad}cc@{\qquad}ccc@{\qquad}cc}
+\toprule
+P&Q&\neg P&\neg Q&I&\neg I&P\land\neg Q&\neg P\lor Q&\neg I\land\neg P\\
+\midrule
+1 & 1 & 0 & 0 & 1 & 0 & 0 & 1 & 0 \\
+1 & 0 & 0 & 1 & 0 & 1 & 1 & 0 & 0 \\
+0 & 1 & 1 & 0 & 1 & 0 & 0 & 1 & 0 \\
+0 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 0 \\
+\bottomrule
+\end{array}
+\]
+For \textbf{R2(c)}, $\neg I$ is true only when $P=1,Q=0$, where $\neg P=0$. Thus $\neg I\land\neg P$ has column $(0,0,0,0)$. For \textbf{R3}, the matching columns prove both claims, $\neg I\equiv P\land\neg Q$ and $I\equiv\neg P\lor Q$.
+
+\medskip
+\textbf{R2(d)--(f).} The last three columns give $(P\lor Q)\land R$, $P\land(Q\Leftrightarrow R)$ and $(P\Rightarrow Q)\land\neg R$, respectively. The biconditional is true exactly when $Q$ and $R$ agree.
+\[
+\begin{array}{ccc@{\quad}ccccc@{\quad}ccc}
+\toprule
+P&Q&R&P\lor Q&Q\Rightarrow R&R\Rightarrow Q&Q\Leftrightarrow R&\neg R&\text{(d)}&\text{(e)}&\text{(f)}\\
+\midrule
+1 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 0 \\
+1 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 0 & 1 \\
+1 & 0 & 1 & 1 & 1 & 0 & 0 & 0 & 1 & 0 & 0 \\
+1 & 0 & 0 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 0 \\
+0 & 1 & 1 & 1 & 1 & 1 & 1 & 0 & 1 & 0 & 0 \\
+0 & 1 & 0 & 1 & 0 & 1 & 0 & 1 & 0 & 0 & 1 \\
+0 & 0 & 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 1 \\
+\bottomrule
+\end{array}
+\]
+
+\textbf{R4. Further logical laws.} Compare the left and right sides of each identity. In parts (b)--(d), the two identities are numbered 1 and 2 in the order given.
+\begin{center}
+\begin{minipage}[t]{.49\linewidth}
+\centering
+\small
+$\begin{array}[t]{@{}ccc@{\quad}cc@{\quad}cc@{\quad}cc@{}}
+\toprule
+&&&\multicolumn{2}{c}{\text{(a)}}&\multicolumn{2}{c}{\text{(c1)}}&\multicolumn{2}{c}{\text{(c2)}}\\
+P&Q&R&L&R'&L&R'&L&R'\\
+\midrule
+1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+1 & 1 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \\
+1 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 1 \\
+1 & 0 & 0 & 1 & 1 & 0 & 0 & 1 & 1 \\
+0 & 1 & 1 & 1 & 1 & 0 & 0 & 1 & 1 \\
+0 & 1 & 0 & 0 & 0 & 0 & 0 & 1 & 1 \\
+0 & 0 & 1 & 0 & 0 & 0 & 0 & 1 & 1 \\
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{array}$
+\end{minipage}\hfill
+\begin{minipage}[t]{.5\linewidth}
+\centering
+\small
+$\begin{array}[t]{@{}cc@{\quad}cc@{\quad}cc@{\quad}cc@{\quad}cc@{}}
+\toprule
+&&\multicolumn{2}{c}{\text{(b1)}}&\multicolumn{2}{c}{\text{(b2)}}&\multicolumn{2}{c}{\text{(d1)}}&\multicolumn{2}{c}{\text{(d2)}}\\
+P&Q&L&R'&L&R'&L&R'&L&R'\\
+\midrule
+1 & 1 & 0 & 0 & 0 & 0 & 1 & 1 & 1 & 1 \\
+1 & 0 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 1 \\
+0 & 1 & 1 & 1 & 0 & 0 & 0 & 0 & 1 & 1 \\
+0 & 0 & 1 & 1 & 1 & 1 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{array}$
+
+\medskip
+\raggedright $L$ and $R'$ refer to the two sides. All seven pairs agree in every row, proving distributivity, both De Morgan laws, associativity and commutativity.
+\end{minipage}
+\end{center}
+
+\newpage
+\textbf{Further exercises from the instructor's notes (continued)}
+
+\medskip
+\textbf{R5. Pairs of formulas.}
+
+\textbf{(a) Equivalent.} By idempotence $P\land P\equiv P$. A repeated conjunction is true exactly when $P$ is true.
+
+\textbf{(e) Inequivalent.} Take $P=0$ and $Q=1$. Then $\neg P\land\neg Q$ is false, whereas $\neg(P\land\neg Q)$ is true. In fact the second formula simplifies to $\neg P\lor Q$ by De Morgan's law and double negation.
+
+\textbf{(g) Inequivalent.} Let $P=0,Q=0,R=1$. Then $(P\land Q)\lor R$ is true because $R$ is true, while $P\land(Q\lor R)$ is false because $P$ is false.
+
+\bigskip
+\textbf{R6. Predicates.} The conditions for membership in $A$ are that $n$ belong to $D$ and that $n=2k$ for some integer $k$.
+
+\textbf{(a)} Thus $n\in A$ is equivalent to $P(n)\land Q(n)$.
+
+\textbf{(b)} The formula $P(n)\land\neg Q(n)$ says that $n$ is an odd member of $D$. Its truth set is
+\[
+ D\setminus A=\{n\in D:\exists k\in\Z,\ n=2k+1\}.
+\]
+The condition $P(n)$ is essential. An odd integer outside $D$ makes the conjunction false.
+
+\bigskip
+\textbf{R7. Order of quantifiers.}
+
+\textbf{(a) False.} One fixed $m$ would have to work for every $n$. Taking $n=2$ gives $m=7$, while taking $n=-2$ gives $m=3$. No integer meets both requirements.
+
+\textbf{(b) True.} Given any $m\in\Z$, choose $n=m-5$. Then $n\in\Z$ and $n+5=m$. The existential witness can now depend on $m$.\hfill $\square$
+
+\bigskip
+\textbf{R8. Exclusive or.} Exactly one statement is true precisely when their truth values differ.
+\[
+\begin{array}{cc@{\qquad}ccc}
+\toprule
+P&Q&P\lor Q&P\land Q&P\xor Q\\
+\midrule
+1 & 1 & 1 & 1 & 0 \\
+1 & 0 & 1 & 0 & 1 \\
+0 & 1 & 1 & 0 & 1 \\
+0 & 0 & 0 & 0 & 0 \\
+\bottomrule
+\end{array}
+\]
+Hence $P\xor Q\equiv (P\lor Q)\land\neg(P\land Q)$. The first row distinguishes exclusive from inclusive disjunction.
+
+\bigskip
+\textbf{R9. Divisibility by eight.} Write $n=\sum_{i=0}^k n_i10^i$ with decimal digits $n_i$ and $k\ge2$, adding leading zeros if needed. Let $s=100n_2+10n_1+n_0$. For $i\ge3$,
+\[
+ 10^i=2^i5^i=8\cdot 2^{i-3}5^i,\qquad
+ n=s+8\underbrace{\sum_{i=3}^{k}n_i2^{i-3}5^i}_{M\in\Z}.
+\]
+The sum is zero for $k=2$. If $8\mid n$, then $8\mid s$ since $s=n-8M$. Conversely, if $8\mid s$, then $8\mid n$ since $n=s+8M$. Thus $8\mid n$ if and only if $8\mid s$.\hfill $\square$
+
+\textit{Check.} Equivalently, $n=1000q+s$ and $1000=8\cdot125$, so $n\equiv s\pmod 8$.
+\end{document}

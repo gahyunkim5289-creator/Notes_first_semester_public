@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,multicol,booktabs}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=9pt,topsep=5pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=3pt}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\lex}{\leq_{\mathrm{lex}}}
+\newcommand{\xor}{\mathbin{\underline{\vee}}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small DISCRETE MATHEMATICS}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\begin{document}\thispagestyle{plain}
+\noindent Discrete Mathematics\\ UP -- FAMNIT \hfill December 24, 2026\\ Fall 2026 \hfill \textit{Unofficial reconstruction from student and instructor notes}
+
+\begin{center}\Large\bfseries Tutorial 12\\[4pt]\normalsize Propositional Logic, Partial Orders and Proof Techniques\end{center}
+
+\setlength{\parskip}{1pt}
+\setlist[enumerate,1]{leftmargin=*,itemsep=5pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate,2]{label=(\alph*),leftmargin=*,itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\textit{Student notes and board work on page 1. Further instructor exercises on page 2.}
+
+\medskip\textbf{Classroom exercises \enspace---\enspace Propositional logic}
+\begin{enumerate}
+\item Which of the following sentences are statements? Give a reason in each case.
+\par\nobreak\smallskip
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+(a) The number 3 is larger than the number 2. & (c) What is the color of the sky?\\
+(b) The sun is blue. & (d) Solve the equation!
+\end{tabular*}
+\item Let $P,Q$ be atomic statements. Construct truth tables for both compound statements.
+\[
+ \text{(a)}\quad (P\land Q)\Rightarrow P
+ \qquad\qquad \text{(b)}\quad P\Rightarrow(P\lor Q).
+\]
+\item Use truth tables to prove the following logical equivalences.
+\begin{enumerate}
+\item Double negation \quad $\neg\neg P\equiv P$.
+\item Contraposition \quad $(P\Rightarrow Q)\equiv(\neg Q\Rightarrow\neg P)$.
+\item Distributivity \quad $P\land(Q\lor R)\equiv(P\land Q)\lor(P\land R)$.
+\end{enumerate}
+\end{enumerate}
+
+\medskip\textbf{Partially ordered sets}
+\begin{enumerate}[label=\textbf{P\arabic*.}]
+\item Let $(A,\leq)$ be a partially ordered alphabet. Let $W=A\times A$ be the set of words of length two, with repetition allowed. Write $x_1x_2$ for the word $(x_1,x_2)$. Define
+\[
+ x_1x_2\lex y_1y_2
+ \quad\Longleftrightarrow\quad
+ x_1<y_1\quad\text{or}\quad(x_1=y_1\ \text{and}\ x_2\leq y_2).
+\]
+Prove that this lexicographic order is a partial order on $W$. Draw its Hasse diagram for $A=\{1,2,3\}$ with $1<2<3$.
+\item Order the power set $\Pow(A)$ by inclusion.
+\begin{enumerate}
+\item For $C,D\subseteq A$, prove that the least upper bound of $\{C,D\}$ is $C\cup D$ and the greatest lower bound is $C\cap D$.
+\item Draw the Hasse diagram for $A=\{1,2,3\}$.
+\item \textit{Instructor extension.} Find the least and greatest elements of $\Pow(A)$ for any set $A$.
+\end{enumerate}
+\end{enumerate}
+
+\medskip\textbf{An equivalence without a truth table}
+\begin{enumerate}[label=\textbf{A\arabic*.}]
+\item Prove the following equivalence using logical laws. Name the law used at each step.
+\[
+ [p\land(p\lor\neg r\lor q)]\lor[(q\land r)\lor(q\land\neg r)]
+ \ \equiv\ (\neg p\Rightarrow q).
+\]
+\end{enumerate}
+
+\medskip\textbf{Proofs by contraposition and contradiction}
+\begin{enumerate}[label=\textbf{B\arabic*.},itemsep=3pt]
+\item For $n\in\Z$, prove that if $n^2-6n+5$ is even, then $n$ is odd.
+\item For $a,b\in\Z$, prove that if $ab$ is even, then $a$ is even or $b$ is even.
+\item Prove that there are no integers $a,b$ such that $4a+6b=15$.
+\item Prove that $\log_2 3$ is irrational.
+\item Prove that there are infinitely many primes.
+\end{enumerate}
+
+\newpage
+\setlength{\parskip}{3pt}
+\textbf{Further exercises from the instructor's notes}
+
+\textit{The following items supplement the classroom list. The labels R1--R9 group related questions. A1 also appears as Exercise 9 in the instructor's notes.}
+
+\begin{enumerate}[label=\textbf{R\arabic*.},itemsep=8pt]
+\item \textbf{Statements.} Classify each sentence, taking $x$ to be a free real variable. Explain how context affects your answer.
+\begin{enumerate}
+\item There are exactly 100 words in these exercises.
+\item The number 7 is an odd integer.
+\item Birds are mammals.
+\item Strawberry ice cream is the best.
+\item $x$ is greater than 2.
+\item $x+3=0$.
+\end{enumerate}
+\item \textbf{Truth tables.} Complete the remaining parts of the instructor's Exercise 2.
+\[
+\begin{array}{ll@{\qquad\qquad}ll}
+ \text{(c)} & \neg(P\Rightarrow Q)\land\neg P &
+ \text{(d)} & (P\lor Q)\land R\\[3pt]
+ \text{(e)} & P\land(Q\Leftrightarrow R) &
+ \text{(f)} & (P\Rightarrow Q)\land\neg R.
+\end{array}
+\]
+\item \textbf{Implication.} Prove or disprove each proposed equivalence.
+\[
+ \text{(a)}\quad\neg(P\Rightarrow Q)\equiv P\land\neg Q
+ \qquad \text{(b)}\quad (P\Rightarrow Q)\equiv\neg P\lor Q.
+\]
+\item \textbf{Further logical laws.} Verify the companion distributive law and the identities in the margin of the instructor's notes using truth tables.
+\begin{enumerate}
+\item $P\lor(Q\land R)\equiv(P\lor Q)\land(P\lor R)$.
+\item $\neg(P\land Q)\equiv\neg P\lor\neg Q$ and $\neg(P\lor Q)\equiv\neg P\land\neg Q$.
+\item $P\land(Q\land R)\equiv(P\land Q)\land R$ and $P\lor(Q\lor R)\equiv(P\lor Q)\lor R$.
+\item $P\land Q\equiv Q\land P$ and $P\lor Q\equiv Q\lor P$.
+\end{enumerate}
+\item \textbf{Pairs of formulas.} Which of the following pairs are logically equivalent? Give a counterexample for each negative answer.
+\[
+\begin{array}{cll}
+ \text{(a)}&P\land P&P\\
+ \text{(e)}&\neg P\land\neg Q&\neg(P\land\neg Q)\\
+ \text{(g)}&(P\land Q)\lor R&P\land(Q\lor R).
+\end{array}
+\]
+\item \textbf{Predicates.} Let $D\subseteq\N$ and $A=\{n\in D:\exists k\in\Z,\ n=2k\}$.
+Write $P(n)$ for $n\in D$ and $Q(n)$ for the assertion that $n$ is even.\footnote{The numerical bounds on $D$ are faint in the instructor's scan. The exercise is stated for arbitrary $D$, so the answer applies to the original range as well.}
+\begin{enumerate}
+\item Express $n\in A$ in terms of $P(n)$ and $Q(n)$.
+\item Translate $P(n)\land\neg Q(n)$ into words. For which $n$ is it true?
+\end{enumerate}
+\item \textbf{Quantifiers.} Decide whether each statement is true or false. Justify your answers.
+\[
+ \text{(a)}\quad \exists m\in\Z\ \forall n\in\Z\quad m=n+5
+ \qquad \text{(b)}\quad \forall m\in\Z\ \exists n\in\Z\quad m=n+5.
+\]
+\item \textbf{Exclusive or.} Construct the truth table of $P\xor Q$ (also written $P\oplus Q$), meaning that exactly one of $P,Q$ is true.
+\item \textbf{Divisibility.} Prove that a nonnegative integer is divisible by $8$ if and only if the number formed by its last three decimal digits is divisible by $8$. Pad shorter numbers with leading zeros.
+\end{enumerate}
+\end{document}
